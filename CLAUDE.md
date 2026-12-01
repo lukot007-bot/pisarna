@@ -41,6 +41,8 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 ## Strežnik
 - cPanel (lukako13), aplikacija v `~/pisarna.lukakotnik.com`, document root `public/`. PHP CLI: `/opt/alt/php84/usr/bin/php`.
 - Lastnik ukaze izvaja v cPanel → Terminal; Claude do strežnika nima neposrednega dostopa – pripravi točne ukaze.
+- **`exec`, `proc_open`, `shell_exec`, `mail` … so onemogočeni.** Ne uporabljaj `Schedule::command`, `Process`, `exec` ipd.;
+  periodična opravila s `Schedule::call(fn () => Artisan::call(...))`. Namestitev/posodobitev: `deploy/install.sh`, `deploy/update.sh`.
 
 ## Okolje v oblaku (Claude Code)
 - Prenos zip paketov z GitHuba (`codeload.github.com`) je lahko blokiran; composer takrat namešča iz gita (počasneje, deluje).

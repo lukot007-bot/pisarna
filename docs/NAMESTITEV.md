@@ -15,47 +15,36 @@ Pisarna teče na poddomeni `pisarna.lukakotnik.com`, v mapi `/home/lukako13/pisa
 
 ## 2. Prva namestitev (cPanel → Advanced → **Terminal**)
 
-PHP v terminalu: `/opt/alt/php84/usr/bin/php` (PHP 8.4, enako kot pri OMARI).
+Na hostingu sta `exec()` in `proc_open()` onemogočena, zato sta namestitev in posodobitev bash skripti,
+nočna kopija pa teče znotraj procesa `schedule:run`. PHP: `/opt/alt/php84/usr/bin/php`.
 
-1. Paket prenesi z GitHuba: **github.com/lukot007-bot/pisarna → Releases** → `pisarna-X.Y.Z.zip`
-   (nov paket: **Actions → Release → Run workflow**; to lahko sprožim tudi jaz).
-2. **File Manager**: zip naloži v domačo mapo `/home/lukako13/`.
-3. **Terminal** (zamenjaj verzijo in e-naslov):
+1. Paket: **github.com/lukot007-bot/pisarna → Releases** → `pisarna-X.Y.Z.zip`; v File Managerju ga naloži v `/home/lukako13/`.
+2. **Terminal** (zamenjaj verzijo in e-naslov):
    ```bash
-   cd ~ && unzip -oq pisarna-0.1.1.zip -d pisarna.lukakotnik.com && rm pisarna-0.1.1.zip
-   /opt/alt/php84/usr/bin/php ~/pisarna.lukakotnik.com/deploy/install.php luka@lukakotnik.com
-   cat ~/pisarna.lukakotnik.com/storage/app/ZACETNO-GESLO.txt && rm ~/pisarna.lukakotnik.com/storage/app/ZACETNO-GESLO.txt
+   cd ~ && unzip -oq pisarna-X.Y.Z.zip -d pisarna.lukakotnik.com && rm pisarna-X.Y.Z.zip
+   bash ~/pisarna.lukakotnik.com/deploy/install.sh luka@lukakotnik.com
    ```
-   Prepiši izpisano začetno geslo. (Brez Terminala: isti ukaz `install.php` enkrat prek začasnega crona; potek v `storage/logs/install.log`.)
-4. Uredi `.env` (File Manager → Edit ali `nano ~/pisarna.lukakotnik.com/.env`):
-   - `BACKUP_PASSWORD=` dolgo naključno geslo za šifriranje kopij – **shrani ga v upravitelj gesel**
-   - `BACKUP_ALERT_EMAIL=` kam pošljem opozorilo, če kopija ne uspe
-   - `MAIL_PASSWORD=` geslo za `info@lukakotnik.com` (samo za opozorila; `MAIL_HOST` preveri v Email Accounts → Connect Devices)
-
-   Nato v Terminalu: `/opt/alt/php84/usr/bin/php ~/pisarna.lukakotnik.com/artisan config:cache`
-5. **Cron Jobs** – stalni cron (*Once Per Minute*):
+   Skripta te vpraša za geslo (najmanj 12 znakov). Ponovni zagon ne prepiše `.env` ali baze.
+3. Uredi `.env` (File Manager → Edit): `BACKUP_PASSWORD` (shrani v upravitelj gesel!), `BACKUP_ALERT_EMAIL`, `MAIL_PASSWORD`
+   (samo za opozorila). Nato: `/opt/alt/php84/usr/bin/php ~/pisarna.lukakotnik.com/artisan config:cache`
+4. **Cron Jobs** – stalni cron (*Once Per Minute*):
    ```
    /opt/alt/php84/usr/bin/php /home/lukako13/pisarna.lukakotnik.com/artisan schedule:run >> /dev/null 2>&1
    ```
-6. Odpri `https://pisarna.lukakotnik.com`, prijavi se, nastavi 2FA, shrani obnovitvene kode, v **Moj profil** zamenjaj geslo.
-7. **Nastavitve**: preveri podatke podjetja, naloži podpis (PNG), preveri **začetno številko računa** (34 za leto 2026).
-8. **Uvoz iz Excela**, **Test UPN QR** (vsaj tri banke), **Varnostne kopije → Ustvari kopijo zdaj**.
+5. `https://pisarna.lukakotnik.com`: prijava → 2FA → obnovitvene kode. **Nastavitve** (podjetje, podpis, začetna številka 34),
+   **Uvoz iz Excela**, **Test UPN QR**, **Varnostne kopije → Ustvari kopijo zdaj**.
 
 ## 3. Posodobitev
 
-1. Ko je sprememba združena v `main`, se zgradi paket v **Releases** (Run workflow).
+1. Ko je sprememba združena v `main`, se paket zgradi v **Releases**.
 2. Zip naloži v `/home/lukako13/` in v **Terminalu**:
    ```bash
-   /opt/alt/php84/usr/bin/php ~/pisarna.lukakotnik.com/deploy/update.php ~/pisarna-X.Y.Z.zip && rm ~/pisarna-X.Y.Z.zip
+   bash ~/pisarna.lukakotnik.com/deploy/update.sh ~/pisarna-X.Y.Z.zip && rm ~/pisarna-X.Y.Z.zip
    ```
-3. Brez Terminala: zip naloži v `/home/lukako13/pisarna-posodobitve/` in dodaj začasen cron (*Once Per Five Minutes*)
-   `/opt/alt/php84/usr/bin/php /home/lukako13/pisarna.lukakotnik.com/deploy/update.php`; ko je v `storage/logs/update.log` »OK«, ga izbriši.
 
-Posodobitev naredi: vzdrževalni način → varnostna kopija (če ne uspe, se posodobitev prekine) → zamenjava kode
-(`.env`, baza in `storage/` ostanejo) → migracije → predpomnilniki → konec vzdrževanja.
-
-Če se kaj zalomi sredi posodobitve, ostane stran v vzdrževalnem načinu. Log je v `storage/logs/update.log`;
-zadnja kopija pred posodobitvijo je v `storage/app/backups/`.
+Posodobitev: vzdrževalni način → varnostna kopija in kopija baze → zamenjava kode (`.env`, baza in `storage/` ostanejo)
+→ migracije → predpomnilniki → konec vzdrževanja. **Če kaj spodleti, se samodejno vrneta stara koda in baza** in stran
+deluje naprej; stara verzija ostane v `~/pisarna.lukakotnik.com/.old-…` za pregled. Potek: `storage/logs/update.log`.
 
 ## 4. Obnova iz varnostne kopije
 
