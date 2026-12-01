@@ -31,8 +31,8 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 2. Pred commitom: `vendor/bin/pint` in `vendor/bin/pest` (vsi testi morajo uspeti). Za novo funkcionalnost napiši teste (Pest).
 3. Testi: `tests/Unit`, `tests/Feature` (RefreshDatabase), `tests/Backup` (DatabaseMigrations – `VACUUM INTO` ne dela v transakciji).
 4. Ob vsaki izdaji: povečaj `VERSION`, posodobi »Kaj je novega« v `resources/views/help.blade.php`.
-5. Izdaja paketa: po združitvi v `main` oznaka `vX.Y.Z` (enaka `VERSION`) → GitHub Actions (`release.yml`) zažene teste,
-   zgradi `pisarna-X.Y.Z.zip` in ga objavi v GitHub Releases. Lastnik ga namesti po `docs/NAMESTITEV.md` (razdelek Posodobitev).
+5. Izdaja paketa: po združitvi v `main` lastnik na GitHubu zažene Actions → Release → Run workflow → `release.yml` zažene teste,
+   zgradi `pisarna-X.Y.Z.zip` in ga objavi v GitHub Releases kot `vX.Y.Z` (verzija iz `VERSION`). Oznak iz oblaka ni mogoče potisniti. Lastnik ga namesti po `docs/NAMESTITEV.md` (razdelek Posodobitev).
 6. Migracije morajo biti varne za obstoječe podatke (nikoli ne briši stolpcev z računi).
 
 ## Okolje v oblaku (Claude Code)

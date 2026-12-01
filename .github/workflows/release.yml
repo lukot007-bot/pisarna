@@ -1,7 +1,9 @@
 name: Release
 
-# Ob oznaki v*.*.* (npr. v0.2.0) zgradi namestitveni paket in ga objavi kot GitHub Release.
+# Zgradi namestitveni paket in ga objavi kot GitHub Release vX.Y.Z (verzija iz datoteke VERSION).
+# Zagon: Actions → Release → Run workflow (na veji main). Deluje tudi ob ročno potisnjeni oznaki v*.*.*.
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'v*.*.*'
@@ -31,9 +33,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check VERSION matches tag
+      - name: Determine version
         run: |
-          test "v$(tr -d '[:space:]' < VERSION)" = "${GITHUB_REF_NAME}" || { echo "VERSION ($(cat VERSION)) se ne ujema z oznako ${GITHUB_REF_NAME}"; exit 1; }
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "TAG=v${VERSION}" >> "$GITHUB_ENV"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
+            echo "VERSION (${VERSION}) se ne ujema z oznako ${GITHUB_REF_NAME}"; exit 1
+          fi
 
       - name: Tests
         run: |
@@ -49,6 +56,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" "dist/pisarna-$(tr -d '[:space:]' < VERSION).zip" \
-            --title "Pisarna ${GITHUB_REF_NAME#v}" \
-            --notes "Namestitev: docs/NAMESTITEV.md, razdelek »Posodobitev«. Novosti: stran Pomoč v aplikaciji."
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "dist/pisarna-${VERSION}.zip" --clobber --repo "${GITHUB_REPOSITORY}"
+          else
+            gh release create "${TAG}" "dist/pisarna-${VERSION}.zip" --repo "${GITHUB_REPOSITORY}" \
+              --target "${GITHUB_SHA}" --title "Pisarna ${VERSION}" \
+              --notes "Namestitev: docs/NAMESTITEV.md, razdelek »Posodobitev«. Novosti: stran Pomoč v aplikaciji."
+          fi
