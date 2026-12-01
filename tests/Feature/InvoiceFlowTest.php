@@ -5,8 +5,11 @@ use App\Models\AuditLog;
 use App\Models\Customer;
 use App\Models\Invoice;
 use App\Models\PriceItem;
+use App\Providers\AppServiceProvider;
+use App\Services\Invoicing\InvoicePdfRenderer;
 use App\Settings\Settings;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
@@ -160,4 +163,23 @@ it('ime izvožene datoteke sledi vzorcu iz nastavitev', function () {
     expect($invoice->downloadName())->toBe('LKPhoto_2026_Račun_034-November_2026_PRO_PLUS.pdf')
         ->and($invoice->downloadName('{stevilka} {narocnik}'))->toBe('34-2026_PRO_PLUS_d.o.o.pdf')
         ->and($invoice->downloadName('LKPhoto_{leto}_Račun_{st}', 'Storno'))->toBe('LKPhoto_2026_Storno_034.pdf');
+});
+
+it('PDF deluje tudi, ko mapa za predpomnilnik pisav manjka (npr. po posodobitvi)', function () {
+    $draft = draftInvoice();
+    $dir = storage_path('fonts');
+    $backup = $dir.'-test-'.uniqid();
+    rename($dir, $backup);
+
+    try {
+        expect(is_dir($dir))->toBeFalse();
+        (new AppServiceProvider(app()))->boot(); // ob zagonu se mapa ustvari sama
+        expect(is_dir($dir))->toBeTrue();
+
+        $pdf = app(InvoicePdfRenderer::class)->invoice($draft, true);
+        expect(substr($pdf, 0, 4))->toBe('%PDF');
+    } finally {
+        File::deleteDirectory($dir);
+        rename($backup, $dir);
+    }
 });

@@ -12,5 +12,13 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(Settings::class);
     }
 
-    public function boot(): void {}
+    public function boot(): void
+    {
+        // Predpomnilnik pisav za PDF (dompdf). Posodobitev map v storage/ ne ustvari,
+        // zato jo ustvarimo sami – brez nje vsak PDF vrne napako 500.
+        $fonts = storage_path('fonts');
+        if (! is_dir($fonts)) {
+            @mkdir($fonts, 0775, true);
+        }
+    }
 }
