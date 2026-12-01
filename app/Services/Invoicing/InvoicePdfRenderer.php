@@ -62,7 +62,7 @@ class InvoicePdfRenderer
 
         return Pdf::loadView($view, $data)
             ->setPaper('a4')
-            ->setOption(['dpi' => 150, 'defaultFont' => 'DejaVu Sans', 'isRemoteEnabled' => false])
+            ->setOption(['dpi' => 150, 'defaultFont' => 'DejaVu Sans', 'isRemoteEnabled' => false, 'isFontSubsettingEnabled' => true])
             ->output();
     }
 }
