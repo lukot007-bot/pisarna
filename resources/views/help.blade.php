@@ -33,6 +33,11 @@
         </div>
         <div class="card text-sm">
             <h2 class="mb-3 text-lg font-semibold">Kaj je novega</h2>
+            <h3 class="font-semibold">0.1.3</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
+                <li>Posodobitev deluje tudi na strežniku brez /dev/fd</li>
+                <li>Brez proc_open ukaz pisarna:user ustvari naključno geslo (vnos ne bi bil skrit)</li>
+            </ul>
             <h3 class="font-semibold">0.1.2</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
                 <li>Namestitev in posodobitev prek cPanel Terminala (bash), s samodejno vrnitvijo ob napaki</li>
