@@ -1,5 +1,9 @@
 <?php
 
+use App\Exceptions\InvoiceLockedException;
+use App\Exceptions\InvoiceRuleException;
+use App\Http\Middleware\EnsureTwoFactor;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,10 +16,18 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->append(SecurityHeaders::class);
+        $middleware->alias(['two-factor' => EnsureTwoFactor::class]);
+        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo(fn () => route('dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+        $exceptions->render(function (InvoiceRuleException|InvoiceLockedException $e, Request $request) {
+            if (! $request->expectsJson()) {
+                return back()->withInput()->withErrors(['invoice' => $e->getMessage()]);
+            }
+        });
     })->create();

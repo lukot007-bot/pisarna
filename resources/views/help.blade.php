@@ -1,0 +1,48 @@
+<x-app-layout title="Pomoč">
+    <h1 class="mb-4 text-2xl font-semibold">Pomoč in novosti</h1>
+    <div class="grid gap-6 lg:grid-cols-3">
+        <div class="card space-y-4 text-sm lg:col-span-2">
+            <h2 class="text-lg font-semibold">Kako deluje</h2>
+            <div>
+                <h3 class="font-semibold">Računi</h3>
+                <ol class="ml-5 list-decimal space-y-1 text-slate-700">
+                    <li><strong>Osnutek</strong>: izberi naročnika, dodaj vrstice iz cenika (začni tipkati) ali proste vrstice. Osnutek lahko poljubno urejaš, nima še številke.</li>
+                    <li><strong>Izdaja</strong>: dodeli se naslednja zaporedna številka (npr. 34/2026), podatki naročnika in podjetja se zamrznejo, PDF z UPN QR se shrani. Izdanega računa ni mogoče več urejati ali izbrisati.</li>
+                    <li><strong>Pošiljanje</strong>: »Pošlji po e-pošti« priloži shranjeni PDF.</li>
+                    <li><strong>Plačilo</strong>: ko denar prispe, označi račun kot plačan z datumom plačila. Račun po roku plačila brez oznake je <em>zapadel</em>.</li>
+                    <li><strong>Napaka na računu</strong>: storniraj ga z razlogom (obdrži številko, ostane v evidenci) in izdaj nov račun. Ob stornu lahko pripraviš obvestilo o stornu za kupca.</li>
+                </ol>
+            </div>
+            <div>
+                <h3 class="font-semibold">Pravila</h3>
+                <ul class="ml-5 list-disc space-y-1 text-slate-700">
+                    <li>Številke so zaporedne po letu, brez lukenj. Datum izdaje ne sme biti pred datumom zadnjega izdanega računa.</li>
+                    <li>Na računu je »ID za DDV: SI…« samo pri zavezancih za DDV, sicer »Davčna št.: …«.</li>
+                    <li>Računi se hranijo 10 let od konca leta izdaje – Pisarna jih ne briše.</li>
+                    <li>Od 1. 1. 2028 bodo računi podjetjem obvezno e-računi (to pride v Fazi 5).</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold">Varnost</h3>
+                <ul class="ml-5 list-disc space-y-1 text-slate-700">
+                    <li>Prijava z geslom in 2FA. Ob izgubi telefona uporabi obnovitveno kodo; če je ni, na strežniku <code>php artisan pisarna:reset-2fa</code>.</li>
+                    <li>Varnostna kopija se naredi vsako noč (baza + PDF-ji) in se preveri. Stanje vidiš na Pregledu.</li>
+                    <li>Vse pomembne spremembe so v <a class="link" href="{{ route('audit.index') }}">dnevniku</a>.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card text-sm">
+            <h2 class="mb-3 text-lg font-semibold">Kaj je novega</h2>
+            <h3 class="font-semibold">{{ $version }} – Faza 1</h3>
+            <ul class="ml-5 list-disc space-y-1 text-slate-700">
+                <li>Prijava z obvezno 2FA in obnovitvenimi kodami</li>
+                <li>Naročniki in cenik, uvoz iz Excela s predogledom</li>
+                <li>Računi: osnutek → izdaja → plačan / storniran</li>
+                <li>PDF v obliki dosedanjega računa + UPN QR koda</li>
+                <li>Pošiljanje računov po e-pošti</li>
+                <li>Revizijski dnevnik, nočne preverjene varnostne kopije</li>
+                <li>Testna stran za UPN QR</li>
+            </ul>
+        </div>
+    </div>
+</x-app-layout>
