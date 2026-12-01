@@ -52,48 +52,7 @@
             </div>
         </div>
 
-        <div class="card overflow-x-auto">
-            <table class="table min-w-[56rem]">
-                <thead>
-                <tr>
-                    <th class="w-[34%]">Storitev</th><th class="w-24">Enota</th><th class="w-32 text-right">Cena €</th>
-                    <th class="w-24 text-right">Št. enot</th><th class="w-20 text-right">Popust %</th><th class="w-32 text-right">Skupaj</th><th class="w-8"></th>
-                </tr>
-                </thead>
-                <tbody>
-                <template x-for="(line, i) in lines" :key="line.key">
-                    <tr>
-                        <td>
-                            <input type="hidden" :name="`lines[${i}][price_item_id]`" :value="line.price_item_id ?? ''">
-                            <input class="input" :name="`lines[${i}][description]`" x-model="line.description" list="price-items"
-                                   @change="pick(line)" placeholder="Začni tipkati za cenik …" required>
-                        </td>
-                        <td><input class="input" :name="`lines[${i}][unit]`" x-model="line.unit" required></td>
-                        <td><input class="input text-right" :name="`lines[${i}][unit_price]`" x-model="line.unit_price" inputmode="decimal" required></td>
-                        <td><input class="input text-right" :name="`lines[${i}][quantity]`" x-model="line.quantity" inputmode="decimal" required></td>
-                        <td><input class="input text-right" :name="`lines[${i}][discount]`" x-model="line.discount" inputmode="decimal"></td>
-                        <td class="whitespace-nowrap pt-4 text-right tabular-nums" x-text="fmt(lineAmount(line))"></td>
-                        <td class="pt-3"><button type="button" class="text-muted hover:text-warn" @click="lines.splice(i, 1)" title="Odstrani">✕</button></td>
-                    </tr>
-                </template>
-                </tbody>
-            </table>
-            <datalist id="price-items">
-                <template x-for="item in items" :key="item.id">
-                    <option :value="item.name + ' · ' + item.unit" x-text="item.price ? item.price + ' €' : 'prosta cena'"></option>
-                </template>
-            </datalist>
-            <button type="button" class="btn-secondary mt-3" @click="addLine()">+ Dodaj vrstico</button>
-
-            <div class="mt-4 ml-auto w-full max-w-sm space-y-1 text-sm">
-                <div class="flex justify-between"><span>Skupni znesek</span><span class="tabular-nums" x-text="fmt(subtotal())"></span></div>
-                <div class="flex items-center justify-between gap-2">
-                    <span>Popust na račun %</span>
-                    <input class="input !w-24 text-right" name="discount" x-model="discount" inputmode="decimal">
-                </div>
-                <div class="flex justify-between border-t border-line pt-1 text-base font-semibold"><span>Končni znesek</span><span class="tabular-nums" x-text="fmt(total())"></span></div>
-            </div>
-        </div>
+        @include('partials.line-editor')
 
         <div class="card grid gap-4 md:grid-cols-2">
             <div>
@@ -110,9 +69,10 @@
             </div>
         </div>
 
-        <div class="flex gap-2">
-            <button class="btn-primary">Shrani ponudbo</button>
-            <a href="{{ $isEdit ? route('quotes.show', $quote) : route('quotes.index') }}" class="btn-secondary">Prekliči</a>
+        <div class="sticky bottom-[4.6rem] z-10 -mx-4 flex items-center gap-2 border-t border-line bg-white/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
+            <div class="mr-auto md:hidden"><span class="block text-xs text-muted">Končni znesek</span><span class="text-lg font-extrabold tabular-nums" x-text="fmt(total())"></span></div>
+            <button class="btn-primary"><x-icon name="check" /> Shrani ponudbo</button>
+            <a href="{{ $isEdit ? route('quotes.show', $quote) : route('quotes.index') }}" class="btn-quiet hidden md:inline-flex">Prekliči</a>
         </div>
     </form>
 
@@ -130,6 +90,14 @@
                 dueTouched: !!cfg.dueDate,
                 discount: cfg.discount ?? '',
                 addLine() { this.lines.push(blank()); },
+                pickId(line, id) {
+                    const item = this.items.find(it => String(it.id) === String(id));
+                    if (!item) return;
+                    line.price_item_id = item.id;
+                    line.description = item.name;
+                    line.unit = item.unit;
+                    line.unit_price = item.price;
+                },
                 pick(line) {
                     const item = this.items.find(it => it.name + ' · ' + it.unit === line.description);
                     if (!item) { line.price_item_id = null; return; }
