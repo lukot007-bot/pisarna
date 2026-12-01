@@ -13,6 +13,7 @@
         ['dashboard', 'Pregled', 'dashboard'],
         ['invoices.index', 'Računi', 'invoices.*'],
         ['work.index', 'Evidenca', 'work.*'],
+        ['quotes.index', 'Ponudbe', 'quotes.*'],
         ['customers.index', 'Naročniki', 'customers.*'],
         ['price-items.index', 'Cenik', 'price-items.*'],
     ];

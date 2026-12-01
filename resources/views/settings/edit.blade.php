@@ -4,13 +4,15 @@
         'Banka in UPN QR' => ['iban', 'bic', 'bank_name', 'qr_recipient_name', 'qr_purpose_code'],
         'Računi' => ['invoice_place', 'payment_days', 'invoice_start_year', 'invoice_start_seq', 'pdf_filename_pattern'],
         'Besedila na računu' => ['payment_text', 'vat_note', 'vat_statement', 'no_stamp_text'],
+        'Ponudbe' => ['quote_valid_days', 'quote_filename_pattern', 'quote_terms'],
     ];
-    $textareas = ['payment_text'];
+    $textareas = ['payment_text', 'quote_terms'];
     $hints = [
         'payment_text' => 'Oznake {iban}, {bank}, {bic} se zamenjajo s podatki zgoraj.',
         'pdf_filename_pattern' => 'Oznake: {leto}, {st} (034), {stevilka} (34-2026), {zadeva}, {narocnik}. Za obvestilo o stornu se »Račun« zamenja s »Storno«.',
         'qr_recipient_name' => 'Ime imetnika računa pri banki (banke preverjajo ujemanje imena in IBAN).',
         'qr_purpose_code' => 'SCVE = plačilo storitev. Če kakšna banka zavrne, uporabi OTHR.',
+        'quote_terms' => 'Vsaka vrstica je ena alineja na ponudbi. Na posamezni ponudbi jih lahko spremeniš.',
         'invoice_start_seq' => $startLocked ? 'Zaklenjeno – v tem letu je že izdan račun.' : 'Prvi račun v Pisarni bo imel to številko. Po prvi izdaji se zaklene.',
     ];
 @endphp
@@ -34,7 +36,7 @@
                         <div class="{{ in_array($key, $textareas) || str_ends_with($key, '_note') || $key === 'vat_statement' ? 'md:col-span-2' : '' }}">
                             <label class="label">{{ $labels[$key] }}</label>
                             @if (in_array($key, $textareas))
-                                <textarea class="input" name="{{ $key }}" rows="{{ $key === 'payment_text' ? 3 : 6 }}">{{ old($key, $values[$key]) }}</textarea>
+                                <textarea class="input" name="{{ $key }}" rows="{{ $key === 'payment_text' ? 3 : 7 }}">{{ old($key, $values[$key]) }}</textarea>
                             @else
                                 <input class="input" name="{{ $key }}" value="{{ old($key, $values[$key]) }}" @disabled($locked)>
                             @endif

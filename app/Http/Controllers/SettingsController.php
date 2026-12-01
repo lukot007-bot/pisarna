@@ -43,6 +43,9 @@ class SettingsController extends Controller
             'vat_statement' => ['nullable', 'string', 'max:500'],
             'no_stamp_text' => ['nullable', 'string', 'max:255'],
             'pdf_filename_pattern' => ['required', 'string', 'max:120'],
+            'quote_valid_days' => ['required', 'integer', 'min:1', 'max:365'],
+            'quote_filename_pattern' => ['required', 'string', 'max:120'],
+            'quote_terms' => ['nullable', 'string', 'max:5000'],
         ];
         if (! $numbers->startNumberLocked()) {
             $rules['invoice_start_year'] = ['required', 'integer', 'min:2020', 'max:2100'];
@@ -55,7 +58,7 @@ class SettingsController extends Controller
             return back()->withInput()->withErrors(['iban' => 'IBAN ni veljaven (kontrolni števki se ne ujemata).']);
         }
 
-        foreach (['payment_days', 'invoice_start_year', 'invoice_start_seq'] as $intKey) {
+        foreach (['payment_days', 'invoice_start_year', 'invoice_start_seq', 'quote_valid_days'] as $intKey) {
             if (isset($data[$intKey])) {
                 $data[$intKey] = (int) $data[$intKey];
             }

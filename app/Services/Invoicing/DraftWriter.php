@@ -7,8 +7,6 @@ use App\Exceptions\InvoiceLockedException;
 use App\Models\Customer;
 use App\Models\Invoice;
 use App\Settings\Settings;
-use App\Support\Money;
-use App\Support\Quantity;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -37,28 +35,10 @@ class DraftWriter
                 ? Carbon::parse($data['due_date'])
                 : $issueDate->copy()->addDays($customer->payment_days ?? $this->settings->int('payment_days'));
 
-            $lines = [];
-            foreach (array_values($data['lines'] ?? []) as $i => $line) {
-                if (trim((string) ($line['description'] ?? '')) === '') {
-                    continue;
-                }
-                $price = Money::parse((string) $line['unit_price']);
-                $qty = Quantity::parse((string) $line['quantity']);
-                $disc = TotalsCalculator::parsePercent($line['discount'] ?? 0);
-                $lines[] = [
-                    'position' => $i,
-                    'price_item_id' => $line['price_item_id'] ?? null ?: null,
-                    'description' => trim($line['description']),
-                    'unit' => trim((string) $line['unit']),
-                    'unit_price_cents' => $price,
-                    'quantity_milli' => $qty,
-                    'discount_bp' => $disc,
-                    'amount_cents' => TotalsCalculator::lineAmount($price, $qty, $disc),
-                ];
-            }
-
-            $discountBp = TotalsCalculator::parsePercent($data['discount'] ?? 0);
-            $totals = TotalsCalculator::totals(array_column($lines, 'amount_cents'), $discountBp);
+            $built = LineBuilder::build($data['lines'] ?? [], $data['discount'] ?? 0);
+            $lines = $built['lines'];
+            $discountBp = $built['discount_bp'];
+            $totals = $built['totals'];
 
             $invoice->fill([
                 'customer_id' => $customer->id,

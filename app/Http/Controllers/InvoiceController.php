@@ -13,9 +13,8 @@ use App\Services\Invoicing\DraftWriter;
 use App\Services\Invoicing\InvoiceCanceller;
 use App\Services\Invoicing\InvoiceIssuer;
 use App\Services\Invoicing\InvoicePdfRenderer;
+use App\Services\Invoicing\LineBuilder;
 use App\Settings\Settings;
-use App\Support\Money;
-use App\Support\Quantity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -208,16 +207,7 @@ class InvoiceController extends Controller
     {
         $priceItems = PriceItem::active()->orderBy('name')->get(['id', 'name', 'unit', 'price_cents']);
 
-        $lines = old('lines', $invoice->exists
-            ? $invoice->lines->map(fn ($l) => [
-                'price_item_id' => $l->price_item_id,
-                'description' => $l->description,
-                'unit' => $l->unit,
-                'unit_price' => Money::format($l->unit_price_cents, false),
-                'quantity' => Quantity::format($l->quantity_milli),
-                'discount' => $l->discount_bp ? rtrim(rtrim(number_format($l->discount_bp / 100, 2, ',', ''), '0'), ',') : '',
-            ])->all()
-            : []);
+        $lines = old('lines', $invoice->exists ? LineBuilder::toForm($invoice->lines) : []);
 
         return view('invoices.form', [
             'invoice' => $invoice,
