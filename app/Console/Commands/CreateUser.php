@@ -15,7 +15,7 @@ use function Laravel\Prompts\text;
 
 class CreateUser extends Command
 {
-    protected $signature = 'pisarna:user {email?} {--name=}';
+    protected $signature = 'pisarna:user {email?} {--name=} {--generate : Naključno geslo (brez vprašanj, npr. iz crona); izpiše ga enkrat}';
 
     protected $description = 'Ustvari uporabnika ali mu nastavi novo geslo (registracije v aplikaciji ni).';
 
@@ -23,9 +23,13 @@ class CreateUser extends Command
     {
         $email = Str::lower($this->argument('email') ?? text('E-naslov', required: true));
         $user = User::where('email', $email)->first();
-        $name = $this->option('name') ?? ($user?->name ?? text('Ime', default: 'Luka Kotnik', required: true));
-        $pass = password('Geslo (najmanj 12 znakov)', required: true);
-        $confirm = password('Ponovi geslo', required: true);
+        $name = $this->option('name') ?? ($user?->name ?? ($this->option('generate') ? 'Luka Kotnik' : text('Ime', default: 'Luka Kotnik', required: true)));
+        if ($this->option('generate')) {
+            $pass = $confirm = rtrim(strtr(base64_encode(random_bytes(15)), '+/', 'Kx'), '=');
+        } else {
+            $pass = password('Geslo (najmanj 12 znakov)', required: true);
+            $confirm = password('Ponovi geslo', required: true);
+        }
 
         $validator = Validator::make(
             ['email' => $email, 'password' => $pass, 'password_confirmation' => $confirm],
@@ -47,6 +51,11 @@ class CreateUser extends Command
             $user = User::create(['name' => $name, 'email' => $email, 'password' => $pass]);
             AuditLog::record('user.created', $user, $email);
             $this->info("Uporabnik {$email} je ustvarjen. Ob prvi prijavi nastavi 2FA.");
+        }
+
+        if ($this->option('generate')) {
+            $this->warn("Začetno geslo: {$pass}");
+            $this->warn('Po prijavi ga zamenjaj (Moj profil) in izbriši ta izpis.');
         }
 
         return self::SUCCESS;

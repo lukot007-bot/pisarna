@@ -2,6 +2,8 @@
 
 use App\Models\AuditLog;
 use App\Models\User;
+use Illuminate\Console\Scheduling\CallbackEvent;
+use Illuminate\Console\Scheduling\Schedule;
 use PragmaRX\Google2FA\Google2FA;
 
 it('gosta preusmeri na prijavo', function () {
@@ -92,4 +94,18 @@ it('ukaz pisarna:user ustvari uporabnika', function () {
         ->assertSuccessful();
 
     expect(User::where('email', 'luka@example.com')->exists())->toBeTrue();
+});
+
+it('ukaz pisarna:user --generate ustvari uporabnika z naključnim geslom', function () {
+    $this->artisan('pisarna:user', ['email' => 'luka@example.com', '--generate' => true])->assertSuccessful();
+
+    expect(User::where('email', 'luka@example.com')->first()->name)->toBe('Luka Kotnik');
+});
+
+it('nočna kopija je razporejena brez ločenega procesa', function () {
+    $events = app(Schedule::class)->events();
+
+    expect($events)->toHaveCount(1)
+        ->and($events[0])->toBeInstanceOf(CallbackEvent::class)
+        ->and($events[0]->expression)->toBe('30 2 * * *');
 });
