@@ -25,6 +25,13 @@
             <input type="hidden" name="neobracunani" value="0">
             <input type="checkbox" class="h-5 w-5" name="neobracunani" value="1" @checked($onlyOpen)> Samo neobračunani
         </label>
+        <div class="col-span-2 md:col-span-1">
+            <label class="label" for="razvrsti">Razvrsti</label>
+            <select class="input" id="razvrsti" name="razvrsti" onchange="this.form.submit()">
+                <option value="najstarejsi" @selected($sort === 'najstarejsi')>Najstarejši najprej</option>
+                <option value="najnovejsi" @selected($sort === 'najnovejsi')>Najnovejši najprej</option>
+            </select>
+        </div>
         <button class="btn-primary col-span-2 md:col-span-1">Prikaži</button>
         <div class="col-span-2 flex flex-wrap gap-x-4 gap-y-1 text-sm md:ml-auto md:pb-2.5">
             <a class="link" href="{{ route('astera.index') }}">Neobračunani</a>

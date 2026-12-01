@@ -26,12 +26,19 @@ class AsteraController extends Controller
     {
         [$from, $to] = $this->period($request);
         $onlyOpen = $request->boolean('neobracunani', ! $request->has('od'));
-        $events = $this->log->between($from, $to, $onlyOpen);
+
+        // Vrstni red si zapomnimo za naslednje obiske (PDF je vedno od najstarejšega).
+        if (in_array($request->input('razvrsti'), ['najstarejsi', 'najnovejsi'], true)) {
+            $request->session()->put('astera.sort', $request->input('razvrsti'));
+        }
+        $sort = $request->session()->get('astera.sort', 'najstarejsi');
+        $events = $this->log->between($from, $to, $onlyOpen, $sort === 'najnovejsi');
 
         return view('astera.index', [
             'from' => $from,
             'to' => $to,
             'onlyOpen' => $onlyOpen,
+            'sort' => $sort,
             'events' => $events,
             'totals' => $this->log->totals($events),
             'openEvents' => $events->whereNull('settlement_id'),

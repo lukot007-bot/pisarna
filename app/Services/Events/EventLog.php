@@ -35,14 +35,16 @@ class EventLog
     }
 
     /** @return Collection<int, WorkEvent> */
-    public function between(Carbon $from, Carbon $to, bool $onlyOpen = false): Collection
+    public function between(Carbon $from, Carbon $to, bool $onlyOpen = false, bool $newestFirst = false): Collection
     {
+        $dir = $newestFirst ? 'desc' : 'asc';
+
         return WorkEvent::query()
             ->whereDate('date', '>=', $from->toDateString())
             ->whereDate('date', '<=', $to->toDateString())
             ->when($onlyOpen, fn ($q) => $q->whereNull('settlement_id'))
             ->with('settlement')
-            ->orderBy('date')->orderBy('starts_at')->orderBy('code')
+            ->orderBy('date', $dir)->orderBy('starts_at', $dir)->orderBy('code', $dir)
             ->get();
     }
 
