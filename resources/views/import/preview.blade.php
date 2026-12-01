@@ -1,6 +1,6 @@
 <x-app-layout title="Predogled uvoza">
     <h1 class="mb-2 text-2xl font-semibold">Predogled uvoza</h1>
-    <p class="mb-4 text-sm text-slate-600">Preglej predloge. Pri cenu lahko postavko preimenuješ, spremeniš enoto ali izbereš, ali jo uvoziš kot aktivno, kot neaktivno (arhiv) ali sploh ne. Kombinacija <em>ime + enota</em> mora biti enolična.</p>
+    <p class="mb-4 text-sm text-slate-600">Preglej predloge. Pri ceniku lahko postavko preimenuješ, spremeniš enoto ali izbereš, ali jo uvoziš kot aktivno, kot neaktivno (arhiv) ali sploh ne. Kombinacija <em>ime + enota</em> mora biti enolična.</p>
 
     @if ($errors->any())
         <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">

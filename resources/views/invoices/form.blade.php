@@ -152,7 +152,8 @@
                 dueHint() { return this.dueTouched ? '' : 'Privzeto ' + this.days() + ' dni od izdaje.'; },
                 num(v) {
                     v = String(v ?? '').replace(/\s|€/g, '');
-                    if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.');
+                    // Enako kot na strežniku: vejica je decimalna; "1.234" brez vejice so tisočice.
+                    if (v.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '').replace(',', '.');
                     const n = parseFloat(v);
                     return isNaN(n) ? 0 : n;
                 },
@@ -164,7 +165,9 @@
                 subtotal() { return this.lines.reduce((s, l) => s + this.lineAmount(l), 0); },
                 total() { const s = this.subtotal(); return s - this.round(s * this.num(this.discount) / 100); },
                 fmt(cents) {
-                    return (cents / 100).toLocaleString('sl-SI', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+                    const neg = cents < 0, abs = Math.abs(cents);
+                    const whole = String(Math.floor(abs / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                    return (neg ? '-' : '') + whole + ',' + String(abs % 100).padStart(2, '0') + ' €';
                 },
                 init() { if (!this.dueDate) this.updateDue(); },
             };

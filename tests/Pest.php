@@ -5,6 +5,7 @@ use App\Models\Invoice;
 use App\Models\User;
 use App\Services\Invoicing\DraftWriter;
 use App\Services\Invoicing\InvoiceIssuer;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -13,6 +14,11 @@ pest()->extend(TestCase::class)
     ->in('Feature');
 
 pest()->extend(TestCase::class)->in('Unit');
+
+// VACUUM INTO ne deluje znotraj transakcije, zato kopije testiramo z DatabaseMigrations.
+pest()->extend(TestCase::class)
+    ->use(DatabaseMigrations::class)
+    ->in('Backup');
 
 /** Prijavljen uporabnik z vklopljeno in opravljeno 2FA. */
 function signIn(): User
