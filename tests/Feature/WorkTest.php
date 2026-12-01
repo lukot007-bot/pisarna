@@ -183,3 +183,20 @@ it('pregled prihodkov sešteje izdane račune po naročnikih brez storniranih', 
     $this->get(route('revenue', ['leto' => 2026]))->assertOk()->assertSee('PRO PLUS d.o.o.')->assertSee('2.340,00 €')
         ->assertDontSee('4.680,00 €');
 });
+
+it('evidenco lahko shranim večkrat (popravek: ponovno shranjevanje istega dne)', function () {
+    signIn();
+    $rule = proPlusRule();
+
+    $this->put(route('work.save', [$rule, '2026-12']), ['days' => ['2026-11-17' => ['worked' => 1, 'rota_position' => 1, 'description' => 'popkast']]])
+        ->assertRedirect()->assertSessionHasNoErrors();
+    $this->put(route('work.save', [$rule, '2026-12']), ['days' => [
+        '2026-11-17' => ['worked' => 1, 'rota_position' => 1, 'description' => 'popkast, svet'],
+        '2026-11-18' => ['worked' => 0, 'rota_position' => 1, 'description' => ''],
+    ]])->assertRedirect()->assertSessionHasNoErrors();
+    $this->put(route('work.save', [$rule, '2026-12']), ['days' => ['2026-11-17' => ['worked' => 0, 'rota_position' => 1, 'description' => '']]])
+        ->assertRedirect();
+
+    expect(WorkEntry::count())->toBe(2)
+        ->and(WorkEntry::whereDate('date', '2026-11-17')->first()->worked)->toBeFalse();
+});
