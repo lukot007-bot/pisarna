@@ -13,54 +13,38 @@ Pisarna teče na poddomeni `pisarna.lukakotnik.com`, v mapi `/home/lukako13/pisa
    `mbstring`, `fileinfo`, `openssl`.
 4. **Email Accounts**: preveri, da obstaja `info@lukakotnik.com` (prek njega Pisarna pošlje le opozorilo, če varnostna kopija ne uspe).
 
-## 2. Prva namestitev
+## 2. Prva namestitev (cPanel → Advanced → **Terminal**)
 
-1. Paket prenesi z GitHuba: **github.com/lukot007-bot/pisarna → Releases** → `pisarna-X.Y.Z.zip`.
-   Nov paket narediš z **Actions → Release → Run workflow** (veja `main`); po ~5 minutah je v Releases.
-   (Lokalno ga lahko zgradiš tudi z `./deploy/build-release.sh`.)
-2. **File Manager**: odpri `/home/lukako13/pisarna.lukakotnik.com/`, naloži zip in ga razpakiraj (*Extract*) v to mapo.
-   Nato zip izbriši.
-3. Zaženi namestitev – ena od možnosti:
-   - **SSH**: `cd ~/pisarna.lukakotnik.com && php deploy/install.php luka@lukakotnik.com`
-   - **Brez SSH** (Cron Jobs): dodaj začasen cron *Once Per Minute*:
-     ```
-     /usr/local/bin/php /home/lukako13/pisarna.lukakotnik.com/deploy/install.php luka@lukakotnik.com
-     ```
-     Počakaj 1–2 minuti, nato cron **izbriši**. Potek je v `storage/logs/install.log`.
-     (Če se zažene večkrat, ni škode: obstoječega `.env` in baze ne prepiše; uporabniku pa vsakič nastavi novo začetno geslo.)
-4. V File Managerju odpri `storage/app/ZACETNO-GESLO.txt`, prepiši geslo in datoteko **izbriši**.
-5. Uredi `.env` (File Manager → Edit):
-   - `MAIL_PASSWORD=` geslo za `info@lukakotnik.com` (samo za opozorila o kopijah) (`MAIL_HOST` preveri v cPanel → Email Accounts → Connect Devices)
-   - `BACKUP_PASSWORD=` dolgo naključno geslo za šifriranje kopij – **shrani ga v upravitelj gesel**, brez njega kopije ni mogoče odpreti
-   - `BACKUP_ALERT_EMAIL=` kam pošljem opozorilo, če kopija ne uspe
-   - po spremembi `.env` je treba osvežiti predpomnilnik: SSH `php artisan config:cache` ali v cron enkrat `/usr/local/bin/php /home/lukako13/pisarna.lukakotnik.com/artisan config:cache`
-6. **Stalni cron** (*Once Per Minute*) za nočne kopije in druga opravila:
+Na hostingu sta `exec()` in `proc_open()` onemogočena, zato sta namestitev in posodobitev bash skripti,
+nočna kopija pa teče znotraj procesa `schedule:run`. PHP: `/opt/alt/php84/usr/bin/php`.
+
+1. Paket: **github.com/lukot007-bot/pisarna → Releases** → `pisarna-X.Y.Z.zip`; v File Managerju ga naloži v `/home/lukako13/`.
+2. **Terminal** (zamenjaj verzijo in e-naslov):
+   ```bash
+   cd ~ && unzip -oq pisarna-X.Y.Z.zip -d pisarna.lukakotnik.com && rm pisarna-X.Y.Z.zip
+   bash ~/pisarna.lukakotnik.com/deploy/install.sh luka@lukakotnik.com
    ```
-   /usr/local/bin/php /home/lukako13/pisarna.lukakotnik.com/artisan schedule:run >> /dev/null 2>&1
+   Skripta te vpraša za geslo (najmanj 12 znakov). Ponovni zagon ne prepiše `.env` ali baze.
+3. Uredi `.env` (File Manager → Edit): `BACKUP_PASSWORD` (shrani v upravitelj gesel!), `BACKUP_ALERT_EMAIL`, `MAIL_PASSWORD`
+   (samo za opozorila). Nato: `/opt/alt/php84/usr/bin/php ~/pisarna.lukakotnik.com/artisan config:cache`
+4. **Cron Jobs** – stalni cron (*Once Per Minute*):
    ```
-7. Odpri `https://pisarna.lukakotnik.com`, prijavi se, nastavi 2FA, shrani obnovitvene kode, v **Moj profil** zamenjaj geslo.
-8. **Nastavitve**: preveri podatke podjetja, naloži podpis (PNG), preveri **začetno številko računa** (34 za leto 2026).
-9. **Uvoz iz Excela**: naloži `LK_Sp_Ra_uni_2020_…xlsx`, preglej predloge in potrdi.
-10. **Test UPN QR**: preizkusi z vsaj tremi bančnimi aplikacijami, rezultate zapiši.
-11. **Varnostne kopije → Ustvari kopijo zdaj** in preveri, da uspe.
+   /opt/alt/php84/usr/bin/php /home/lukako13/pisarna.lukakotnik.com/artisan schedule:run >> /dev/null 2>&1
+   ```
+5. `https://pisarna.lukakotnik.com`: prijava → 2FA → obnovitvene kode. **Nastavitve** (podjetje, podpis, začetna številka 34),
+   **Uvoz iz Excela**, **Test UPN QR**, **Varnostne kopije → Ustvari kopijo zdaj**.
 
 ## 3. Posodobitev
 
-1. Ko je sprememba združena v `main`: **Actions → Release → Run workflow**, nato prenesi `pisarna-X.Y.Z.zip` iz **Releases**.
-2. **SSH**: naloži zip kamorkoli in zaženi
-   `php ~/pisarna.lukakotnik.com/deploy/update.php ~/pisarna-X.Y.Z.zip`
-3. **Brez SSH**: v File Managerju ustvari mapo `/home/lukako13/pisarna-posodobitve/` (izven poddomene), vanjo naloži zip
-   in dodaj začasen cron (*Once Per Five Minutes*):
+1. Ko je sprememba združena v `main`, se paket zgradi v **Releases**.
+2. Zip naloži v `/home/lukako13/` in v **Terminalu**:
+   ```bash
+   bash ~/pisarna.lukakotnik.com/deploy/update.sh ~/pisarna-X.Y.Z.zip && rm ~/pisarna-X.Y.Z.zip
    ```
-   /usr/local/bin/php /home/lukako13/pisarna.lukakotnik.com/deploy/update.php
-   ```
-   Ko se zip premakne v `pisarna-posodobitve/opravljeno/` in je v `storage/logs/update.log` vrstica »OK«, cron izbriši.
 
-Posodobitev naredi: vzdrževalni način → varnostna kopija (če ne uspe, se posodobitev prekine) → zamenjava kode
-(`.env`, baza in `storage/` ostanejo) → migracije → predpomnilniki → konec vzdrževanja.
-
-Če se kaj zalomi sredi posodobitve, ostane stran v vzdrževalnem načinu. Log je v `storage/logs/update.log`;
-zadnja kopija pred posodobitvijo je v `storage/app/backups/`.
+Posodobitev: vzdrževalni način → varnostna kopija in kopija baze → zamenjava kode (`.env`, baza in `storage/` ostanejo)
+→ migracije → predpomnilniki → konec vzdrževanja. **Če kaj spodleti, se samodejno vrneta stara koda in baza** in stran
+deluje naprej; stara verzija ostane v `~/pisarna.lukakotnik.com/.old-…` za pregled. Potek: `storage/logs/update.log`.
 
 ## 4. Obnova iz varnostne kopije
 
@@ -74,7 +58,7 @@ nato `php artisan up`.
 
 ## 5. Ob izgubi telefona (2FA)
 
-Uporabi obnovitveno kodo. Če je nimaš: SSH `php artisan pisarna:reset-2fa luka@lukakotnik.com`
+Uporabi obnovitveno kodo. Če je nimaš, v Terminalu: `/opt/alt/php84/usr/bin/php ~/pisarna.lukakotnik.com/artisan pisarna:reset-2fa luka@lukakotnik.com`
 (ali isti ukaz enkrat prek crona), nato se prijavi in 2FA nastavi znova.
 
 ## 6. Varnost – povzetek
