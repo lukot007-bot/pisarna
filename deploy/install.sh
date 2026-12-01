@@ -25,7 +25,7 @@ for ext in pdo_sqlite gd zip mbstring openssl intl fileinfo; do
 done
 
 cd "$APP"
-mkdir -p storage/app/{private,backups} storage/framework/{cache/data,sessions,views} storage/logs bootstrap/cache
+mkdir -p storage/app/{private,backups} storage/framework/{cache/data,sessions,views} storage/logs storage/fonts bootstrap/cache
 
 if [[ ! -f .env ]]; then
   cp .env.example .env

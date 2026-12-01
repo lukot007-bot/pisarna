@@ -5,48 +5,56 @@
     <title>{{ $statement->number }}</title>
     @include('pdf._styles')
     <style>
-        .days { width: 104mm; margin-top: 8mm; border: 1.4pt solid #000; }
-        .days th { font-size: 7.6pt; font-weight: bold; border: 0.7pt solid #000; border-bottom: 1.4pt solid #000; padding: 3pt; text-align: center; }
-        .days td { border: 0.7pt solid #000; padding: 0.6pt 3pt; text-align: center; font-size: 8.4pt; }
-        .sum { width: 104mm; margin-top: 7mm; border: 1.4pt solid #000; }
-        .sum td { border: 0.7pt solid #000; padding: 1.5pt 3pt; text-align: center; font-size: 8.4pt; }
+        @page { margin: 13mm 17mm 18mm; }
+        .footer { bottom: -10mm; }
+        .rule { margin: 3mm 0 4mm; }
+        .days td { padding: 1.2pt 4pt; font-size: 8pt; line-height: 1.12; }
+        .days th { padding: 2pt 4pt; }
     </style>
 </head>
 <body>
 @include('pdf._footer')
 
-<table style="width: 100%;">
-    <tr>
-        <td style="vertical-align: top; font-size: 11pt;">
-            Podjetje: <span class="b">{{ $rule->statement_label }}</span><br>
-            Termini dela za mesec: <span class="b">{{ $month }}</span>
-        </td>
-        <td style="vertical-align: top; text-align: right;">
-            {{ $issuer['invoice_place'] ?? $issuer['company_city'] }}, {{ d($statement->document_date) }}<br>
-            Št. dokumenta: {{ $statement->number }}
-        </td>
-    </tr>
-</table>
+@include('pdf._header', ['docTitle' => 'OBRAČUN', 'docNumber' => $statement->number])
 
-<table class="days">
-    <thead><tr><th style="width: 24%;">Datum</th><th style="width: 10%;">Delal</th><th>Naloga</th></tr></thead>
-    <tbody>
-    @foreach ($rows as $row)
-        <tr>
-            <td>{{ d($row['date']) }}</td>
-            <td>{{ $row['worked'] ? 1 : 0 }}</td>
-            <td>{{ $row['task'] }}</td>
-        </tr>
-    @endforeach
-    </tbody>
-</table>
+<table style="width: 100%;"><tr>
+    <td style="vertical-align: top;">
+        <div class="caps">Podjetje</div>
+        <div class="b" style="font-size: 10.5pt; margin-top: 1mm;">{{ $rule->statement_label }}</div>
+        <div>Termini dela za mesec <span class="b">{{ $month }}</span></div>
+    </td>
+    <td style="vertical-align: top; width: 45%;">
+        <table class="meta" style="width: 100%;">
+            <tr><td class="muted">Kraj in datum</td><td class="r">{{ $issuer['invoice_place'] ?? $issuer['company_city'] }}, {{ d($statement->document_date) }}</td></tr>
+            <tr><td class="muted">Obdobje</td><td class="r">{{ d($statement->period_from) }} – {{ d($statement->period_to) }}</td></tr>
+        </table>
+    </td>
+</tr></table>
 
-<table class="sum">
-    <tr><td colspan="2" class="b">Obračun</td></tr>
-    <tr><td class="b" style="width: 39%;">Št. dni dela:</td><td>{{ $statement->days_worked }}</td></tr>
-    <tr><td class="b">Skupaj eur:</td><td>{{ money($statement->total_cents) }}</td></tr>
-</table>
-
-@include('pdf._signature')
+<table style="width: 100%; margin-top: 4mm;"><tr>
+    <td style="width: 62%; vertical-align: top;">
+        <table class="lines days">
+            <thead><tr><th style="width: 30%;">Datum</th><th style="width: 13%; text-align: center;">Delal</th><th>Naloga</th></tr></thead>
+            <tbody>
+            @foreach ($rows as $row)
+                <tr>
+                    <td class="{{ $row['worked'] ? 'sb' : 'muted' }}">{{ d($row['date']) }}</td>
+                    <td class="c {{ $row['worked'] ? 'b acc' : 'muted' }}">{{ $row['worked'] ? 1 : 0 }}</td>
+                    <td class="{{ $row['worked'] ? '' : 'muted' }}">{{ $row['task'] }}</td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+    </td>
+    <td style="vertical-align: top; padding-left: 8mm;">
+        <div class="caps">Obračun</div>
+        <table style="width: 100%; margin-top: 2mm;">
+            <tr><td style="padding: 2pt 0;">Št. dni dela</td><td class="num b" style="padding: 2pt 0;">{{ $statement->days_worked }}</td></tr>
+            <tr><td style="padding: 2pt 0;">Cena na {{ $rule->unit }}</td><td class="num" style="padding: 2pt 0;">{{ money($statement->price_cents ?? $rule->price_cents) }}</td></tr>
+            <tr><td class="b" style="padding: 5pt 0; border-top: 1.2pt solid #23251F; font-size: 11pt;">Skupaj</td><td class="num b acc" style="padding: 5pt 0; border-top: 1.2pt solid #23251F; font-size: 11pt;">{{ money($statement->total_cents) }}</td></tr>
+        </table>
+        <div style="margin-top: 20mm;">@include('pdf._signature')</div>
+    </td>
+</tr></table>
 </body>
 </html>

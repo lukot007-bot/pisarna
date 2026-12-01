@@ -1,21 +1,24 @@
+{{-- Slog »Klasika« za vse dokumente: pisava Exo 2, barve Pisarne (gozdno zelena, tople sive). --}}
 <style>
-    @page { margin: 16mm 16mm 26mm 18mm; }
-    body { font-family: 'DejaVu Sans', sans-serif; font-size: 8.6pt; color: #111; line-height: 1.22; }
-    .small { font-size: 7.4pt; }
-    .muted { color: #8a8a8a; }
-    .b { font-weight: bold; }
-    .i { font-style: italic; }
+    @font-face { font-family: 'Exo2'; font-weight: normal; font-style: normal; src: url('{{ resource_path('fonts/exo2/Exo2-Regular.ttf') }}') format('truetype'); }
+    @font-face { font-family: 'Exo2'; font-weight: 600; font-style: normal; src: url('{{ resource_path('fonts/exo2/Exo2-SemiBold.ttf') }}') format('truetype'); }
+    @font-face { font-family: 'Exo2'; font-weight: bold; font-style: normal; src: url('{{ resource_path('fonts/exo2/Exo2-ExtraBold.ttf') }}') format('truetype'); }
+    @page { margin: 16mm 17mm 22mm; }
+    body { font-family: 'Exo2', 'DejaVu Sans', sans-serif; color: #23251F; font-size: 8.8pt; line-height: 1.3; }
     table { border-collapse: collapse; }
-    .head td { vertical-align: top; padding: 0; }
-    .company-name { font-size: 10.5pt; font-weight: bold; }
-    .lines { width: 100%; margin-top: 8mm; }
-    .lines th { font-size: 6.6pt; font-weight: bold; border: 0.6pt solid #9a9a9a; padding: 3pt 4pt; text-align: center; }
-    .lines td { border-left: 0.6pt solid #9a9a9a; border-right: 0.6pt solid #9a9a9a; border-bottom: 0.6pt solid #cfcfcf; background: #ededed; padding: 6pt 5pt; }
+    .b { font-weight: bold; } .sb { font-weight: 600; } .i { font-style: italic; }
+    .muted { color: #64665D; } .acc { color: #3F5E45; } .small { font-size: 7.6pt; }
+    .r { text-align: right; } .c { text-align: center; }
     .num { text-align: right; white-space: nowrap; }
-    .totals { margin-left: auto; margin-top: 8mm; width: 76mm; }
-    .totals td { border: 0.6pt solid #333; padding: 2pt 5pt; }
-    .totals td.lbl { text-align: center; width: 50%; }
-    .totals tr.final td { font-weight: bold; font-size: 9.4pt; }
-    .footer { position: fixed; bottom: -16mm; left: 0; right: 0; text-align: center; font-size: 7pt; color: #9a9a9a; line-height: 1.4; }
-    .watermark { position: fixed; top: 95mm; left: 0; right: 0; text-align: center; font-size: 72pt; color: #f0d4d4; transform: rotate(-30deg); }
+    .caps { text-transform: uppercase; letter-spacing: 1.2pt; font-size: 6.8pt; font-weight: 600; color: #64665D; }
+    .rule { height: 2pt; background: #3F5E45; margin: 5mm 0 6mm; }
+    .lines { width: 100%; }
+    .lines th { border-bottom: 1.2pt solid #23251F; padding: 4pt 4pt; font-size: 7pt; text-transform: uppercase; letter-spacing: .8pt; text-align: left; }
+    .lines td { border-bottom: .6pt solid #E1DFD7; padding: 6pt 4pt; vertical-align: top; }
+    .totals { width: 45%; margin-left: 55%; margin-top: 4mm; }
+    .totals td { padding: 2pt 4pt; }
+    .totals tr.final td { padding: 5pt 4pt; border-top: 1.2pt solid #23251F; font-size: 11pt; font-weight: bold; }
+    .meta td { padding: 1pt 0; }
+    .footer { position: fixed; bottom: -13mm; left: 0; right: 0; text-align: center; font-size: 6.8pt; color: #64665D; }
+    .watermark { position: fixed; top: 95mm; left: 0; right: 0; text-align: center; font-size: 72pt; font-weight: bold; color: #E9E7DF; transform: rotate(-30deg); }
 </style>
