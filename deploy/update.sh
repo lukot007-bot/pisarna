@@ -23,7 +23,13 @@ FROM_INBOX=0
 SWAPPED=()
 
 mkdir -p "$APP/storage/logs"
-exec > >(tee -a "$LOG") 2>&1
+# Brez exec > >(tee …): na hostingu (CageFS) ni /dev/fd. Ves izpis gre skozi cevovod na koncu skripte.
+if [[ -z "${PISARNA_LOGGING:-}" ]]; then
+  export PISARNA_LOGGING=1
+  set +e
+  bash "$0" "$@" 2>&1 | tee -a "$LOG"
+  exit "${PIPESTATUS[0]}"
+fi
 
 say()  { printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"; }
 fail() { say "NAPAKA: $*"; exit 1; }

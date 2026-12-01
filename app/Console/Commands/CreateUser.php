@@ -23,8 +23,10 @@ class CreateUser extends Command
     {
         $email = Str::lower($this->argument('email') ?? text('E-naslov', required: true));
         $user = User::where('email', $email)->first();
-        $name = $this->option('name') ?? ($user?->name ?? ($this->option('generate') ? 'Luka Kotnik' : text('Ime', default: 'Luka Kotnik', required: true)));
-        if ($this->option('generate')) {
+        $name = $this->option('name') ?? ($user?->name ?? (($this->option('generate') || ! function_exists('proc_open')) ? 'Luka Kotnik' : text('Ime', default: 'Luka Kotnik', required: true)));
+        // Brez proc_open (onemogočen na hostingu) vnos gesla ni skrit – raje ustvarimo naključno geslo.
+        $generate = $this->option('generate') || ! function_exists('proc_open');
+        if ($generate) {
             $pass = $confirm = rtrim(strtr(base64_encode(random_bytes(15)), '+/', 'Kx'), '=');
         } else {
             $pass = password('Geslo (najmanj 12 znakov)', required: true);
@@ -53,7 +55,7 @@ class CreateUser extends Command
             $this->info("Uporabnik {$email} je ustvarjen. Ob prvi prijavi nastavi 2FA.");
         }
 
-        if ($this->option('generate')) {
+        if ($generate) {
             $this->warn("Začetno geslo: {$pass}");
             $this->warn('Po prijavi ga zamenjaj (Moj profil) in izbriši ta izpis.');
         }
