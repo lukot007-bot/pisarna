@@ -30,7 +30,8 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 ## Potek dela
 1. Delo na veji (`feature/...`, `fix/...`), na koncu **pull request** v `main` prek REST API
    (`gh api repos/lukot007-bot/pisarna/pulls -f title=… -f head=… -f base=main -f body=…`; GraphQL ni na voljo).
-   Stanje CI: `gh api repos/lukot007-bot/pisarna/actions/runs`. Izdajo sproži `gh api -X POST repos/lukot007-bot/pisarna/actions/workflows/release.yml/dispatches -f ref=main`.
+   **Lastnik je dovolil (1. 12. 2026): Claude PR-je združuje sam, ko so testi na GitHubu uspešni, in sam sproži izdajo.**
+   Stanje CI: `gh api repos/lukot007-bot/pisarna/actions/runs`. Združitev: `gh api -X PUT repos/lukot007-bot/pisarna/pulls/N/merge -f merge_method=merge`. Izdajo sproži `gh api -X POST repos/lukot007-bot/pisarna/actions/workflows/release.yml/dispatches -f ref=main`.
 2. Pred commitom: `vendor/bin/pint` in `vendor/bin/pest` (vsi testi morajo uspeti). Za novo funkcionalnost napiši teste (Pest).
 3. Testi: `tests/Unit`, `tests/Feature` (RefreshDatabase), `tests/Backup` (DatabaseMigrations – `VACUUM INTO` ne dela v transakciji).
 4. Ob vsaki izdaji: povečaj `VERSION`, posodobi »Kaj je novega« v `resources/views/help.blade.php`.
