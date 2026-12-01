@@ -9,68 +9,59 @@
 @if ($preview)<div class="watermark">OSNUTEK</div>@endif
 @include('pdf._footer')
 
-@include('pdf._header', ['meta' => array_filter([
-    'Račun št.' => $invoice->number ?? '—',
-    'Kraj in datum' => ($invoice->place ?: ($issuer['invoice_place'] ?? $issuer['company_city'])).', '.d($invoice->issue_date),
-    'Rok plačila' => d($invoice->due_date),
-    'Opr. storitve' => $invoice->serviceText(),
-])])
+@include('pdf._header', ['docTitle' => 'RAČUN', 'docNumber' => $invoice->number ?? 'osnutek'])
 
-@include('pdf._recipient')
+@include('pdf._recipient', [
+    'meta' => [
+        'Kraj in datum' => ($invoice->place ?: ($issuer['invoice_place'] ?? $issuer['company_city'])).', '.d($invoice->issue_date),
+        'Rok plačila' => d($invoice->due_date),
+        'Opr. storitve' => $invoice->serviceText(),
+    ],
+    'boldMeta' => ['Rok plačila'],
+])
 
-<div style="margin-top: 7mm; font-size: 11pt;">Zadeva: <span class="b">{{ $invoice->subject }}</span></div>
+<div style="margin: 8mm 0 3mm; font-size: 11pt;">Zadeva: <span class="b">{{ $invoice->subject }}</span></div>
 
 @php $withDiscount = $invoice->hasLineDiscounts(); @endphp
 <table class="lines">
-    <thead>
-    <tr>
-        <th style="width: {{ $withDiscount ? 34 : 40 }}%;">Storitev</th>
-        <th>Enota</th>
-        <th>Cena na enoto v EUR</th>
-        <th>Št. enot</th>
-        @if ($withDiscount)<th>Popust</th>@endif
-        <th>Cena skupaj</th>
-    </tr>
-    </thead>
+    <thead><tr>
+        <th>Storitev</th>
+        <th style="width: 13%;">Enota</th>
+        <th style="width: 15%; text-align: right;">Cena</th>
+        <th style="width: 10%; text-align: right;">Količina</th>
+        @if ($withDiscount)<th style="width: 9%; text-align: right;">Popust</th>@endif
+        <th style="width: 16%; text-align: right;">Znesek</th>
+    </tr></thead>
     <tbody>
     @foreach ($invoice->lines as $line)
         <tr>
-            <td style="text-align: center; font-size: 9pt;">{{ $line->description }}</td>
-            <td style="text-align: center;">{{ $line->unit }}</td>
+            <td>{{ $line->description }}</td>
+            <td>{{ $line->unit }}</td>
             <td class="num">{{ money($line->unit_price_cents) }}</td>
             <td class="num">{{ qty($line->quantity_milli) }}</td>
             @if ($withDiscount)<td class="num">{{ $line->discount_bp ? pct($line->discount_bp) : '' }}</td>@endif
-            <td class="num" style="font-size: 9pt;">{{ money($line->amount_cents) }}</td>
+            <td class="num sb">{{ money($line->amount_cents) }}</td>
         </tr>
     @endforeach
     </tbody>
 </table>
 
 <table class="totals">
-    <tr><td class="lbl">Skupni znesek:</td><td class="num">{{ money($invoice->subtotal_cents) }}</td></tr>
-    <tr><td class="lbl">Popust:</td><td class="num">{{ pct($invoice->discount_bp) }}@if ($invoice->discount_cents) (−{{ money($invoice->discount_cents) }})@endif</td></tr>
-    <tr class="final"><td class="lbl">Končni znesek:</td><td class="num">{{ money($invoice->total_cents) }}</td></tr>
+    <tr><td>Skupaj</td><td class="num">{{ money($invoice->subtotal_cents) }}</td></tr>
+    <tr><td>Popust</td><td class="num">{{ pct($invoice->discount_bp) }}@if ($invoice->discount_cents) (−{{ money($invoice->discount_cents) }})@endif</td></tr>
+    <tr class="final"><td>Za plačilo</td><td class="num acc">{{ money($invoice->total_cents) }}</td></tr>
 </table>
 
-<div style="margin-top: 22mm; page-break-inside: avoid;">
-    <table style="width: 100%;">
-        <tr>
-            <td style="vertical-align: top; padding-right: 6mm;">
-                <div class="small i">{{ $issuer['payment_text'] }}</div>
-                @if ($invoice->rf_reference)<div class="small i" style="margin-top: 2mm;">Pri plačilu navedite referenco: <span class="b">{{ $invoice->rf_reference }}</span></div>@endif
-                <div class="small i" style="margin-top: 4mm;">{{ $issuer['vat_note'] }}</div>
-                @if (! empty($issuer['vat_statement']))<div class="small i">{{ $issuer['vat_statement'] }}</div>@endif
-            </td>
-            @if ($qr)
-                <td style="width: 34mm; vertical-align: top; text-align: center;">
-                    <img src="{{ $qr }}" style="width: 32mm; height: 32mm;">
-                    <div class="small muted">UPN QR – plačilo z mobilno banko</div>
-                </td>
-            @endif
-        </tr>
-    </table>
-</div>
-
-@include('pdf._signature')
+<table style="width: 100%; margin-top: 14mm; page-break-inside: avoid;"><tr>
+    @if ($qr)
+        <td style="width: 30mm; vertical-align: top;"><img src="{{ $qr }}" style="width: 27mm;"><div class="muted" style="font-size: 6.4pt;">UPN QR</div></td>
+    @endif
+    <td style="vertical-align: top; padding-left: {{ $qr ? 3 : 0 }}mm; font-size: 7.6pt; line-height: 1.4;">
+        {{ $issuer['payment_text'] }}<br>
+        @if ($invoice->rf_reference)Referenca: <span class="b">{{ $invoice->rf_reference }}</span><br>@endif
+        <br><span class="muted">{{ $issuer['vat_note'] }} {{ $issuer['vat_statement'] ?? '' }}</span>
+    </td>
+    <td style="width: 55mm; vertical-align: bottom;">@include('pdf._signature')</td>
+</tr></table>
 </body>
 </html>

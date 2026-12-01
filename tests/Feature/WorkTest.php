@@ -200,3 +200,14 @@ it('evidenco lahko shranim večkrat (popravek: ponovno shranjevanje istega dne)'
     expect(WorkEntry::count())->toBe(2)
         ->and(WorkEntry::whereDate('date', '2026-11-17')->first()->worked)->toBeFalse();
 });
+
+it('PDF obračuna z 31 dnevi je na eni strani', function () {
+    $rule = proPlusRule();
+    $service = app(StatementService::class);
+    $statement = $service->forPeriod($rule, 2026, 11);
+    $service->saveDays($statement, collect(november2026())->map(fn ($d) => ['worked' => 1, 'description' => $d])->all());
+    $statement = $service->lock($statement->fresh());
+
+    $pdf = Storage::disk('local')->get($statement->pdf_path);
+    expect(preg_match_all('#/Type\s*/Page[^s]#', $pdf))->toBe(1);
+});

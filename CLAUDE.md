@@ -48,6 +48,12 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 - Gradniki: `card`, `btn-primary|secondary|quiet|danger`, `input`, `label`, `badge t-grey|t-ink|t-ok|t-warn|t-accent`, `notice ok|warn`, `kpi`, `list`, `h1.page`, `h2.sec`, `<x-icon name="…">`.
 - Telefon (< 768 px): spodnja vrstica z zavihki; tabele dopolni s karticami (`md:hidden` / `hidden md:block`).
 
+## Dokumenti (PDF)
+- Vsi dokumenti v slogu »Klasika« (0.6.0): skupni deli `resources/views/pdf/_styles|_header|_recipient|_signature|_footer`.
+  Pisava Exo 2 (TTF) v `resources/fonts/exo2`, predpomnilnik dompdf v `storage/fonts` (mora obstajati).
+- Nov dokument: vključi `_styles`, `_header` (`docTitle`, `docNumber`), `_recipient` (`meta`), `_signature`, `_footer`.
+- Obračun PRO PLUS mora biti na eni strani (31 dni) – test v `WorkTest`.
+
 ## Strežnik
 - cPanel (lukako13), aplikacija v `~/pisarna.lukakotnik.com`, document root `public/`. PHP CLI: `/opt/alt/php84/usr/bin/php`.
 - Lastnik ukaze izvaja v cPanel → Terminal; Claude do strežnika nima neposrednega dostopa – pripravi točne ukaze.
@@ -77,4 +83,3 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 - Letni izvoz: knjiga izdanih računov (XLSX) + ZIP vseh PDF-jev.
 - Uvoz izpiska N26 (CSV) za označevanje plačanih računov (ujemanje po znesku in RF referenci) – potreben vzorec CSV.
 - Jutranji povzetek po e-pošti (zapadli računi, potekle ponudbe, neuspela kopija).
-- Nova oblika dokumentov: lastniku je všeč predlog 1 »Klasika« (veja `design/predlogi`, pisava Exo 2 v `resources/fonts`); uvedba kasneje.

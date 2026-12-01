@@ -55,7 +55,7 @@ it('PDF ponudbe ima pogoje, opombo, opombo o DDV in ime po vzorcu', function () 
         'quote' => $quote->load('lines', 'customer'), 'issuer' => app(Settings::class)->issuerSnapshot(),
         'customer' => $quote->customer->snapshot(), 'signature' => null,
     ])->render();
-    expect($html)->toContain('Ponudba št.')->toContain('P-2026-001')->toContain('Velja do')
+    expect($html)->toContain('PONUDBA')->toContain('P-2026-001')->toContain('Velja do')
         ->toContain('Avtorske pravice ostanejo avtorju.')->toContain('Najem opreme po dogovoru.')
         ->toContain('94. člena ZDDV-1')->toContain('1.003,50 €');
 

@@ -104,7 +104,7 @@ for sub in migrations factories seeders; do
     mv "$STAGE/database/$sub" "$APP/database/$sub"
   fi
 done
-mkdir -p "$APP"/storage/app/{private,backups} "$APP"/storage/framework/{cache/data,sessions,views} "$APP/storage/logs"
+mkdir -p "$APP"/storage/app/{private,backups} "$APP"/storage/framework/{cache/data,sessions,views} "$APP/storage/logs" "$APP/storage/fonts"
 
 PHASE="migracije"
 artisan migrate --force

@@ -8,70 +8,65 @@
 <body>
 @include('pdf._footer')
 
-@include('pdf._header', ['meta' => [
-    'Ponudba št.' => $quote->number,
+@include('pdf._header', ['docTitle' => 'PONUDBA', 'docNumber' => $quote->number])
+
+@include('pdf._recipient', ['recipientLabel' => 'Prejemnik ponudbe', 'meta' => [
     'Kraj in datum' => ($issuer['invoice_place'] ?? $issuer['company_city']).', '.d($quote->issue_date),
     'Velja do' => d($quote->valid_until),
-]])
+], 'boldMeta' => ['Velja do']])
 
-@include('pdf._recipient', ['recipientLabel' => 'Prejemnik ponudbe:'])
-
-<div style="margin-top: 7mm; font-size: 11pt;">Zadeva: <span class="b">{{ $quote->subject }}</span></div>
+<div style="margin: 8mm 0 3mm; font-size: 11pt;">Zadeva: <span class="b">{{ $quote->subject }}</span></div>
 
 @php $withDiscount = $quote->hasLineDiscounts(); @endphp
 <table class="lines">
-    <thead>
-    <tr>
-        <th style="width: {{ $withDiscount ? 34 : 40 }}%;">Storitev</th>
-        <th>Enota</th>
-        <th>Cena na enoto v EUR</th>
-        <th>Št. enot</th>
-        @if ($withDiscount)<th>Popust</th>@endif
-        <th>Cena skupaj</th>
-    </tr>
-    </thead>
+    <thead><tr>
+        <th>Storitev</th>
+        <th style="width: 13%;">Enota</th>
+        <th style="width: 15%; text-align: right;">Cena</th>
+        <th style="width: 10%; text-align: right;">Količina</th>
+        @if ($withDiscount)<th style="width: 9%; text-align: right;">Popust</th>@endif
+        <th style="width: 16%; text-align: right;">Znesek</th>
+    </tr></thead>
     <tbody>
     @foreach ($quote->lines as $line)
         <tr>
-            <td style="text-align: center; font-size: 9pt;">{{ $line->description }}</td>
-            <td style="text-align: center;">{{ $line->unit }}</td>
+            <td>{{ $line->description }}</td>
+            <td>{{ $line->unit }}</td>
             <td class="num">{{ money($line->unit_price_cents) }}</td>
             <td class="num">{{ qty($line->quantity_milli) }}</td>
             @if ($withDiscount)<td class="num">{{ $line->discount_bp ? pct($line->discount_bp) : '' }}</td>@endif
-            <td class="num" style="font-size: 9pt;">{{ money($line->amount_cents) }}</td>
+            <td class="num sb">{{ money($line->amount_cents) }}</td>
         </tr>
     @endforeach
     </tbody>
 </table>
 
 <table class="totals">
-    <tr><td class="lbl">Skupni znesek:</td><td class="num">{{ money($quote->subtotal_cents) }}</td></tr>
-    <tr><td class="lbl">Popust:</td><td class="num">{{ pct($quote->discount_bp) }}@if ($quote->discount_cents) (−{{ money($quote->discount_cents) }})@endif</td></tr>
-    <tr class="final"><td class="lbl">Končni znesek:</td><td class="num">{{ money($quote->total_cents) }}</td></tr>
+    <tr><td>Skupaj</td><td class="num">{{ money($quote->subtotal_cents) }}</td></tr>
+    <tr><td>Popust</td><td class="num">{{ pct($quote->discount_bp) }}@if ($quote->discount_cents) (−{{ money($quote->discount_cents) }})@endif</td></tr>
+    <tr class="final"><td>Končni znesek</td><td class="num acc">{{ money($quote->total_cents) }}</td></tr>
 </table>
 
 @if ($quote->note)
-    <div style="margin-top: 8mm; page-break-inside: avoid;">
-        <div class="b">Opomba</div>
-        <div style="white-space: pre-line;">{{ $quote->note }}</div>
+    <div style="margin-top: 9mm; page-break-inside: avoid;">
+        <div class="caps">Opomba</div>
+        <div style="white-space: pre-line; margin-top: 1mm;">{{ $quote->note }}</div>
     </div>
 @endif
 
 @php $terms = collect(preg_split('/\R/', (string) $quote->terms))->map(fn ($t) => trim($t))->filter(); @endphp
 @if ($terms->isNotEmpty())
     <div style="margin-top: 6mm; page-break-inside: avoid;">
-        <div class="b">Pogoji</div>
-        <ul style="margin: 1mm 0 0 4mm; padding: 0;" class="small">
+        <div class="caps">Pogoji</div>
+        <ul style="margin: 1mm 0 0 4mm; padding: 0; font-size: 7.8pt; line-height: 1.45;">
             @foreach ($terms as $t)<li>{{ $t }}</li>@endforeach
         </ul>
     </div>
 @endif
 
-<div style="margin-top: 6mm;">
-    <div class="small i">{{ $issuer['vat_note'] }}</div>
-    @if (! empty($issuer['vat_statement']))<div class="small i">{{ $issuer['vat_statement'] }}</div>@endif
-</div>
-
-@include('pdf._signature')
+<table style="width: 100%; margin-top: 10mm; page-break-inside: avoid;"><tr>
+    <td style="vertical-align: bottom;" class="muted small">{{ $issuer['vat_note'] }} {{ $issuer['vat_statement'] ?? '' }}</td>
+    <td style="width: 55mm; vertical-align: bottom;">@include('pdf._signature')</td>
+</tr></table>
 </body>
 </html>
