@@ -18,7 +18,8 @@
                 </div>
                 <div class="hidden flex-wrap gap-2 md:flex">
                     <a href="{{ route('invoices.create') }}" class="btn-band"><x-icon name="plus" /> Nov račun</a>
-                    <a href="{{ route('work.index') }}" class="btn-band-o"><x-icon name="calendar" /> Evidenca</a>
+                    <a href="{{ route('work.index') }}" class="btn-band-o"><x-icon name="calendar" /> PRO PLUS</a>
+                    <a href="{{ route('astera.create') }}" class="btn-band-o"><x-icon name="camera" /> Astera dogodek</a>
                     <a href="{{ route('quotes.create') }}" class="btn-band-o"><x-icon name="quote" /> Nova ponudba</a>
                 </div>
             </div>
@@ -79,6 +80,20 @@
                     <p class="text-sm text-muted">Nastavi pravilo obračuna za PRO PLUS.</p>
                 </a>
             @endif
+
+            <a href="{{ route('astera.index') }}" class="card block hover:outline-2 hover:outline-accent">
+                <h2 class="sec mb-1">Astera</h2>
+                @if ($asteraOpen->isEmpty())
+                    <p class="text-sm text-muted">Vsi dogodki so obračunani.</p>
+                @else
+                    <p class="text-sm text-muted">Neobračunano od {{ d($asteraOpen->first()->date) }}</p>
+                    <div class="mt-3 flex items-end justify-between">
+                        <div><span class="block text-3xl font-extrabold tabular-nums">{{ $asteraOpen->count() }}</span><span class="text-sm text-muted">{{ $asteraOpen->count() === 1 ? 'dogodek' : 'dogodkov' }}</span></div>
+                        <div class="text-right"><span class="block text-xl font-bold tabular-nums">{{ \App\Models\WorkEvent::hours($asteraOpen->sum('minutes')) }} h</span><span class="text-sm text-muted">skupaj</span></div>
+                    </div>
+                @endif
+                <span class="btn-secondary mt-4 w-full"><x-icon name="plus" /> Nov dogodek / evidenca</span>
+            </a>
 
             @if ($quotes->isNotEmpty())
                 <section class="card">

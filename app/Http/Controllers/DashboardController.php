@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Enums\QuoteStatus;
 use App\Models\BillingRule;
+use App\Models\EventSettlement;
 use App\Models\Invoice;
 use App\Models\Quote;
 use App\Models\Statement;
 use App\Models\WorkEntry;
+use App\Models\WorkEvent;
 use App\Services\Backup\BackupManager;
 use Illuminate\Support\Carbon;
 
@@ -67,6 +69,12 @@ class DashboardController extends Controller
             $todo->push(['url' => route('quotes.show', $q), 't' => "Ponudba {$q->number} je potekla", 's' => $q->customer?->name.' · označi kot sprejeto ali zavrnjeno', 'tone' => 'warn']);
         }
 
+        // Astera
+        $asteraOpen = WorkEvent::whereNull('settlement_id')->orderBy('date')->get(['id', 'date', 'minutes']);
+        foreach (EventSettlement::whereNull('amount_cents')->whereNotNull('sent_at')->orderBy('period_to')->get() as $s) {
+            $todo->push(['url' => route('astera.settlements.show', $s), 't' => 'Astera: vpiši znesek obračuna', 's' => $s->label().' · '.$s->events_count.' dogodkov', 'tone' => 'accent']);
+        }
+
         $lastBackup = $backups->latest();
 
         return view('dashboard', [
@@ -80,6 +88,7 @@ class DashboardController extends Controller
             'quotes' => $quotes->reject(fn (Quote $q) => $q->isExpired()),
             'todo' => $todo,
             'work' => $work,
+            'asteraOpen' => $asteraOpen,
             'lastBackup' => $lastBackup,
             'backupStale' => ! $lastBackup || $lastBackup['created_at']->lt(now()->subHours(36)),
         ]);

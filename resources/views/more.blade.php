@@ -2,6 +2,7 @@
     $groups = [
         'Delo' => [
             ['quotes.index', 'quote', 'Ponudbe', 'Ponudbe in pretvorba v račun'],
+            ['invoices.index', 'receipt', 'Računi', 'Vsi računi'],
             ['customers.index', 'users', 'Naročniki', 'Podatki za račune'],
             ['price-items.index', 'tag', 'Cenik', 'Storitve in cene'],
             ['revenue', 'chart', 'Prihodki', 'Letni pregled po naročnikih'],

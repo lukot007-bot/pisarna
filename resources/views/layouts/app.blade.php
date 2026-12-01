@@ -2,7 +2,8 @@
     $nav = [
         ['dashboard', 'Pregled', 'dashboard'],
         ['invoices.index', 'Računi', 'invoices.*'],
-        ['work.index', 'Evidenca', 'work.*'],
+        ['work.index', 'PRO PLUS', 'work.*'],
+        ['astera.index', 'Astera', 'astera.*'],
         ['quotes.index', 'Ponudbe', 'quotes.*'],
         ['customers.index', 'Naročniki', 'customers.*'],
         ['price-items.index', 'Cenik', 'price-items.*'],
@@ -11,6 +12,7 @@
     $overdueCount = \App\Models\Invoice::overdue()->count();
     $lastBackup = app(\App\Services\Backup\BackupManager::class)->latest();
     $backupStale = ! $lastBackup || $lastBackup['created_at']->lt(now()->subHours(36));
+    $asteraOpen = \App\Models\WorkEvent::whereNull('settlement_id')->count();
     $moreActive = request()->routeIs('more', 'settings.*', 'import.*', 'backups.*', 'audit.*', 'qr-test.*', 'account.*', 'help', 'revenue', 'customers.*', 'price-items.*');
 @endphp
 <!DOCTYPE html>
@@ -71,9 +73,9 @@
     <a href="{{ route('invoices.index') }}" @class(['on' => request()->routeIs('invoices.*')])><x-icon name="receipt" size="22" />Računi
         @if ($overdueCount)<span class="pip">{{ $overdueCount }}</span>@endif</a>
     <a href="{{ route('invoices.create') }}" aria-label="Nov račun"><span class="plus"><x-icon name="plus" size="24" /></span>Nov</a>
-    <a href="{{ route('work.index') }}" @class(['on' => request()->routeIs('work.*')])><x-icon name="calendar" size="22" />Evidenca</a>
-    <a href="{{ route('more') }}" @class(['on' => $moreActive || request()->routeIs('quotes.*')])><x-icon name="menu" size="22" />Več
-        @if ($backupStale)<span class="pip">!</span>@endif</a>
+    <a href="{{ route('work.index') }}" @class(['on' => request()->routeIs('work.*')])><x-icon name="calendar" size="22" />PRO PLUS</a>
+    <a href="{{ route('astera.index') }}" @class(['on' => request()->routeIs('astera.*')])><x-icon name="camera" size="22" />Astera
+        @if ($asteraOpen)<span class="pip !bg-accent">{{ $asteraOpen }}</span>@endif</a>
 </nav>
 </body>
 </html>
