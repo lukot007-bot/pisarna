@@ -57,5 +57,10 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 1. ✅ Temelji in računi (0.1.0)
 2. ✅ Evidenca dela in obračun PRO PLUS (0.2.0) – prvič vzporedno z Excelom za 16. 12. 2026–15. 1. 2027
 3. ✅ Ponudbe (0.3.0)
-4. Google koledar (servisni račun, samo branje, samo dogodki »24ur - «)
+4. ⏸ Google koledar (servisni račun, samo branje, samo dogodki »24ur - «) – **odloženo** (lastnik, 1. 12. 2026); evidenca se vnaša ročno
 5. E-računi (e-SLOG 2.0) – obvezno za podjetja od 1. 1. 2028
+
+## Možna naslednja dela (iz »Kasneje« v navodilih)
+- Letni izvoz: knjiga izdanih računov (XLSX) + ZIP vseh PDF-jev.
+- Uvoz izpiska N26 (CSV) za označevanje plačanih računov (ujemanje po znesku in RF referenci) – potreben vzorec CSV.
+- Jutranji povzetek po e-pošti (zapadli računi, potekle ponudbe, neuspela kopija).
