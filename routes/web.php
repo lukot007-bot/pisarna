@@ -10,6 +10,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HelpController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\MoreController;
 use App\Http\Controllers\PriceItemController;
 use App\Http\Controllers\QrTestController;
 use App\Http\Controllers\QuoteController;
@@ -84,6 +85,7 @@ Route::middleware(['auth', 'two-factor'])->group(function () {
     Route::post('/qr-test', [QrTestController::class, 'store'])->name('qr-test.store');
 
     Route::get('/pomoc', HelpController::class)->name('help');
+    Route::get('/vec', MoreController::class)->name('more');
 
     Route::get('/evidenca', [WorkController::class, 'index'])->name('work.index');
     Route::get('/evidenca/pravilo/novo', [WorkController::class, 'createRule'])->name('work.rules.create');

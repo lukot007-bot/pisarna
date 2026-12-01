@@ -17,10 +17,10 @@
     ];
 @endphp
 <x-app-layout title="Nastavitve">
-    <h1 class="mb-4 text-2xl font-semibold">Nastavitve</h1>
+    <h1 class="page mb-4">Nastavitve</h1>
 
     @if ($errors->any())
-        <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <div class="mb-4 notice warn">
             <ul class="list-inside list-disc">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
         </div>
     @endif
@@ -29,7 +29,7 @@
         @csrf @method('PUT')
         @foreach ($groups as $heading => $keys)
             <div class="card">
-                <h2 class="mb-4 font-semibold">{{ $heading }}</h2>
+                <h2 class="sec mb-4">{{ $heading }}</h2>
                 <div class="grid gap-4 md:grid-cols-2">
                     @foreach ($keys as $key)
                         @php $locked = in_array($key, ['invoice_start_year', 'invoice_start_seq']) && $startLocked; @endphp
@@ -40,7 +40,7 @@
                             @else
                                 <input class="input" name="{{ $key }}" value="{{ old($key, $values[$key]) }}" @disabled($locked)>
                             @endif
-                            @if (isset($hints[$key]))<p class="mt-1 text-xs text-slate-500">{{ $hints[$key] }}</p>@endif
+                            @if (isset($hints[$key]))<p class="mt-1 text-xs text-muted">{{ $hints[$key] }}</p>@endif
                             @error($key)<p class="error">{{ $message }}</p>@enderror
                         </div>
                     @endforeach
@@ -48,14 +48,14 @@
             </div>
         @endforeach
         <button class="btn-primary">Shrani nastavitve</button>
-        <p class="text-xs text-slate-500">Spremembe veljajo za nove račune. Izdani računi imajo podatke zamrznjene.</p>
+        <p class="text-xs text-muted">Spremembe veljajo za nove račune. Izdani računi imajo podatke zamrznjene.</p>
     </form>
 
     <form method="POST" action="{{ route('settings.signature') }}" enctype="multipart/form-data" class="card mt-6 space-y-3">
         @csrf
-        <h2 class="font-semibold">Podpis</h2>
-        @if ($hasSignature)<img src="{{ route('settings.signature.show') }}" alt="podpis" class="h-16 rounded border border-slate-200 bg-white p-1">@endif
-        <p class="text-sm text-slate-600">PNG s prozornim ozadjem, priporočeno vsaj 600 px širine.</p>
+        <h2 class="sec">Podpis</h2>
+        @if ($hasSignature)<img src="{{ route('settings.signature.show') }}" alt="podpis" class="h-16 rounded border border-line bg-white p-1">@endif
+        <p class="text-sm text-muted">PNG s prozornim ozadjem, priporočeno vsaj 600 px širine.</p>
         <input type="file" name="signature" accept="image/png" class="block text-sm" required>
         @error('signature')<p class="error">{{ $message }}</p>@enderror
         <button class="btn-secondary">Naloži podpis</button>

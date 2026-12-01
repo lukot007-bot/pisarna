@@ -1,7 +1,7 @@
 <x-app-layout title="Pravilo obračuna">
-    <h1 class="mb-4 text-2xl font-semibold">{{ $rule->exists ? 'Pravilo: '.$rule->name : 'Novo pravilo obračuna' }}</h1>
+    <h1 class="page mb-4">{{ $rule->exists ? 'Pravilo: '.$rule->name : 'Novo pravilo obračuna' }}</h1>
     @if ($errors->any())
-        <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <div class="mb-4 notice warn">
             <ul class="list-inside list-disc">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
         </div>
     @endif
@@ -26,7 +26,7 @@
             </div>
             <div class="md:col-span-2"><label class="label">Vrstica na računu</label><input class="input" name="line_description" value="{{ old('line_description', $rule->line_description) }}" required></div>
         </div>
-        <fieldset class="rounded-md border border-slate-200 p-4">
+        <fieldset class="rounded-md border border-line p-4">
             <legend class="px-1 text-sm font-semibold">Dežurstvo (mesto v vrsti, menja se vsak ponedeljek)</legend>
             <label class="mb-3 flex items-center gap-2 text-sm"><input type="hidden" name="rota_enabled" value="0"><input type="checkbox" name="rota_enabled" value="1" @checked(old('rota_enabled', $rule->rota_enabled))> Predizpolni mesto v vrsti</label>
             <div class="grid gap-4 md:grid-cols-3">
@@ -37,7 +37,7 @@
         </fieldset>
         <label class="flex items-center gap-2 text-sm"><input type="hidden" name="show_zero_days" value="0"><input type="checkbox" name="show_zero_days" value="1" @checked(old('show_zero_days', $rule->show_zero_days))> Na obračunu izpiši tudi dneve z 0</label>
         <label class="flex items-center gap-2 text-sm"><input type="hidden" name="active" value="0"><input type="checkbox" name="active" value="1" @checked(old('active', $rule->active))> Aktivno</label>
-        <p class="text-xs text-slate-500">Sprememba cene velja za obračune, ki še niso zaklenjeni.</p>
+        <p class="text-xs text-muted">Sprememba cene velja za obračune, ki še niso zaklenjeni.</p>
         <div class="flex gap-2"><button class="btn-primary">Shrani</button><a class="btn-secondary" href="{{ route('work.index') }}">Prekliči</a></div>
     </form>
 </x-app-layout>

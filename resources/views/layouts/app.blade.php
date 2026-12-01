@@ -1,13 +1,3 @@
-<!DOCTYPE html>
-<html lang="sl">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
-    <title>{{ isset($title) ? $title.' · ' : '' }}Pisarna</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
 @php
     $nav = [
         ['dashboard', 'Pregled', 'dashboard'],
@@ -16,66 +6,74 @@
         ['quotes.index', 'Ponudbe', 'quotes.*'],
         ['customers.index', 'Naročniki', 'customers.*'],
         ['price-items.index', 'Cenik', 'price-items.*'],
-    ];
-    $more = [
         ['revenue', 'Prihodki', 'revenue'],
-        ['settings.edit', 'Nastavitve', 'settings.*'],
-        ['import.create', 'Uvoz iz Excela', 'import.*'],
-        ['backups.index', 'Varnostne kopije', 'backups.*'],
-        ['audit.index', 'Dnevnik', 'audit.*'],
-        ['qr-test.index', 'Test UPN QR', 'qr-test.*'],
-        ['account.edit', 'Moj profil', 'account.*'],
-        ['help', 'Pomoč', 'help'],
     ];
+    $overdueCount = \App\Models\Invoice::overdue()->count();
+    $lastBackup = app(\App\Services\Backup\BackupManager::class)->latest();
+    $backupStale = ! $lastBackup || $lastBackup['created_at']->lt(now()->subHours(36));
+    $moreActive = request()->routeIs('more', 'settings.*', 'import.*', 'backups.*', 'audit.*', 'qr-test.*', 'account.*', 'help', 'revenue', 'customers.*', 'price-items.*');
 @endphp
-<header class="border-b border-slate-200 bg-white" x-data="{ open: false, more: false }">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <a href="{{ route('dashboard') }}" class="text-lg font-semibold tracking-tight text-sky-800">Pisarna</a>
-        <nav class="hidden items-center gap-1 md:flex">
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#3F5E45">
+    <title>{{ isset($title) ? $title.' · ' : '' }}Pisarna</title>
+    <link rel="preload" href="/fonts/exo2/exo-2-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="has-tabs min-h-screen antialiased">
+<nav class="top border-b border-line bg-white" aria-label="Glavni meni">
+    <div class="mx-auto flex max-w-6xl items-center gap-x-5 px-4">
+        <a href="{{ route('dashboard') }}" class="py-3 text-lg font-extrabold tracking-[.14em] text-ink">PISARNA</a>
+        <div class="hidden flex-wrap gap-x-5 md:flex">
             @foreach ($nav as [$route, $label, $pattern])
-                <a href="{{ route($route) }}"
-                   class="rounded-md px-3 py-2 text-sm font-medium {{ request()->routeIs($pattern) ? 'bg-sky-50 text-sky-800' : 'text-slate-600 hover:bg-slate-100' }}">{{ $label }}</a>
+                <a href="{{ route($route) }}" @class(['nav', 'on' => request()->routeIs($pattern)])>
+                    {{ $label }}@if ($route === 'invoices.index' && $overdueCount)<span class="badge t-warn ml-1 !px-1.5 !py-0 before:!hidden">{{ $overdueCount }}</span>@endif
+                </a>
             @endforeach
-            <div class="relative">
-                <button type="button" @click="more = !more" @click.outside="more = false"
-                        class="rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Več ▾</button>
-                <div x-cloak x-show="more" class="absolute right-0 z-20 mt-1 w-52 rounded-md border border-slate-200 bg-white py-1 shadow-lg">
-                    @foreach ($more as [$route, $label, $pattern])
-                        <a href="{{ route($route) }}" class="block px-4 py-2 text-sm {{ request()->routeIs($pattern) ? 'bg-sky-50 text-sky-800' : 'text-slate-700 hover:bg-slate-50' }}">{{ $label }}</a>
-                    @endforeach
-                    <form method="POST" action="{{ route('logout') }}" class="border-t border-slate-100">
-                        @csrf
-                        <button class="block w-full px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50">Odjava</button>
-                    </form>
-                </div>
-            </div>
-        </nav>
-        <button type="button" class="md:hidden btn-secondary" @click="open = !open">Meni</button>
+        </div>
+        <div class="ml-auto flex items-center gap-1">
+            <a href="{{ route('help') }}" @class(['ico', 'on' => request()->routeIs('help')]) title="Pomoč" aria-label="Pomoč"><x-icon name="help" /></a>
+            <a href="{{ route('backups.index') }}" @class(['ico relative', 'on' => request()->routeIs('backups.*')]) title="Varnostne kopije" aria-label="Varnostne kopije">
+                <x-icon name="shield" />@if ($backupStale)<span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-warn"></span>@endif</a>
+            <a href="{{ route('more') }}" @class(['ico', 'on' => request()->routeIs('more', 'settings.*', 'import.*', 'audit.*', 'qr-test.*', 'account.*')]) title="Nastavitve in orodja" aria-label="Nastavitve in orodja"><x-icon name="settings" /></a>
+            <form method="POST" action="{{ route('logout') }}" class="hidden md:block">@csrf
+                <button class="ico cursor-pointer" title="Odjava" aria-label="Odjava"><x-icon name="logout" /></button></form>
+        </div>
     </div>
-    <div x-cloak x-show="open" class="border-t border-slate-200 px-4 py-2 md:hidden">
-        @foreach (array_merge($nav, $more) as [$route, $label, $pattern])
-            <a href="{{ route($route) }}" class="block rounded px-2 py-2 text-sm {{ request()->routeIs($pattern) ? 'bg-sky-50 text-sky-800' : 'text-slate-700' }}">{{ $label }}</a>
-        @endforeach
-        <form method="POST" action="{{ route('logout') }}">@csrf<button class="w-full px-2 py-2 text-left text-sm text-slate-700">Odjava</button></form>
-    </div>
-</header>
+</nav>
 
-<main class="mx-auto max-w-6xl px-4 py-6">
+{{ $band ?? '' }}
+
+<main class="mx-auto max-w-6xl px-4 {{ isset($band) ? '-mt-10 pb-10' : 'py-6' }}">
     @if (session('status'))
-        <div class="mb-4 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800 whitespace-pre-line">{{ session('status') }}</div>
+        <div class="notice ok mb-4 whitespace-pre-line" role="status">{{ session('status') }}</div>
     @endif
     @if (session('error'))
-        <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 whitespace-pre-line">{{ session('error') }}</div>
+        <div class="notice warn mb-4 whitespace-pre-line">{{ session('error') }}</div>
     @endif
     @error('invoice')
-        <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{{ $message }}</div>
+        <div class="notice warn mb-4">{{ $message }}</div>
     @enderror
 
     {{ $slot }}
 </main>
 
-<footer class="mx-auto max-w-6xl px-4 pb-8 text-xs text-slate-400">
+<footer class="mx-auto max-w-6xl px-4 pb-8 text-xs text-muted">
     Pisarna {{ trim((string) @file_get_contents(base_path('VERSION'))) }} · <a href="{{ route('help') }}" class="hover:underline">Pomoč in novosti</a>
 </footer>
+
+<nav class="tabbar" aria-label="Glavni meni (telefon)">
+    <a href="{{ route('dashboard') }}" @class(['on' => request()->routeIs('dashboard')])><x-icon name="home" size="22" />Pregled</a>
+    <a href="{{ route('invoices.index') }}" @class(['on' => request()->routeIs('invoices.*')])><x-icon name="receipt" size="22" />Računi
+        @if ($overdueCount)<span class="pip">{{ $overdueCount }}</span>@endif</a>
+    <a href="{{ route('invoices.create') }}" aria-label="Nov račun"><span class="plus"><x-icon name="plus" size="24" /></span>Nov</a>
+    <a href="{{ route('work.index') }}" @class(['on' => request()->routeIs('work.*')])><x-icon name="calendar" size="22" />Evidenca</a>
+    <a href="{{ route('more') }}" @class(['on' => $moreActive || request()->routeIs('quotes.*')])><x-icon name="menu" size="22" />Več
+        @if ($backupStale)<span class="pip">!</span>@endif</a>
+</nav>
 </body>
 </html>

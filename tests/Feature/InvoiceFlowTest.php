@@ -102,7 +102,7 @@ it('seznam računov prikaže zapadle', function () {
 
     expect($old->fresh()->isOverdue())->toBeTrue()->and($fresh->isOverdue())->toBeFalse();
     $this->get(route('invoices.index', ['stanje' => 'overdue']))->assertOk()->assertSee('34/2026')->assertDontSee('35/2026');
-    $this->get(route('dashboard'))->assertOk()->assertSee('Zapadli računi');
+    $this->get(route('dashboard'))->assertOk()->assertSee('Zapadlo')->assertSee('Račun 34/2026 je zapadel');
 });
 
 it('osnutek lahko izbrišem, izdanega ne', function () {

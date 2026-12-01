@@ -1,11 +1,11 @@
 <x-app-layout title="Pomoč">
-    <h1 class="mb-4 text-2xl font-semibold">Pomoč in novosti</h1>
+    <h1 class="page mb-4">Pomoč in novosti</h1>
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="card space-y-4 text-sm lg:col-span-2">
-            <h2 class="text-lg font-semibold">Kako deluje</h2>
+            <h2 class="sec text-lg">Kako deluje</h2>
             <div>
                 <h3 class="font-semibold">Računi</h3>
-                <ol class="ml-5 list-decimal space-y-1 text-slate-700">
+                <ol class="ml-5 list-decimal space-y-1 text-ink">
                     <li><strong>Osnutek</strong>: izberi naročnika, dodaj vrstice iz cenika (začni tipkati) ali proste vrstice. Osnutek lahko poljubno urejaš, nima še številke.</li>
                     <li><strong>Izdaja</strong>: dodeli se naslednja zaporedna številka (npr. 34/2026), podatki naročnika in podjetja se zamrznejo, PDF z UPN QR se shrani. Izdanega računa ni mogoče več urejati ali izbrisati.</li>
                     <li><strong>Izvoz</strong>: »Prenesi PDF« prenese shranjeni PDF (ime npr. <code>LKPhoto_2026_Račun_034-December_2026.pdf</code>, vzorec v Nastavitvah). Pošlješ ga sam, kakor želiš.</li>
@@ -15,7 +15,7 @@
             </div>
             <div>
                 <h3 class="font-semibold">Evidenca dela in obračun PRO PLUS</h3>
-                <ol class="ml-5 list-decimal space-y-1 text-slate-700">
+                <ol class="ml-5 list-decimal space-y-1 text-ink">
                     <li><strong>Evidenca</strong> prikaže trenutno obdobje (16. – 15.). Za vsak dan, ko si delal, obkljukaj »Delal« in vpiši opis (npr. »popkast, svet«). Mesto v vrsti je predizpolnjeno; po potrebi ga spremeni.</li>
                     <li>Ob koncu obdobja <strong>Zakleni obračun</strong> – dnevi in cena 130 € se zamrznejo, shrani se PDF obračuna.</li>
                     <li><strong>Ustvari račun</strong> pripravi osnutek (»Fotografiranje - Pro Plus«, termin, št. dni). Preveri ga in izdaj.</li>
@@ -24,12 +24,12 @@
             </div>
             <div>
                 <h3 class="font-semibold">Ponudbe</h3>
-                <p class="text-slate-700">Ponudbe → Nova ponudba. Najem opreme dodaš kot postavko »Najem opreme« s prosto ceno. PDF preneseš in pošlješ sam, nato ponudbo označiš kot poslano.
+                <p class="text-ink">Ponudbe → Nova ponudba. Najem opreme dodaš kot postavko »Najem opreme« s prosto ceno. PDF preneseš in pošlješ sam, nato ponudbo označiš kot poslano.
                     Ko jo naročnik sprejme, »Pretvori v račun« pripravi osnutek računa z istimi vrsticami. Privzete pogoje urediš v Nastavitvah (razdelek Ponudbe).</p>
             </div>
             <div>
                 <h3 class="font-semibold">Pravila</h3>
-                <ul class="ml-5 list-disc space-y-1 text-slate-700">
+                <ul class="ml-5 list-disc space-y-1 text-ink">
                     <li>Številke so zaporedne po letu, brez lukenj. Datum izdaje ne sme biti pred datumom zadnjega izdanega računa.</li>
                     <li>Na računu je »ID za DDV: SI…« samo pri zavezancih za DDV, sicer »Davčna št.: …«.</li>
                     <li>Računi se hranijo 10 let od konca leta izdaje – Pisarna jih ne briše.</li>
@@ -38,7 +38,7 @@
             </div>
             <div>
                 <h3 class="font-semibold">Varnost</h3>
-                <ul class="ml-5 list-disc space-y-1 text-slate-700">
+                <ul class="ml-5 list-disc space-y-1 text-ink">
                     <li>Prijava z geslom in 2FA. Ob izgubi telefona uporabi obnovitveno kodo; če je ni, na strežniku <code>php artisan pisarna:reset-2fa</code>.</li>
                     <li>Varnostna kopija se naredi vsako noč (baza + PDF-ji) in se preveri. Stanje vidiš na Pregledu.</li>
                     <li>Vse pomembne spremembe so v <a class="link" href="{{ route('audit.index') }}">dnevniku</a>.</li>
@@ -46,9 +46,16 @@
             </div>
         </div>
         <div class="card text-sm">
-            <h2 class="mb-3 text-lg font-semibold">Kaj je novega</h2>
+            <h2 class="sec mb-3 text-lg">Kaj je novega</h2>
+            <h3 class="font-semibold">0.4.0 – nov izgled</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
+                <li>Oblika po vzoru OMARE (pisava Exo 2), lastna barvna shema: gozdno zelena, oker za opozorila</li>
+                <li>Nova začetna stran: »Za urediti«, odprti računi, tekoče obdobje PRO PLUS, stanje kopij</li>
+                <li>Na telefonu spodnja vrstica z zavihki in gumbom za nov račun; seznami kot kartice</li>
+                <li>Stran »Več« z vsemi orodji in nastavitvami na enem mestu</li>
+            </ul>
             <h3 class="font-semibold">0.3.0 – Faza 3</h3>
-            <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Ponudbe (P-LLLL-NNN): vrstice iz cenika ali proste, popust na vrstico ali skupaj, veljavnost, opomba in pogoji</li>
                 <li>PDF ponudbe v obliki računa, ime npr. LKPhoto_2027_Ponudba_001-….pdf</li>
                 <li>Stanja: osnutek, poslana, sprejeta, zavrnjena; poslana po roku = potekla</li>
@@ -56,7 +63,7 @@
                 <li>Privzeti pogoji na ponudbi v Nastavitvah</li>
             </ul>
             <h3 class="font-semibold">0.2.0 – Faza 2</h3>
-            <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Evidenca dela PRO PLUS: vsak dan obdobja 16.–15., mesto v dežurstvu se predizpolni (3 → 2 → 1, menjava ob ponedeljkih)</li>
                 <li>Zaklep obračuna zamrzne dneve in ceno ter shrani PDF (T{MM}{LLLL}-PROPLUS)</li>
                 <li>»Ustvari račun« iz zaklenjenega obračuna</li>
@@ -64,22 +71,22 @@
                 <li>Pregled prihodkov po naročnikih in mesecih (za napoved dohodnine)</li>
             </ul>
             <h3 class="font-semibold">0.1.3</h3>
-            <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Posodobitev deluje tudi na strežniku brez /dev/fd</li>
                 <li>Brez proc_open ukaz pisarna:user ustvari naključno geslo (vnos ne bi bil skrit)</li>
             </ul>
             <h3 class="font-semibold">0.1.2</h3>
-            <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Namestitev in posodobitev prek cPanel Terminala (bash), s samodejno vrnitvijo ob napaki</li>
                 <li>Nočna varnostna kopija deluje tudi brez exec/proc_open</li>
             </ul>
             <h3 class="font-semibold">0.1.1</h3>
-            <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Računi se ne pošiljajo iz Pisarne – »Prenesi PDF« z imenom po dosedanjem vzorcu</li>
                 <li>Povezava za prenos PDF v seznamu računov</li>
             </ul>
             <h3 class="font-semibold">0.1.0 – Faza 1</h3>
-            <ul class="ml-5 list-disc space-y-1 text-slate-700">
+            <ul class="ml-5 list-disc space-y-1 text-ink">
                 <li>Prijava z obvezno 2FA in obnovitvenimi kodami</li>
                 <li>Naročniki in cenik, uvoz iz Excela s predogledom</li>
                 <li>Računi: osnutek → izdaja → plačan / storniran</li>
