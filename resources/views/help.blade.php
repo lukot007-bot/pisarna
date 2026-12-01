@@ -56,6 +56,10 @@
         </div>
         <div class="card text-sm">
             <h2 class="sec mb-3 text-lg">Kaj je novega</h2>
+            <h3 class="font-semibold">0.6.1</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
+                <li>Nova oblika obračuna PRO PLUS: povzetek (dni dela, cena, skupaj) na vrhu, nato vsi dnevi z dnevom v tednu in mestom v vrsti</li>
+            </ul>
             <h3 class="font-semibold">0.6.0 – nova oblika dokumentov</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Vsi izvoženi dokumenti v slogu »Klasika« (pisava Exo 2, zelena črta): račun, obvestilo o stornu, ponudba, obračun PRO PLUS, evidenca Astera</li>
