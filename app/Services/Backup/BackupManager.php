@@ -121,8 +121,11 @@ class BackupManager
             if ($integrity !== 'ok') {
                 throw new RuntimeException('PRAGMA integrity_check: '.$integrity);
             }
-            $paths = $pdo->query('SELECT pdf_path FROM invoices WHERE pdf_path IS NOT NULL UNION SELECT cancel_notice_path FROM invoices WHERE cancel_notice_path IS NOT NULL')
-                ->fetchAll(PDO::FETCH_COLUMN);
+            $sql = 'SELECT pdf_path FROM invoices WHERE pdf_path IS NOT NULL UNION SELECT cancel_notice_path FROM invoices WHERE cancel_notice_path IS NOT NULL';
+            if ($pdo->query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'statements'")->fetchColumn()) {
+                $sql .= " UNION SELECT pdf_path FROM statements WHERE status = 'locked' AND pdf_path IS NOT NULL";
+            }
+            $paths = $pdo->query($sql)->fetchAll(PDO::FETCH_COLUMN);
             $pdo = null;
         } finally {
             @unlink($tmp);

@@ -1,7 +1,9 @@
 <?php
 
 use App\Models\AuditLog;
+use App\Models\BillingRule;
 use App\Services\Backup\BackupManager;
+use App\Services\Work\StatementService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -61,4 +63,17 @@ it('ohrani zadnje kopije in pobriše stare', function () {
 
     expect(app(BackupManager::class)->prune())->toBe(3)
         ->and(app(BackupManager::class)->list())->toHaveCount(3);
+});
+
+it('kopija vsebuje PDF zaklenjenega obračuna', function () {
+    $rule = BillingRule::create(BillingRule::proPlusDefaults() + ['customer_id' => proPlus()->id]);
+    $service = app(StatementService::class);
+    $statement = $service->forPeriod($rule, 2026, 11);
+    $service->saveDays($statement, ['2026-11-03' => ['worked' => 1]]);
+    $statement = $service->lock($statement);
+
+    $this->artisan('pisarna:backup')->assertSuccessful();
+
+    Storage::disk('local')->delete($statement->pdf_path);
+    $this->artisan('pisarna:backup')->assertFailed();
 });

@@ -12,7 +12,9 @@ use App\Http\Controllers\ImportController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PriceItemController;
 use App\Http\Controllers\QrTestController;
+use App\Http\Controllers\RevenueController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\WorkController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -81,4 +83,18 @@ Route::middleware(['auth', 'two-factor'])->group(function () {
     Route::post('/qr-test', [QrTestController::class, 'store'])->name('qr-test.store');
 
     Route::get('/pomoc', HelpController::class)->name('help');
+
+    Route::get('/evidenca', [WorkController::class, 'index'])->name('work.index');
+    Route::get('/evidenca/pravilo/novo', [WorkController::class, 'createRule'])->name('work.rules.create');
+    Route::post('/evidenca/pravilo', [WorkController::class, 'storeRule'])->name('work.rules.store');
+    Route::get('/evidenca/pravilo/{rule}', [WorkController::class, 'editRule'])->name('work.rules.edit');
+    Route::put('/evidenca/pravilo/{rule}', [WorkController::class, 'updateRule'])->name('work.rules.update');
+    Route::get('/evidenca/{rule}/{period}', [WorkController::class, 'show'])->name('work.show');
+    Route::put('/evidenca/{rule}/{period}', [WorkController::class, 'save'])->name('work.save');
+    Route::post('/evidenca/{rule}/{period}/zakleni', [WorkController::class, 'lock'])->name('work.lock');
+    Route::post('/evidenca/{rule}/{period}/odpri', [WorkController::class, 'reopen'])->name('work.reopen');
+    Route::post('/evidenca/{rule}/{period}/racun', [WorkController::class, 'invoice'])->name('work.invoice');
+    Route::get('/evidenca/{rule}/{period}/pdf', [WorkController::class, 'pdf'])->name('work.pdf');
+
+    Route::get('/prihodki', RevenueController::class)->name('revenue');
 });
