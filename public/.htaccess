@@ -1,3 +1,10 @@
+Options -Indexes
+
+# Skrite datoteke (.env, .git …) niso dostopne
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
