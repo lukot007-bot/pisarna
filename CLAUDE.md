@@ -1,0 +1,49 @@
+# Pisarna – navodila za delo
+
+Spletna aplikacija za Foto in video storitve, Luka Kotnik s.p.: računi z UPN QR, naročniki, cenik;
+kasneje evidenca dela in obračun PRO PLUS, ponudbe, Google koledar, e-računi.
+Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda, baza, prijava, namestitev).
+
+## Jezik
+- Vmesnik, dokumenti, sporočila napak, commiti in komentarji: **slovenščina**.
+- Imena razredov, metod, spremenljivk in stolpcev: angleščina.
+
+## Tehnične omejitve (produkcija)
+- Laravel 13, PHP 8.3+ (strežnik 8.4), SQLite, Blade + Alpine, Tailwind 4 (Vite).
+- Deljeni cPanel (LiteSpeed): brez Node.js, Dockerja, stalnih procesov, Imagick. `max_execution_time` 30 s, upload 20 MB.
+  Sredstva se zgradijo vnaprej in so v zip paketu. Paket naj ostane **pod 20 MB** (ne dodajaj težkih paketov, npr. AWS SDK).
+- Čakalne vrste so `sync`; periodična opravila prek `schedule:run` (cron vsako minuto).
+- Denar vedno v **centih** (int), količina v **tisočinkah** (int), popusti v **bazisnih točkah**. Pomočniki: `App\Support\Money`, `Quantity`, `TotalsCalculator`; v Bladu `money()`, `qty()`, `d()`, `pct()`.
+- Časovni pas Europe/Ljubljana, datumi na dokumentih `j.n.Y`.
+
+## Pravila, ki se jih ne sme kršiti
+- Izdanega računa ni mogoče urejati ali izbrisati. Varovalo je v modelu (`Invoice::MUTABLE_AFTER_ISSUE`) **in** v SQLite sprožilcih
+  (migracija `create_invoices_table`). Če dodaš stolpec, ki se po izdaji ne sme spreminjati, ga dodaj tudi v sprožilec (nova migracija).
+- Številka računa (`N/LLLL`) se dodeli samo v `InvoiceIssuer` v transakciji; brez lukenj, datumi naraščajo s številkami.
+- PDF izdanega računa se ustvari enkrat in se ne generira znova (`pdf_path`, `pdf_sha256`).
+- Revizijski dnevnik (`AuditLog::record`) je samo za dodajanje. Beleži izdajo/storno, nastavitve, prijave, uvoz, kopije. Nikoli ne beleži gesel ali kod.
+- Zasebne datoteke samo na disku `local` (`storage/app/private`), prenos samo prek kontrolerja za prijavljene.
+- Skrivnosti samo v `.env`, nikoli v kodi ali repozitoriju.
+- Brez gotovine/kartic → brez davčnega potrjevanja. Izdajatelj ni zavezanec za DDV.
+
+## Potek dela
+1. Delo na veji (`claude/...`), na koncu **pull request** v `main`. Lastnik pregleda in združi.
+2. Pred commitom: `vendor/bin/pint` in `vendor/bin/pest` (vsi testi morajo uspeti). Za novo funkcionalnost napiši teste (Pest).
+3. Testi: `tests/Unit`, `tests/Feature` (RefreshDatabase), `tests/Backup` (DatabaseMigrations – `VACUUM INTO` ne dela v transakciji).
+4. Ob vsaki izdaji: povečaj `VERSION`, posodobi »Kaj je novega« v `resources/views/help.blade.php`.
+5. Izdaja paketa: po združitvi v `main` oznaka `vX.Y.Z` (enaka `VERSION`) → GitHub Actions (`release.yml`) zažene teste,
+   zgradi `pisarna-X.Y.Z.zip` in ga objavi v GitHub Releases. Lastnik ga namesti po `docs/NAMESTITEV.md` (razdelek Posodobitev).
+6. Migracije morajo biti varne za obstoječe podatke (nikoli ne briši stolpcev z računi).
+
+## Okolje v oblaku (Claude Code)
+- Prenos zip paketov z GitHuba (`codeload.github.com`) je lahko blokiran; composer takrat namešča iz gita (počasneje, deluje).
+- Hitri začetek: `composer install && npm ci && npm run build && cp .env.example .env && php artisan key:generate`,
+  v `.env` nastavi `APP_ENV=local`, `APP_DEBUG=true`, `SESSION_SECURE_COOKIE=false`, `MAIL_MAILER=log`; `touch database/database.sqlite && php artisan migrate`.
+- Brskalnik za preizkus: Playwright je nameščen (`require('playwright')`).
+
+## Faze (glej izvirna navodila v `docs/NAVODILA.md`)
+1. ✅ Temelji in računi (0.1.0)
+2. Evidenca dela in obračun PRO PLUS (vzporedno z Excelom za 16. 12. 2026–15. 1. 2027)
+3. Ponudbe
+4. Google koledar (servisni račun, samo branje, samo dogodki »24ur - «)
+5. E-računi (e-SLOG 2.0) – obvezno za podjetja od 1. 1. 2028

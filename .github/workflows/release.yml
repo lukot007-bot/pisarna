@@ -1,0 +1,54 @@
+name: Release
+
+# Ob oznaki v*.*.* (npr. v0.2.0) zgradi namestitveni paket in ga objavi kot GitHub Release.
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, zip, pdo_sqlite, sqlite, gd, intl, fileinfo
+          coverage: none
+          tools: composer
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check VERSION matches tag
+        run: |
+          test "v$(tr -d '[:space:]' < VERSION)" = "${GITHUB_REF_NAME}" || { echo "VERSION ($(cat VERSION)) se ne ujema z oznako ${GITHUB_REF_NAME}"; exit 1; }
+
+      - name: Tests
+        run: |
+          composer install --prefer-dist --no-interaction --no-progress
+          cp .env.example .env
+          php artisan key:generate --force
+          php artisan test
+
+      - name: Build package
+        run: ./deploy/build-release.sh
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "dist/pisarna-$(tr -d '[:space:]' < VERSION).zip" \
+            --title "Pisarna ${GITHUB_REF_NAME#v}" \
+            --notes "Namestitev: docs/NAMESTITEV.md, razdelek »Posodobitev«. Novosti: stran Pomoč v aplikaciji."
