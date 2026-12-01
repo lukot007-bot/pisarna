@@ -119,15 +119,21 @@ class StatementService
                     continue;
                 }
                 $position = isset($day['rota_position']) && $day['rota_position'] !== '' ? (int) $day['rota_position'] : null;
-                WorkEntry::query()->updateOrCreate(
-                    ['billing_rule_id' => $statement->billing_rule_id, 'date' => $d->toDateString()],
-                    [
-                        'worked' => ! empty($day['worked']),
-                        'rota_position' => $position,
-                        'description' => trim((string) ($day['description'] ?? '')) ?: null,
-                        'status' => 'confirmed',
-                    ],
-                );
+                // Datum je shranjen kot "Y-m-d 00:00:00" – obstoječi vnos iščemo z whereDate (sicer UNIQUE napaka).
+                $entry = WorkEntry::query()
+                    ->where('billing_rule_id', $statement->billing_rule_id)
+                    ->whereDate('date', $d->toDateString())
+                    ->first() ?? new WorkEntry(['billing_rule_id' => $statement->billing_rule_id, 'date' => $d->toDateString()]);
+
+                $entry->fill([
+                    'worked' => ! empty($day['worked']),
+                    'rota_position' => $position,
+                    'description' => trim((string) ($day['description'] ?? '')) ?: null,
+                    'status' => 'confirmed',
+                ]);
+                if (! $entry->exists || $entry->isDirty()) {
+                    $entry->save();
+                }
             }
         });
     }

@@ -47,6 +47,10 @@
         </div>
         <div class="card text-sm">
             <h2 class="sec mb-3 text-lg">Kaj je novega</h2>
+            <h3 class="font-semibold">0.4.2</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
+                <li>Popravek: ponovno shranjevanje evidence je javilo napako 500</li>
+            </ul>
             <h3 class="font-semibold">0.4.1</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Obrazec računa in ponudbe na telefonu: vrstice kot kartice, izbira iz cenika, stalno viden končni znesek in gumb Shrani</li>
