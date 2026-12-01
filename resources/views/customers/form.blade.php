@@ -43,7 +43,7 @@
             <label class="flex items-center gap-2"><input type="hidden" name="is_natural_person" value="0"><input type="checkbox" name="is_natural_person" value="1" @checked(old('is_natural_person', $customer->is_natural_person))> Fizična oseba</label>
         </div>
         <div>
-            <label class="label">E-pošta za račune</label>
+            <label class="label">E-pošta</label>
             <input class="input" type="email" name="email" value="{{ old('email', $customer->email) }}">
             @error('email')<p class="error">{{ $message }}</p>@enderror
         </div>

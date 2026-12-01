@@ -147,8 +147,8 @@ Vsaka faza: testi (Pest), posodobljen »What's new« / Help, zip paket za namest
 
 - Vmesnik v slovenščini. Koda OMARE se ne prevzema – Pisarna je napisana na novo.
 - UPN QR koda namena: `SCVE` (v nastavitvah). Lastna implementacija UPN QR (knjižnica datalinx ne sprejme nemškega IBAN-a).
-- Pošiljatelj računov `info@lukakotnik.com`, BCC lastniku.
-- Ob stornu opcijsko obvestilo o stornu (PDF) za kupca.
+- Pisarna računov **ne pošilja**: lastnik izvozi PDF (ime po vzorcu `LKPhoto_{leto}_Račun_{st}-{zadeva}`) in ga pošlje sam, na različne načine.
+- Ob stornu opcijsko obvestilo o stornu (PDF) za kupca – prav tako samo izvoz.
 - Stari računi (od 2020) se v Fazi 1 ne uvažajo.
 - Začetna številka 34/2026 (zadnja v Excelu 33/2026) – potrdi tik pred zagonom.
 - Zneski na dokumentih v slovenski obliki: 2.340,00 €.

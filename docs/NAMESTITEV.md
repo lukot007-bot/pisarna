@@ -11,7 +11,7 @@ Pisarna teče na poddomeni `pisarna.lukakotnik.com`, v mapi `/home/lukako13/pisa
 3. **MultiPHP Manager**: za poddomeno izberi PHP 8.4.
    **Select PHP Version → Extensions**: vklopljeni morajo biti `pdo_sqlite`, `sqlite3`, `gd`, `zip`, `intl`,
    `mbstring`, `fileinfo`, `openssl`.
-4. **Email Accounts**: preveri, da obstaja `info@lukakotnik.com` (prek njega se pošiljajo računi).
+4. **Email Accounts**: preveri, da obstaja `info@lukakotnik.com` (prek njega Pisarna pošlje le opozorilo, če varnostna kopija ne uspe).
 
 ## 2. Prva namestitev
 
@@ -30,7 +30,7 @@ Pisarna teče na poddomeni `pisarna.lukakotnik.com`, v mapi `/home/lukako13/pisa
      (Če se zažene večkrat, ni škode: obstoječega `.env` in baze ne prepiše; uporabniku pa vsakič nastavi novo začetno geslo.)
 4. V File Managerju odpri `storage/app/ZACETNO-GESLO.txt`, prepiši geslo in datoteko **izbriši**.
 5. Uredi `.env` (File Manager → Edit):
-   - `MAIL_PASSWORD=` geslo za `info@lukakotnik.com` (`MAIL_HOST` preveri v cPanel → Email Accounts → Connect Devices)
+   - `MAIL_PASSWORD=` geslo za `info@lukakotnik.com` (samo za opozorila o kopijah) (`MAIL_HOST` preveri v cPanel → Email Accounts → Connect Devices)
    - `BACKUP_PASSWORD=` dolgo naključno geslo za šifriranje kopij – **shrani ga v upravitelj gesel**, brez njega kopije ni mogoče odpreti
    - `BACKUP_ALERT_EMAIL=` kam pošljem opozorilo, če kopija ne uspe
    - po spremembi `.env` je treba osvežiti predpomnilnik: SSH `php artisan config:cache` ali v cron enkrat `/usr/local/bin/php /home/lukako13/pisarna.lukakotnik.com/artisan config:cache`

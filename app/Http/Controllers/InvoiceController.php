@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Enums\InvoiceStatus;
 use App\Exceptions\InvoiceRuleException;
 use App\Http\Requests\InvoiceRequest;
-use App\Mail\InvoiceMail;
 use App\Models\AuditLog;
 use App\Models\Customer;
 use App\Models\Invoice;
@@ -18,7 +17,6 @@ use App\Settings\Settings;
 use App\Support\Money;
 use App\Support\Quantity;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class InvoiceController extends Controller
@@ -86,7 +84,7 @@ class InvoiceController extends Controller
 
     public function show(Invoice $invoice, InvoiceIssuer $issuer)
     {
-        $invoice->load('lines', 'customer', 'emails', 'replaces', 'replacement');
+        $invoice->load('lines', 'customer', 'replaces', 'replacement');
 
         return view('invoices.show', [
             'invoice' => $invoice,
@@ -140,7 +138,7 @@ class InvoiceController extends Controller
     {
         abort_unless($invoice->pdf_path && Storage::disk('local')->exists($invoice->pdf_path), 404);
 
-        return Storage::disk('local')->response($invoice->pdf_path, $invoice->pdfFileName(), [
+        return Storage::disk('local')->response($invoice->pdf_path, $invoice->downloadName(app(Settings::class)->get('pdf_filename_pattern')), [
             'Content-Type' => 'application/pdf',
             'Cache-Control' => 'no-store, private',
         ], $this->disposition());
@@ -150,7 +148,7 @@ class InvoiceController extends Controller
     {
         abort_unless($invoice->cancel_notice_path && Storage::disk('local')->exists($invoice->cancel_notice_path), 404);
 
-        return Storage::disk('local')->response($invoice->cancel_notice_path, basename($invoice->cancel_notice_path), [
+        return Storage::disk('local')->response($invoice->cancel_notice_path, $invoice->downloadName(app(Settings::class)->get('pdf_filename_pattern'), 'Storno'), [
             'Content-Type' => 'application/pdf',
             'Cache-Control' => 'no-store, private',
         ], $this->disposition());
@@ -206,63 +204,6 @@ class InvoiceController extends Controller
         return redirect()->route('invoices.edit', $draft)->with('status', 'Ustvarjen je nov osnutek kot kopija.');
     }
 
-    public function emailForm(Request $request, Invoice $invoice, Settings $settings)
-    {
-        abort_if($invoice->isDraft(), 404);
-        $kind = $request->input('vrsta') === 'storno' && $invoice->cancel_notice_path ? 'storno' : 'invoice';
-        abort_if($kind === 'invoice' && $invoice->status === InvoiceStatus::Cancelled, 403, 'Storniranega računa ni mogoče poslati.');
-
-        $vars = $this->emailVars($invoice);
-        $prefix = $kind === 'storno' ? 'storno_' : '';
-
-        return view('invoices.email', [
-            'invoice' => $invoice,
-            'kind' => $kind,
-            'to' => $invoice->customerData()['email'] ?? $invoice->customer?->email,
-            'bcc' => $settings->get('email_bcc'),
-            'subject' => strtr($settings->get($prefix.'email_subject'), $vars),
-            'body' => strtr($settings->get($prefix.'email_body'), $vars),
-        ]);
-    }
-
-    public function sendEmail(Request $request, Invoice $invoice)
-    {
-        abort_if($invoice->isDraft(), 404);
-        $data = $request->validate([
-            'kind' => ['required', 'in:invoice,storno'],
-            'to' => ['required', 'email'],
-            'bcc' => ['nullable', 'email'],
-            'subject' => ['required', 'string', 'max:255'],
-            'body' => ['required', 'string', 'max:10000'],
-        ], [], ['to' => 'prejemnik', 'subject' => 'zadeva', 'body' => 'besedilo']);
-
-        if ($data['kind'] === 'storno') {
-            abort_unless($invoice->cancel_notice_path, 404);
-            $files = [$invoice->cancel_notice_path => basename($invoice->cancel_notice_path)];
-        } else {
-            abort_if($invoice->status === InvoiceStatus::Cancelled, 403, 'Storniranega računa ni mogoče poslati.');
-            abort_unless($invoice->pdf_path, 404);
-            $files = [$invoice->pdf_path => $invoice->pdfFileName()];
-        }
-
-        $mail = Mail::to($data['to']);
-        if (! empty($data['bcc'])) {
-            $mail->bcc($data['bcc']);
-        }
-        $mail->send(new InvoiceMail($data['subject'], $data['body'], $files));
-
-        $invoice->emails()->create([
-            'kind' => $data['kind'],
-            'to' => $data['to'],
-            'bcc' => $data['bcc'] ?? null,
-            'subject' => $data['subject'],
-            'sent_at' => now(),
-        ]);
-        AuditLog::record('invoice.emailed', $invoice, ($data['kind'] === 'storno' ? 'Storno ' : 'Račun ')."{$invoice->number} → {$data['to']}");
-
-        return redirect()->route('invoices.show', $invoice)->with('status', "Poslano na {$data['to']}.");
-    }
-
     private function form(Invoice $invoice, Settings $settings)
     {
         $priceItems = PriceItem::active()->orderBy('name')->get(['id', 'name', 'unit', 'price_cents']);
@@ -286,17 +227,6 @@ class InvoiceController extends Controller
             'lines' => array_values($lines),
             'defaultPaymentDays' => $settings->int('payment_days'),
         ]);
-    }
-
-    private function emailVars(Invoice $invoice): array
-    {
-        return [
-            '{stevilka}' => $invoice->number,
-            '{znesek}' => Money::format($invoice->total_cents),
-            '{rok}' => $invoice->due_date?->format('j.n.Y'),
-            '{narocnik}' => $invoice->customerName(),
-            '{zadeva}' => (string) $invoice->subject,
-        ];
     }
 
     private function disposition(): string

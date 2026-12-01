@@ -40,11 +40,7 @@ class Settings
             'no_stamp_text' => 'Poslujem brez žiga',
             'invoice_start_year' => 2026,
             'invoice_start_seq' => 34,
-            'email_bcc' => 'info@lukakotnik.com',
-            'email_subject' => 'Račun št. {stevilka}',
-            'email_body' => "Pozdravljeni,\n\nv priponki vam pošiljam račun št. {stevilka} v znesku {znesek} z rokom plačila {rok}.\n\nLep pozdrav,\nLuka Kotnik",
-            'storno_email_subject' => 'Storno računa št. {stevilka}',
-            'storno_email_body' => "Pozdravljeni,\n\nračun št. {stevilka} je storniran. Obvestilo o stornu je v priponki.\n\nLep pozdrav,\nLuka Kotnik",
+            'pdf_filename_pattern' => 'LKPhoto_{leto}_Račun_{st}-{zadeva}',
         ];
     }
 
@@ -73,11 +69,7 @@ class Settings
             'no_stamp_text' => 'Besedilo pod podpisom',
             'invoice_start_year' => 'Leto začetne številke računa',
             'invoice_start_seq' => 'Začetna zaporedna številka računa',
-            'email_bcc' => 'Skrita kopija (BCC) poslanih računov',
-            'email_subject' => 'Zadeva e-pošte z računom',
-            'email_body' => 'Besedilo e-pošte z računom',
-            'storno_email_subject' => 'Zadeva e-pošte ob stornu',
-            'storno_email_body' => 'Besedilo e-pošte ob stornu',
+            'pdf_filename_pattern' => 'Ime izvožene datoteke PDF',
         ];
     }
 

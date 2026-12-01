@@ -29,7 +29,7 @@
 
     <div class="card overflow-x-auto !p-0">
         <table class="table">
-            <thead><tr><th>Št.</th><th>Datum</th><th>Naročnik</th><th>Zadeva</th><th class="text-right">Znesek</th><th>Rok</th><th>Stanje</th></tr></thead>
+            <thead><tr><th>Št.</th><th>Datum</th><th>Naročnik</th><th>Zadeva</th><th class="text-right">Znesek</th><th>Rok</th><th>Stanje</th><th></th></tr></thead>
             <tbody>
             @forelse ($invoices as $invoice)
                 <tr class="hover:bg-slate-50">
@@ -43,9 +43,12 @@
                         <span class="rounded px-2 py-0.5 text-xs font-medium {{ $invoice->status->badgeClass() }}">{{ $invoice->status->label() }}</span>
                         @if ($invoice->isOverdue())<span class="rounded bg-red-600 px-2 py-0.5 text-xs font-medium text-white">Zapadel</span>@endif
                     </td>
+                    <td class="whitespace-nowrap text-right">
+                        @if ($invoice->pdf_path)<a class="link text-xs" href="{{ route('invoices.pdf', [$invoice, 'prenos' => 1]) }}" title="Prenesi PDF">PDF ↓</a>@endif
+                    </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="py-8 text-center text-slate-500">Ni računov.</td></tr>
+                <tr><td colspan="8" class="py-8 text-center text-slate-500">Ni računov.</td></tr>
             @endforelse
             </tbody>
         </table>

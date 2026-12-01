@@ -1,14 +1,12 @@
 <?php
 
 use App\Enums\InvoiceStatus;
-use App\Mail\InvoiceMail;
 use App\Models\AuditLog;
 use App\Models\Customer;
 use App\Models\Invoice;
 use App\Models\PriceItem;
 use App\Settings\Settings;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
@@ -16,8 +14,7 @@ beforeEach(function () {
     Carbon::setTestNow('2026-12-02 10:00:00');
 });
 
-it('celoten tok: osnutek → izdaja → PDF → e-pošta → plačilo', function () {
-    Mail::fake();
+it('celoten tok: osnutek → izdaja → izvoz PDF → plačilo', function () {
     signIn();
     $customer = proPlus(['email' => 'racuni@proplus.si']);
     $item = PriceItem::create(['name' => 'Fotografiranje - Pro Plus', 'unit' => 'termin', 'price_cents' => 13000]);
@@ -51,14 +48,9 @@ it('celoten tok: osnutek → izdaja → PDF → e-pošta → plačilo', function
     $pdf->assertOk();
     expect(hash('sha256', $pdf->streamedContent()))->toBe($invoice->pdf_sha256);
 
-    $this->get(route('invoices.email', $invoice))->assertOk()->assertSee('racuni@proplus.si')->assertSee('Račun št. 34/2026');
-    $this->post(route('invoices.send', $invoice), [
-        'kind' => 'invoice', 'to' => 'racuni@proplus.si', 'bcc' => 'info@lukakotnik.com',
-        'subject' => 'Račun št. 34/2026', 'body' => 'Pozdravljeni',
-    ])->assertRedirect();
-    Mail::assertSent(InvoiceMail::class, fn ($m) => $m->hasTo('racuni@proplus.si') && $m->hasBcc('info@lukakotnik.com')
-        && count($m->attachments()) === 1);
-    expect($invoice->emails()->count())->toBe(1);
+    $this->get(route('invoices.pdf', [$invoice, 'prenos' => 1]))
+        ->assertOk()
+        ->assertHeader('Content-Disposition', "attachment; filename=LKPhoto_2026_Racun_034-December_2026.pdf; filename*=utf-8''".rawurlencode('LKPhoto_2026_Račun_034-December_2026.pdf'));
 
     $this->post(route('invoices.paid', $invoice), ['paid_at' => '2026-12-02'])->assertRedirect();
     expect($invoice->fresh()->status)->toBe(InvoiceStatus::Paid);
@@ -96,12 +88,7 @@ it('storno z razlogom ustvari obvestilo in nov osnutek', function () {
     $this->post(route('invoices.paid', $invoice), ['paid_at' => '2026-12-02'])->assertSessionHasErrors('invoice');
     $this->post(route('invoices.cancel', $invoice), ['reason' => 'Še enkrat'])->assertSessionHasErrors('invoice');
 
-    // Storniranega računa ni mogoče poslati, obvestilo o stornu pa lahko.
-    Mail::fake();
-    $mail = ['to' => 'a@b.si', 'subject' => 'x', 'body' => 'y'];
-    $this->post(route('invoices.send', $invoice), $mail + ['kind' => 'invoice'])->assertForbidden();
-    $this->post(route('invoices.send', $invoice), $mail + ['kind' => 'storno'])->assertRedirect();
-    Mail::assertSentCount(1);
+    $this->get(route('invoices.cancel-notice', [$invoice, 'prenos' => 1]))->assertDownload('LKPhoto_2026_Storno_034-Test.pdf');
 
     // Nov račun dobi naslednjo številko.
     $this->post(route('invoices.issue', $draft))->assertRedirect();
@@ -165,4 +152,12 @@ it('nastavitve: shrani in zapiše v dnevnik, zavrne neveljaven IBAN', function (
 
     expect(AuditLog::where('action', 'settings.updated')->first()->data)
         ->toHaveKey('company_phone');
+});
+
+it('ime izvožene datoteke sledi vzorcu iz nastavitev', function () {
+    $invoice = issuedInvoice(['subject' => 'November 2026 / PRO PLUS']);
+
+    expect($invoice->downloadName())->toBe('LKPhoto_2026_Račun_034-November_2026_PRO_PLUS.pdf')
+        ->and($invoice->downloadName('{stevilka} {narocnik}'))->toBe('34-2026_PRO_PLUS_d.o.o.pdf')
+        ->and($invoice->downloadName('LKPhoto_{leto}_Račun_{st}', 'Storno'))->toBe('LKPhoto_2026_Storno_034.pdf');
 });

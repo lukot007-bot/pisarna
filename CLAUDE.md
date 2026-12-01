@@ -25,6 +25,7 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 - Zasebne datoteke samo na disku `local` (`storage/app/private`), prenos samo prek kontrolerja za prijavljene.
 - Skrivnosti samo v `.env`, nikoli v kodi ali repozitoriju.
 - Brez gotovine/kartic → brez davčnega potrjevanja. Izdajatelj ni zavezanec za DDV.
+- Pisarna računov **ne pošilja** po e-pošti – samo izvoz PDF (lastnik pošilja sam). E-pošta služi le za opozorila (npr. neuspela kopija).
 
 ## Potek dela
 1. Delo na veji (`claude/...`), na koncu **pull request** v `main`. Lastnik pregleda in združi.

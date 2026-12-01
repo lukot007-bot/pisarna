@@ -8,7 +8,7 @@
                 <ol class="ml-5 list-decimal space-y-1 text-slate-700">
                     <li><strong>Osnutek</strong>: izberi naročnika, dodaj vrstice iz cenika (začni tipkati) ali proste vrstice. Osnutek lahko poljubno urejaš, nima še številke.</li>
                     <li><strong>Izdaja</strong>: dodeli se naslednja zaporedna številka (npr. 34/2026), podatki naročnika in podjetja se zamrznejo, PDF z UPN QR se shrani. Izdanega računa ni mogoče več urejati ali izbrisati.</li>
-                    <li><strong>Pošiljanje</strong>: »Pošlji po e-pošti« priloži shranjeni PDF.</li>
+                    <li><strong>Izvoz</strong>: »Prenesi PDF« prenese shranjeni PDF (ime npr. <code>LKPhoto_2026_Račun_034-December_2026.pdf</code>, vzorec v Nastavitvah). Pošlješ ga sam, kakor želiš.</li>
                     <li><strong>Plačilo</strong>: ko denar prispe, označi račun kot plačan z datumom plačila. Račun po roku plačila brez oznake je <em>zapadel</em>.</li>
                     <li><strong>Napaka na računu</strong>: storniraj ga z razlogom (obdrži številko, ostane v evidenci) in izdaj nov račun. Ob stornu lahko pripraviš obvestilo o stornu za kupca.</li>
                 </ol>
@@ -33,13 +33,17 @@
         </div>
         <div class="card text-sm">
             <h2 class="mb-3 text-lg font-semibold">Kaj je novega</h2>
-            <h3 class="font-semibold">{{ $version }} – Faza 1</h3>
+            <h3 class="font-semibold">0.1.1</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
+                <li>Računi se ne pošiljajo iz Pisarne – »Prenesi PDF« z imenom po dosedanjem vzorcu</li>
+                <li>Povezava za prenos PDF v seznamu računov</li>
+            </ul>
+            <h3 class="font-semibold">0.1.0 – Faza 1</h3>
             <ul class="ml-5 list-disc space-y-1 text-slate-700">
                 <li>Prijava z obvezno 2FA in obnovitvenimi kodami</li>
                 <li>Naročniki in cenik, uvoz iz Excela s predogledom</li>
                 <li>Računi: osnutek → izdaja → plačan / storniran</li>
                 <li>PDF v obliki dosedanjega računa + UPN QR koda</li>
-                <li>Pošiljanje računov po e-pošti</li>
                 <li>Revizijski dnevnik, nočne preverjene varnostne kopije</li>
                 <li>Testna stran za UPN QR</li>
             </ul>

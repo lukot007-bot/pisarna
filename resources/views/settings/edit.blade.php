@@ -2,15 +2,13 @@
     $groups = [
         'Podjetje' => ['company_name', 'company_address', 'company_postal_code', 'company_city', 'company_tax_number', 'company_registration_number', 'company_phone', 'company_email'],
         'Banka in UPN QR' => ['iban', 'bic', 'bank_name', 'qr_recipient_name', 'qr_purpose_code'],
-        'Računi' => ['invoice_place', 'payment_days', 'invoice_start_year', 'invoice_start_seq'],
+        'Računi' => ['invoice_place', 'payment_days', 'invoice_start_year', 'invoice_start_seq', 'pdf_filename_pattern'],
         'Besedila na računu' => ['payment_text', 'vat_note', 'vat_statement', 'no_stamp_text'],
-        'E-pošta' => ['email_bcc', 'email_subject', 'email_body', 'storno_email_subject', 'storno_email_body'],
     ];
-    $textareas = ['payment_text', 'email_body', 'storno_email_body'];
+    $textareas = ['payment_text'];
     $hints = [
         'payment_text' => 'Oznake {iban}, {bank}, {bic} se zamenjajo s podatki zgoraj.',
-        'email_subject' => 'Oznake: {stevilka}, {znesek}, {rok}, {narocnik}, {zadeva}',
-        'email_body' => 'Oznake: {stevilka}, {znesek}, {rok}, {narocnik}, {zadeva}',
+        'pdf_filename_pattern' => 'Oznake: {leto}, {st} (034), {stevilka} (34-2026), {zadeva}, {narocnik}. Za obvestilo o stornu se »Račun« zamenja s »Storno«.',
         'qr_recipient_name' => 'Ime imetnika računa pri banki (banke preverjajo ujemanje imena in IBAN).',
         'qr_purpose_code' => 'SCVE = plačilo storitev. Če kakšna banka zavrne, uporabi OTHR.',
         'invoice_start_seq' => $startLocked ? 'Zaklenjeno – v tem letu je že izdan račun.' : 'Prvi račun v Pisarni bo imel to številko. Po prvi izdaji se zaklene.',

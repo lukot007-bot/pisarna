@@ -47,8 +47,6 @@ Route::middleware(['auth', 'two-factor'])->group(function () {
     Route::post('/racuni/{invoice}/neplacan', [InvoiceController::class, 'markUnpaid'])->name('invoices.unpaid');
     Route::post('/racuni/{invoice}/storno', [InvoiceController::class, 'cancel'])->name('invoices.cancel');
     Route::post('/racuni/{invoice}/kopija', [InvoiceController::class, 'duplicate'])->name('invoices.duplicate');
-    Route::get('/racuni/{invoice}/poslji', [InvoiceController::class, 'emailForm'])->name('invoices.email');
-    Route::post('/racuni/{invoice}/poslji', [InvoiceController::class, 'sendEmail'])->name('invoices.send');
 
     Route::resource('narocniki', CustomerController::class)
         ->parameters(['narocniki' => 'customer'])->names('customers')->except(['show', 'destroy']);

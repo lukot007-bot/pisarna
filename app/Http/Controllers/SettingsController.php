@@ -42,11 +42,7 @@ class SettingsController extends Controller
             'vat_note' => ['required', 'string', 'max:500'],
             'vat_statement' => ['nullable', 'string', 'max:500'],
             'no_stamp_text' => ['nullable', 'string', 'max:255'],
-            'email_bcc' => ['nullable', 'email'],
-            'email_subject' => ['required', 'string', 'max:255'],
-            'email_body' => ['required', 'string', 'max:5000'],
-            'storno_email_subject' => ['required', 'string', 'max:255'],
-            'storno_email_body' => ['required', 'string', 'max:5000'],
+            'pdf_filename_pattern' => ['required', 'string', 'max:120'],
         ];
         if (! $numbers->startNumberLocked()) {
             $rules['invoice_start_year'] = ['required', 'integer', 'min:2020', 'max:2100'];

@@ -14,11 +14,8 @@
                 <a href="{{ route('invoices.edit', $invoice) }}" class="btn-secondary">Uredi</a>
                 <a href="{{ route('invoices.preview', $invoice) }}" target="_blank" class="btn-secondary">Predogled PDF</a>
             @else
-                <a href="{{ route('invoices.pdf', $invoice) }}" target="_blank" class="btn-secondary">PDF</a>
-                <a href="{{ route('invoices.pdf', [$invoice, 'prenos' => 1]) }}" class="btn-secondary">Prenesi</a>
-                @if ($invoice->status !== \App\Enums\InvoiceStatus::Cancelled)
-                    <a href="{{ route('invoices.email', $invoice) }}" class="btn-primary">Pošlji po e-pošti</a>
-                @endif
+                <a href="{{ route('invoices.pdf', $invoice) }}" target="_blank" class="btn-secondary">Odpri PDF</a>
+                <a href="{{ route('invoices.pdf', [$invoice, 'prenos' => 1]) }}" class="btn-primary">Prenesi PDF</a>
             @endif
             <form method="POST" action="{{ route('invoices.duplicate', $invoice) }}">@csrf<button class="btn-secondary">Kopiraj v nov osnutek</button></form>
         </div>
@@ -29,7 +26,7 @@
             <strong>Storniran {{ d($invoice->cancelled_at, 'j.n.Y H:i') }}.</strong> Razlog: {{ $invoice->cancel_reason }}
             @if ($invoice->cancel_notice_path)
                 · <a class="underline" href="{{ route('invoices.cancel-notice', $invoice) }}" target="_blank">Obvestilo o stornu (PDF)</a>
-                · <a class="underline" href="{{ route('invoices.email', [$invoice, 'vrsta' => 'storno']) }}">Pošlji obvestilo</a>
+                · <a class="underline" href="{{ route('invoices.cancel-notice', [$invoice, 'prenos' => 1]) }}">Prenesi obvestilo</a>
             @endif
             @if ($invoice->replacement)
                 · Nadomešča ga <a class="underline" href="{{ route('invoices.show', $invoice->replacement) }}">{{ $invoice->replacement->displayNumber() }}</a>
@@ -144,13 +141,6 @@
                     <p class="text-sm text-slate-600">Plačan {{ d($invoice->paid_at) }}.</p>
                     <button class="link text-sm">Prekliči oznako plačila</button>
                 </form>
-            @endif
-
-            @if ($invoice->emails->isNotEmpty())
-                <div class="card text-sm">
-                    <h2 class="mb-2 font-semibold">Poslano</h2>
-                    <ul class="space-y-1">@foreach ($invoice->emails as $e)<li>{{ d($e->sent_at, 'j.n.Y H:i') }} → {{ $e->to }} @if ($e->kind === 'storno')<span class="text-red-700">(storno)</span>@endif</li>@endforeach</ul>
-                </div>
             @endif
 
             @if ($audit->isNotEmpty())

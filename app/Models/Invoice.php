@@ -79,11 +79,6 @@ class Invoice extends Model
         return $this->hasMany(InvoiceLine::class)->orderBy('position')->orderBy('id');
     }
 
-    public function emails(): HasMany
-    {
-        return $this->hasMany(InvoiceEmail::class)->latest('sent_at');
-    }
-
     public function replaces(): BelongsTo
     {
         return $this->belongsTo(Invoice::class, 'replaces_invoice_id');
@@ -131,6 +126,31 @@ class Invoice extends Model
     public function pdfFileName(): string
     {
         return 'Racun_'.str_replace('/', '-', (string) $this->number).'.pdf';
+    }
+
+    /**
+     * Ime datoteke za prenos po vzorcu iz nastavitev, npr. "LKPhoto_2026_Račun_034-December_2026.pdf".
+     * Oznake: {leto}, {st} (zaporedna, 3 mesta), {stevilka} (34-2026), {zadeva}, {narocnik}.
+     */
+    public function downloadName(?string $pattern = null, string $kind = 'Račun'): string
+    {
+        $pattern = $pattern ?: 'LKPhoto_{leto}_Račun_{st}-{zadeva}';
+        if ($kind !== 'Račun') {
+            $pattern = str_replace('Račun', $kind, $pattern);
+        }
+
+        $name = strtr($pattern, [
+            '{leto}' => (string) $this->year,
+            '{st}' => sprintf('%03d', (int) $this->seq),
+            '{stevilka}' => str_replace('/', '-', (string) $this->number),
+            '{zadeva}' => (string) $this->subject,
+            '{narocnik}' => (string) $this->customerName(),
+        ]);
+        $name = preg_replace('/\s+/u', '_', trim($name));
+        $name = preg_replace('/[^\p{L}\p{N}_.-]+/u', '', $name);
+        $name = trim(preg_replace('/_{2,}/', '_', $name), '_-.');
+
+        return ($name !== '' ? $name : $this->pdfFileName()).(str_ends_with($name, '.pdf') ? '' : '.pdf');
     }
 
     public function serviceText(): ?string

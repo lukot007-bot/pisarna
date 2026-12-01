@@ -65,7 +65,6 @@ class AuditLog extends Model
             'invoice.paid' => 'Račun plačan',
             'invoice.unpaid' => 'Preklic plačila',
             'invoice.cancelled' => 'Storno računa',
-            'invoice.emailed' => 'Račun poslan',
             'invoice.draft_deleted' => 'Izbris osnutka',
             'settings.updated' => 'Sprememba nastavitev',
             'import.customers' => 'Uvoz naročnikov',
