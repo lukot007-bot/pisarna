@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AsteraController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\TwoFactorController;
@@ -100,6 +101,23 @@ Route::middleware(['auth', 'two-factor'])->group(function () {
     Route::get('/evidenca/{rule}/{period}/pdf', [WorkController::class, 'pdf'])->name('work.pdf');
 
     Route::get('/prihodki', RevenueController::class)->name('revenue');
+
+    Route::get('/astera', [AsteraController::class, 'index'])->name('astera.index');
+    Route::get('/astera/nov', [AsteraController::class, 'create'])->name('astera.create');
+    Route::post('/astera', [AsteraController::class, 'store'])->name('astera.store');
+    Route::get('/astera/pdf', [AsteraController::class, 'pdf'])->name('astera.pdf');
+    Route::post('/astera/obracun', [AsteraController::class, 'settle'])->name('astera.settle');
+    Route::get('/astera/obracun/{settlement}', [AsteraController::class, 'settlement'])->name('astera.settlements.show');
+    Route::put('/astera/obracun/{settlement}', [AsteraController::class, 'updateSettlement'])->name('astera.settlements.update');
+    Route::get('/astera/obracun/{settlement}/pdf', [AsteraController::class, 'settlementPdf'])->name('astera.settlements.pdf');
+    Route::post('/astera/obracun/{settlement}/racun', [AsteraController::class, 'settlementInvoice'])->name('astera.settlements.invoice');
+    Route::post('/astera/obracun/{settlement}/razveljavi', [AsteraController::class, 'undoSettlement'])->name('astera.settlements.undo');
+    Route::get('/astera/uvoz', [AsteraController::class, 'importForm'])->name('astera.import');
+    Route::post('/astera/uvoz', [AsteraController::class, 'importUpload'])->name('astera.import.upload');
+    Route::post('/astera/uvoz/potrdi', [AsteraController::class, 'importConfirm'])->name('astera.import.confirm');
+    Route::get('/astera/{event}/uredi', [AsteraController::class, 'edit'])->name('astera.edit');
+    Route::put('/astera/{event}', [AsteraController::class, 'update'])->name('astera.update');
+    Route::delete('/astera/{event}', [AsteraController::class, 'destroy'])->name('astera.destroy');
 
     Route::get('/ponudbe', [QuoteController::class, 'index'])->name('quotes.index');
     Route::get('/ponudbe/nova', [QuoteController::class, 'create'])->name('quotes.create');

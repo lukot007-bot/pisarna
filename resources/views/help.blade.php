@@ -23,6 +23,15 @@
                 </ol>
             </div>
             <div>
+                <h3 class="font-semibold">Astera</h3>
+                <ol class="ml-5 list-decimal space-y-1 text-ink">
+                    <li>Vsak dogodek vpiši v <strong>Astera → Nov dogodek</strong> (»Shrani in dodaj naslednjega« za več zapored).</li>
+                    <li>Ko pošiljaš evidenco: izberi obdobje (privzeto vsi neobračunani), preveri seznam in klikni <strong>Zabeleži obračun</strong>. Prenesi PDF in ga pošlji.</li>
+                    <li>Ko Astera sporoči znesek, ga vpiši v obračun. »Pripravi osnutek računa« naredi račun z eno vrstico za to obdobje.</li>
+                    <li>Obračunanih dogodkov ni mogoče spreminjati. Če je bil obračun napačen, ga razveljavi (dokler ni povezan z računom).</li>
+                </ol>
+            </div>
+            <div>
                 <h3 class="font-semibold">Ponudbe</h3>
                 <p class="text-ink">Ponudbe → Nova ponudba. Najem opreme dodaš kot postavko »Najem opreme« s prosto ceno. PDF preneseš in pošlješ sam, nato ponudbo označiš kot poslano.
                     Ko jo naročnik sprejme, »Pretvori v račun« pripravi osnutek računa z istimi vrsticami. Privzete pogoje urediš v Nastavitvah (razdelek Ponudbe).</p>
@@ -47,6 +56,14 @@
         </div>
         <div class="card text-sm">
             <h2 class="sec mb-3 text-lg">Kaj je novega</h2>
+            <h3 class="font-semibold">0.5.0 – Astera</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
+                <li>Nov zavihek ASTERA: evidenca dogodkov (ID 26_LK_FE…, ure in km se izračunajo sami)</li>
+                <li>Izbira poljubnega obdobja, izvoz evidence v PDF</li>
+                <li>»Zabeleži obračun«: shrani poslani PDF, zaklene dogodke; nato vpišeš znesek in po želji pripraviš osnutek računa</li>
+                <li>Uvoz dosedanje Excel evidence s preteklimi obračuni</li>
+                <li>Zavihek Evidenca se zdaj imenuje PRO PLUS</li>
+            </ul>
             <h3 class="font-semibold">0.4.2</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Popravek: ponovno shranjevanje evidence je javilo napako 500</li>

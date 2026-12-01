@@ -67,7 +67,14 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 4. ⏸ Google koledar (servisni račun, samo branje, samo dogodki »24ur - «) – **odloženo** (lastnik, 1. 12. 2026); evidenca se vnaša ročno
 5. E-računi (e-SLOG 2.0) – obvezno za podjetja od 1. 1. 2028
 
+## Astera (0.5.0)
+- Evidenca dogodkov `work_events` (ID `{yy}_LK_FE{nnn}`, prefiks v nastavitvi `event_code_prefix`), obračuni `event_settlements`.
+- Astera sama izračuna znesek: Pisarna vodi evidenco, izvozi PDF za obdobje, lastnik vpiše znesek in po želji pripravi osnutek računa (ena vrstica).
+- Obračunani dogodki so zaklenjeni (model + sprožilci); razveljavitev obračuna samo dokler ni povezan z računom.
+- Preizkusna datoteka `tests/fixtures/astera-evidenca.xlsx` (prava evidenca lastnika – repozitorij je zaseben).
+
 ## Možna naslednja dela (iz »Kasneje« v navodilih)
 - Letni izvoz: knjiga izdanih računov (XLSX) + ZIP vseh PDF-jev.
 - Uvoz izpiska N26 (CSV) za označevanje plačanih računov (ujemanje po znesku in RF referenci) – potreben vzorec CSV.
 - Jutranji povzetek po e-pošti (zapadli računi, potekle ponudbe, neuspela kopija).
+- Nova oblika dokumentov: lastniku je všeč predlog 1 »Klasika« (veja `design/predlogi`, pisava Exo 2 v `resources/fonts`); uvedba kasneje.
