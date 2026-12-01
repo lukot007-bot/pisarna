@@ -5,7 +5,7 @@
  *
  *  A) SSH:   php deploy/update.php ~/pisarna-posodobitve/pisarna-0.2.0.zip
  *  B) Brez SSH: zip naloži v ~/pisarna-posodobitve/ (File Manager) in dodaj ZAČASEN cron (vsakih 5 min):
- *            /usr/local/bin/php /home/lukako13/pisarna.lukakotnik.com/deploy/update.php
+ *            /opt/alt/php84/usr/bin/php /home/lukako13/pisarna.lukakotnik.com/deploy/update.php
  *     Skripta vzame najnovejši zip, ga namesti in premakne v ~/pisarna-posodobitve/opravljeno/.
  *     Potek: storage/logs/update.log. Po uspešni posodobitvi cron odstrani.
  *

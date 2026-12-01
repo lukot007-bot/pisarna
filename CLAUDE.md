@@ -28,13 +28,19 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 - Pisarna računov **ne pošilja** po e-pošti – samo izvoz PDF (lastnik pošilja sam). E-pošta služi le za opozorila (npr. neuspela kopija).
 
 ## Potek dela
-1. Delo na veji (`claude/...`), na koncu **pull request** v `main`. Lastnik pregleda in združi.
+1. Delo na veji (`feature/...`, `fix/...`), na koncu **pull request** v `main` prek REST API
+   (`gh api repos/lukot007-bot/pisarna/pulls -f title=… -f head=… -f base=main -f body=…`; GraphQL ni na voljo).
+   Stanje CI: `gh api repos/lukot007-bot/pisarna/actions/runs`. Izdajo sproži `gh api -X POST repos/lukot007-bot/pisarna/actions/workflows/release.yml/dispatches -f ref=main`.
 2. Pred commitom: `vendor/bin/pint` in `vendor/bin/pest` (vsi testi morajo uspeti). Za novo funkcionalnost napiši teste (Pest).
 3. Testi: `tests/Unit`, `tests/Feature` (RefreshDatabase), `tests/Backup` (DatabaseMigrations – `VACUUM INTO` ne dela v transakciji).
 4. Ob vsaki izdaji: povečaj `VERSION`, posodobi »Kaj je novega« v `resources/views/help.blade.php`.
-5. Izdaja paketa: po združitvi v `main` lastnik na GitHubu zažene Actions → Release → Run workflow → `release.yml` zažene teste,
+5. Izdaja paketa: po združitvi v `main` se zažene Actions → Release (ročno ali prek API) → `release.yml` zažene teste,
    zgradi `pisarna-X.Y.Z.zip` in ga objavi v GitHub Releases kot `vX.Y.Z` (verzija iz `VERSION`). Oznak iz oblaka ni mogoče potisniti. Lastnik ga namesti po `docs/NAMESTITEV.md` (razdelek Posodobitev).
 6. Migracije morajo biti varne za obstoječe podatke (nikoli ne briši stolpcev z računi).
+
+## Strežnik
+- cPanel (lukako13), aplikacija v `~/pisarna.lukakotnik.com`, document root `public/`. PHP CLI: `/opt/alt/php84/usr/bin/php`.
+- Lastnik ukaze izvaja v cPanel → Terminal; Claude do strežnika nima neposrednega dostopa – pripravi točne ukaze.
 
 ## Okolje v oblaku (Claude Code)
 - Prenos zip paketov z GitHuba (`codeload.github.com`) je lahko blokiran; composer takrat namešča iz gita (počasneje, deluje).

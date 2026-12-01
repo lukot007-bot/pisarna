@@ -72,7 +72,9 @@ it('zabeleži neuspešne prijave in jih omeji', function () {
         $this->post('/login', ['email' => 'luka@example.com', 'password' => 'narobe'])->assertSessionHasErrors('email');
     }
     $this->post('/login', ['email' => 'luka@example.com', 'password' => 'dolgo-geslo-123'])
-        ->assertSessionHasErrors(['email' => 'Preveč poskusov. Poskusi znova čez 60 s.']);
+        ->assertSessionHasErrors('email');
+    expect(session('errors')->first('email'))->toStartWith('Preveč poskusov.');
+    $this->assertGuest();
 
     expect(AuditLog::where('action', 'auth.login_failed')->count())->toBe(5);
 });

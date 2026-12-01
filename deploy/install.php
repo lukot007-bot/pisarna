@@ -5,7 +5,7 @@
  *
  *  A) SSH:      php deploy/install.php luka@lukakotnik.com
  *  B) Brez SSH: ZAČASEN cron (enkrat, npr. čez 2 minuti):
- *               /usr/local/bin/php /home/lukako13/pisarna.lukakotnik.com/deploy/install.php luka@lukakotnik.com
+ *               /opt/alt/php84/usr/bin/php /home/lukako13/pisarna.lukakotnik.com/deploy/install.php luka@lukakotnik.com
  *
  * Naredi: .env (iz .env.example) z novim APP_KEY, bazo SQLite, migracije, predpomnilnike in uporabnika
  * z naključnim geslom, ki ga zapiše v storage/app/ZACETNO-GESLO.txt (preberi v File Managerju in datoteko IZBRIŠI).
