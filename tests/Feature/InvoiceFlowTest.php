@@ -96,6 +96,13 @@ it('storno z razlogom ustvari obvestilo in nov osnutek', function () {
     $this->post(route('invoices.paid', $invoice), ['paid_at' => '2026-12-02'])->assertSessionHasErrors('invoice');
     $this->post(route('invoices.cancel', $invoice), ['reason' => 'Še enkrat'])->assertSessionHasErrors('invoice');
 
+    // Storniranega računa ni mogoče poslati, obvestilo o stornu pa lahko.
+    Mail::fake();
+    $mail = ['to' => 'a@b.si', 'subject' => 'x', 'body' => 'y'];
+    $this->post(route('invoices.send', $invoice), $mail + ['kind' => 'invoice'])->assertForbidden();
+    $this->post(route('invoices.send', $invoice), $mail + ['kind' => 'storno'])->assertRedirect();
+    Mail::assertSentCount(1);
+
     // Nov račun dobi naslednjo številko.
     $this->post(route('invoices.issue', $draft))->assertRedirect();
     expect($draft->fresh()->number)->toBe('35/2026');

@@ -236,10 +236,14 @@ class InvoiceController extends Controller
             'body' => ['required', 'string', 'max:10000'],
         ], [], ['to' => 'prejemnik', 'subject' => 'zadeva', 'body' => 'besedilo']);
 
-        $files = $data['kind'] === 'storno'
-            ? [$invoice->cancel_notice_path => basename($invoice->cancel_notice_path)]
-            : [$invoice->pdf_path => $invoice->pdfFileName()];
-        abort_if(in_array(null, array_keys($files), true) || array_keys($files) === [''], 404);
+        if ($data['kind'] === 'storno') {
+            abort_unless($invoice->cancel_notice_path, 404);
+            $files = [$invoice->cancel_notice_path => basename($invoice->cancel_notice_path)];
+        } else {
+            abort_if($invoice->status === InvoiceStatus::Cancelled, 403, 'Storniranega računa ni mogoče poslati.');
+            abort_unless($invoice->pdf_path, 404);
+            $files = [$invoice->pdf_path => $invoice->pdfFileName()];
+        }
 
         $mail = Mail::to($data['to']);
         if (! empty($data['bcc'])) {
