@@ -1,5 +1,5 @@
 <div style="margin-top: 9mm;">
-    <div class="small">Prejemnik računa:</div>
+    <div class="small">{{ $recipientLabel ?? 'Prejemnik računa:' }}</div>
     <div class="b" style="font-size: 10.5pt;">{{ $customer['name'] ?? '' }}</div>
     <div>{{ $customer['address'] ?? '' }}</div>
     <div>{{ trim(($customer['postal_code'] ?? '').' '.($customer['city'] ?? '')) }}</div>

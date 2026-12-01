@@ -12,6 +12,7 @@ use App\Http\Controllers\ImportController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PriceItemController;
 use App\Http\Controllers\QrTestController;
+use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\RevenueController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\WorkController;
@@ -97,4 +98,16 @@ Route::middleware(['auth', 'two-factor'])->group(function () {
     Route::get('/evidenca/{rule}/{period}/pdf', [WorkController::class, 'pdf'])->name('work.pdf');
 
     Route::get('/prihodki', RevenueController::class)->name('revenue');
+
+    Route::get('/ponudbe', [QuoteController::class, 'index'])->name('quotes.index');
+    Route::get('/ponudbe/nova', [QuoteController::class, 'create'])->name('quotes.create');
+    Route::post('/ponudbe', [QuoteController::class, 'store'])->name('quotes.store');
+    Route::get('/ponudbe/{quote}', [QuoteController::class, 'show'])->name('quotes.show');
+    Route::get('/ponudbe/{quote}/uredi', [QuoteController::class, 'edit'])->name('quotes.edit');
+    Route::put('/ponudbe/{quote}', [QuoteController::class, 'update'])->name('quotes.update');
+    Route::delete('/ponudbe/{quote}', [QuoteController::class, 'destroy'])->name('quotes.destroy');
+    Route::post('/ponudbe/{quote}/stanje', [QuoteController::class, 'status'])->name('quotes.status');
+    Route::post('/ponudbe/{quote}/racun', [QuoteController::class, 'convert'])->name('quotes.convert');
+    Route::post('/ponudbe/{quote}/kopija', [QuoteController::class, 'duplicate'])->name('quotes.duplicate');
+    Route::get('/ponudbe/{quote}/pdf', [QuoteController::class, 'pdf'])->name('quotes.pdf');
 });

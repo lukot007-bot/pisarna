@@ -23,6 +23,11 @@
                 </ol>
             </div>
             <div>
+                <h3 class="font-semibold">Ponudbe</h3>
+                <p class="text-slate-700">Ponudbe → Nova ponudba. Najem opreme dodaš kot postavko »Najem opreme« s prosto ceno. PDF preneseš in pošlješ sam, nato ponudbo označiš kot poslano.
+                    Ko jo naročnik sprejme, »Pretvori v račun« pripravi osnutek računa z istimi vrsticami. Privzete pogoje urediš v Nastavitvah (razdelek Ponudbe).</p>
+            </div>
+            <div>
                 <h3 class="font-semibold">Pravila</h3>
                 <ul class="ml-5 list-disc space-y-1 text-slate-700">
                     <li>Številke so zaporedne po letu, brez lukenj. Datum izdaje ne sme biti pred datumom zadnjega izdanega računa.</li>
@@ -42,6 +47,14 @@
         </div>
         <div class="card text-sm">
             <h2 class="mb-3 text-lg font-semibold">Kaj je novega</h2>
+            <h3 class="font-semibold">0.3.0 – Faza 3</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
+                <li>Ponudbe (P-LLLL-NNN): vrstice iz cenika ali proste, popust na vrstico ali skupaj, veljavnost, opomba in pogoji</li>
+                <li>PDF ponudbe v obliki računa, ime npr. LKPhoto_2027_Ponudba_001-….pdf</li>
+                <li>Stanja: osnutek, poslana, sprejeta, zavrnjena; poslana po roku = potekla</li>
+                <li>»Pretvori v račun« in »Kopiraj«</li>
+                <li>Privzeti pogoji na ponudbi v Nastavitvah</li>
+            </ul>
             <h3 class="font-semibold">0.2.0 – Faza 2</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
                 <li>Evidenca dela PRO PLUS: vsak dan obdobja 16.–15., mesto v dežurstvu se predizpolni (3 → 2 → 1, menjava ob ponedeljkih)</li>

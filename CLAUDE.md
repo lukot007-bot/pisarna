@@ -56,6 +56,6 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 ## Faze (glej izvirna navodila v `docs/NAVODILA.md`)
 1. ✅ Temelji in računi (0.1.0)
 2. ✅ Evidenca dela in obračun PRO PLUS (0.2.0) – prvič vzporedno z Excelom za 16. 12. 2026–15. 1. 2027
-3. Ponudbe
+3. ✅ Ponudbe (0.3.0)
 4. Google koledar (servisni račun, samo branje, samo dogodki »24ur - «)
 5. E-računi (e-SLOG 2.0) – obvezno za podjetja od 1. 1. 2028

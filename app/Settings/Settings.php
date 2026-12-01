@@ -41,6 +41,9 @@ class Settings
             'invoice_start_year' => 2026,
             'invoice_start_seq' => 34,
             'pdf_filename_pattern' => 'LKPhoto_{leto}_Račun_{st}-{zadeva}',
+            'quote_valid_days' => 30,
+            'quote_filename_pattern' => 'LKPhoto_{leto}_Ponudba_{st}-{zadeva}',
+            'quote_terms' => "Ponudba velja do navedenega datuma. Cene so končne, DDV ni obračunan (izdajatelj ni zavezanec za DDV).\nPlačilo po opravljeni storitvi na podlagi računa, v roku 30 dni.\nV primeru odpovedi manj kot 7 dni pred dogovorjenim terminom si pridržujem pravico zaračunati 50 % dogovorjene cene.\nFotografije oziroma posnetki so izročeni v digitalni obliki v roku 14 dni, če ni dogovorjeno drugače.\nNaročnik pridobi neizključno, časovno neomejeno pravico uporabe za namen, naveden v ponudbi. Avtorstvo ostane avtorju; za druge namene je potreben dogovor.",
         ];
     }
 
@@ -70,6 +73,9 @@ class Settings
             'invoice_start_year' => 'Leto začetne številke računa',
             'invoice_start_seq' => 'Začetna zaporedna številka računa',
             'pdf_filename_pattern' => 'Ime izvožene datoteke PDF',
+            'quote_valid_days' => 'Privzeta veljavnost ponudbe (dni)',
+            'quote_filename_pattern' => 'Ime izvožene datoteke ponudbe',
+            'quote_terms' => 'Privzeti pogoji na ponudbi',
         ];
     }
 
