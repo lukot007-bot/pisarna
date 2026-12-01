@@ -15,8 +15,9 @@ Pisarna teče na poddomeni `pisarna.lukakotnik.com`, v mapi `/home/lukako13/pisa
 
 ## 2. Prva namestitev
 
-1. Na računalniku: `./deploy/build-release.sh` → `dist/pisarna-X.Y.Z.zip`
-   (ali vzemi zip, ki ti ga pripravim).
+1. Paket prenesi z GitHuba: **github.com/lukot007-bot/pisarna → Releases** → `pisarna-X.Y.Z.zip`.
+   Nov paket narediš z **Actions → Release → Run workflow** (veja `main`); po ~5 minutah je v Releases.
+   (Lokalno ga lahko zgradiš tudi z `./deploy/build-release.sh`.)
 2. **File Manager**: odpri `/home/lukako13/pisarna.lukakotnik.com/`, naloži zip in ga razpakiraj (*Extract*) v to mapo.
    Nato zip izbriši.
 3. Zaženi namestitev – ena od možnosti:
@@ -45,7 +46,7 @@ Pisarna teče na poddomeni `pisarna.lukakotnik.com`, v mapi `/home/lukako13/pisa
 
 ## 3. Posodobitev
 
-1. Dobiš nov `pisarna-X.Y.Z.zip`.
+1. Ko je sprememba združena v `main`: **Actions → Release → Run workflow**, nato prenesi `pisarna-X.Y.Z.zip` iz **Releases**.
 2. **SSH**: naloži zip kamorkoli in zaženi
    `php ~/pisarna.lukakotnik.com/deploy/update.php ~/pisarna-X.Y.Z.zip`
 3. **Brez SSH**: v File Managerju ustvari mapo `/home/lukako13/pisarna-posodobitve/` (izven poddomene), vanjo naloži zip
