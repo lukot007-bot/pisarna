@@ -149,3 +149,17 @@ it('obrazec za dogodek: ustvari, uredi, izbriše; strani se odprejo', function (
     expect(WorkEvent::count())->toBe(57);
     $this->get(route('dashboard'))->assertOk()->assertSee('Astera');
 });
+
+it('seznam razvrsti od najstarejšega ali najnovejšega in si izbiro zapomni', function () {
+    signIn();
+    asteraEvent(['date' => '2026-10-03', 'name' => 'Prvi dogodek']);
+    asteraEvent(['date' => '2026-10-19', 'name' => 'Drugi dogodek']);
+    asteraEvent(['date' => '2026-11-02', 'name' => 'Tretji dogodek']);
+    $q = ['od' => '2026-10-01', 'do' => '2026-11-30', 'neobracunani' => 0];
+
+    $this->get(route('astera.index', $q))->assertOk()->assertSeeInOrder(['Prvi dogodek', 'Drugi dogodek', 'Tretji dogodek']);
+    $this->get(route('astera.index', $q + ['razvrsti' => 'najnovejsi']))->assertOk()->assertSeeInOrder(['Tretji dogodek', 'Drugi dogodek', 'Prvi dogodek']);
+    // Izbira ostane tudi brez parametra
+    $this->get(route('astera.index', $q))->assertSeeInOrder(['Tretji dogodek', 'Drugi dogodek', 'Prvi dogodek']);
+    $this->get(route('astera.index', $q + ['razvrsti' => 'najstarejsi']))->assertSeeInOrder(['Prvi dogodek', 'Drugi dogodek', 'Tretji dogodek']);
+});
