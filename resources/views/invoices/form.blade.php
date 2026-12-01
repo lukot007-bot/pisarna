@@ -5,10 +5,10 @@
         'price' => $p->price_cents === null ? '' : money($p->price_cents, false)])->values();
 @endphp
 <x-app-layout :title="$isEdit ? 'Urejanje osnutka' : 'Nov račun'">
-    <h1 class="mb-4 text-2xl font-semibold">{{ $isEdit ? 'Urejanje osnutka' : 'Nov račun' }}</h1>
+    <h1 class="page mb-4">{{ $isEdit ? 'Urejanje osnutka' : 'Nov račun' }}</h1>
 
     @if ($errors->any())
-        <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <div class="mb-4 notice warn">
             <ul class="list-inside list-disc">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
         </div>
     @endif
@@ -49,7 +49,7 @@
             <div>
                 <label class="label">Rok plačila</label>
                 <input class="input" type="date" name="due_date" x-model="dueDate" @input="dueTouched = true">
-                <p class="mt-1 text-xs text-slate-500" x-text="dueHint()"></p>
+                <p class="mt-1 text-xs text-muted" x-text="dueHint()"></p>
             </div>
             <div class="grid grid-cols-2 gap-2">
                 <div>
@@ -84,7 +84,7 @@
                         <td><input class="input text-right" :name="`lines[${i}][quantity]`" x-model="line.quantity" inputmode="decimal" required></td>
                         <td><input class="input text-right" :name="`lines[${i}][discount]`" x-model="line.discount" inputmode="decimal"></td>
                         <td class="whitespace-nowrap pt-4 text-right tabular-nums" x-text="fmt(lineAmount(line))"></td>
-                        <td class="pt-3"><button type="button" class="text-slate-400 hover:text-red-600" @click="lines.splice(i, 1)" title="Odstrani">✕</button></td>
+                        <td class="pt-3"><button type="button" class="text-muted hover:text-warn" @click="lines.splice(i, 1)" title="Odstrani">✕</button></td>
                     </tr>
                 </template>
                 </tbody>
@@ -102,7 +102,7 @@
                     <span>Popust na račun %</span>
                     <input class="input !w-24 text-right" name="discount" x-model="discount" inputmode="decimal">
                 </div>
-                <div class="flex justify-between border-t border-slate-200 pt-1 text-base font-semibold"><span>Končni znesek</span><span class="tabular-nums" x-text="fmt(total())"></span></div>
+                <div class="flex justify-between border-t border-line pt-1 text-base font-semibold"><span>Končni znesek</span><span class="tabular-nums" x-text="fmt(total())"></span></div>
             </div>
         </div>
 

@@ -2,11 +2,11 @@
 <x-app-layout :title="'Ponudba '.$quote->number">
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h1 class="text-2xl font-semibold">
+            <h1 class="page">
                 Ponudba {{ $quote->number }}
-                <span class="ml-2 rounded px-2 py-0.5 align-middle text-sm font-medium {{ $quote->statusClass() }}">{{ $quote->statusLabel() }}</span>
+                <span class="ml-2 badge align-middle {{ $quote->statusClass() }}">{{ $quote->statusLabel() }}</span>
             </h1>
-            <p class="text-slate-600">{{ $quote->customer?->name }} · {{ money($quote->total_cents) }} · velja do {{ d($quote->valid_until) }}</p>
+            <p class="text-muted">{{ $quote->customer?->name }} · {{ money($quote->total_cents) }} · velja do {{ d($quote->valid_until) }}</p>
         </div>
         <div class="flex flex-wrap gap-2">
             @if ($quote->isEditable())<a href="{{ route('quotes.edit', $quote) }}" class="btn-secondary">Uredi</a>@endif
@@ -17,7 +17,7 @@
     </div>
 
     @if ($quote->invoice)
-        <div class="mb-4 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+        <div class="mb-4 notice ok">
             Pretvorjena v račun: <a class="underline" href="{{ route('invoices.show', $quote->invoice) }}">{{ $quote->invoice->number ?? 'osnutek računa' }}</a>
         </div>
     @endif
@@ -48,17 +48,17 @@
             </div>
             @if ($quote->note || $quote->terms)
                 <div class="card grid gap-4 text-sm md:grid-cols-2">
-                    <div><h2 class="mb-1 font-semibold">Opomba</h2><p class="whitespace-pre-line text-slate-700">{{ $quote->note ?: '—' }}</p></div>
-                    <div><h2 class="mb-1 font-semibold">Pogoji</h2><p class="whitespace-pre-line text-slate-700">{{ $quote->terms ?: '—' }}</p></div>
+                    <div><h2 class="sec mb-1">Opomba</h2><p class="whitespace-pre-line text-ink">{{ $quote->note ?: '—' }}</p></div>
+                    <div><h2 class="sec mb-1">Pogoji</h2><p class="whitespace-pre-line text-ink">{{ $quote->terms ?: '—' }}</p></div>
                 </div>
             @endif
-            @if ($quote->internal_note)<div class="card text-sm"><span class="text-slate-500">Interna opomba:</span> {{ $quote->internal_note }}</div>@endif
+            @if ($quote->internal_note)<div class="card text-sm"><span class="text-muted">Interna opomba:</span> {{ $quote->internal_note }}</div>@endif
         </div>
 
         <div class="space-y-6">
             @unless ($quote->invoice_id)
                 <div class="card space-y-3">
-                    <h2 class="font-semibold">Stanje</h2>
+                    <h2 class="sec">Stanje</h2>
                     <div class="flex flex-wrap gap-2">
                         @foreach ([['sent', 'Poslana'], ['accepted', 'Sprejeta'], ['rejected', 'Zavrnjena'], ['draft', 'Osnutek']] as [$st, $label])
                             @if ($quote->status->value !== $st)
@@ -73,20 +73,20 @@
                     @endif
                     @if ($quote->status === QuoteStatus::Draft)
                         <form method="POST" action="{{ route('quotes.destroy', $quote) }}" onsubmit="return confirm('Izbrišem ponudbo?')">
-                            @csrf @method('DELETE')<button class="link text-sm text-red-600">Izbriši ponudbo</button>
+                            @csrf @method('DELETE')<button class="link text-sm text-warn">Izbriši ponudbo</button>
                         </form>
                     @endif
                 </div>
             @endunless
             <div class="card text-sm">
                 <dl class="space-y-1">
-                    <div class="flex justify-between"><dt class="text-slate-500">Datum</dt><dd>{{ d($quote->issue_date) }}</dd></div>
-                    <div class="flex justify-between"><dt class="text-slate-500">Velja do</dt><dd>{{ d($quote->valid_until) }}</dd></div>
-                    @if ($quote->sent_at)<div class="flex justify-between"><dt class="text-slate-500">Poslana</dt><dd>{{ d($quote->sent_at) }}</dd></div>@endif
-                    @if ($quote->decided_at)<div class="flex justify-between"><dt class="text-slate-500">Odločeno</dt><dd>{{ d($quote->decided_at) }}</dd></div>@endif
+                    <div class="flex justify-between"><dt class="text-muted">Datum</dt><dd>{{ d($quote->issue_date) }}</dd></div>
+                    <div class="flex justify-between"><dt class="text-muted">Velja do</dt><dd>{{ d($quote->valid_until) }}</dd></div>
+                    @if ($quote->sent_at)<div class="flex justify-between"><dt class="text-muted">Poslana</dt><dd>{{ d($quote->sent_at) }}</dd></div>@endif
+                    @if ($quote->decided_at)<div class="flex justify-between"><dt class="text-muted">Odločeno</dt><dd>{{ d($quote->decided_at) }}</dd></div>@endif
                 </dl>
                 @if ($audit->isNotEmpty())
-                    <ul class="mt-3 space-y-1 border-t pt-2 text-slate-600">@foreach ($audit as $a)<li>{{ d($a->occurred_at, 'j.n.Y H:i') }} · {{ $a->summary }}</li>@endforeach</ul>
+                    <ul class="mt-3 space-y-1 border-t pt-2 text-muted">@foreach ($audit as $a)<li>{{ d($a->occurred_at, 'j.n.Y H:i') }} · {{ $a->summary }}</li>@endforeach</ul>
                 @endif
             </div>
         </div>

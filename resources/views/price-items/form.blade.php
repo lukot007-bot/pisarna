@@ -1,5 +1,5 @@
 <x-app-layout :title="$item->exists ? $item->name : 'Nova postavka'">
-    <h1 class="mb-4 text-2xl font-semibold">{{ $item->exists ? 'Urejanje postavke' : 'Nova postavka' }}</h1>
+    <h1 class="page mb-4">{{ $item->exists ? 'Urejanje postavke' : 'Nova postavka' }}</h1>
     <form method="POST" action="{{ $item->exists ? route('price-items.update', $item) : route('price-items.store') }}" class="card max-w-2xl space-y-4">
         @csrf
         @if ($item->exists) @method('PUT') @endif
@@ -25,7 +25,7 @@
             </div>
         </div>
         <label class="flex items-center gap-2 text-sm"><input type="hidden" name="active" value="0"><input type="checkbox" name="active" value="1" @checked(old('active', $item->active))> Aktivna (prikaže se pri izbiri na računu)</label>
-        <p class="text-xs text-slate-500">Sprememba cene ne vpliva na že izdane račune – cena se na računu zamrzne.</p>
+        <p class="text-xs text-muted">Sprememba cene ne vpliva na že izdane račune – cena se na računu zamrzne.</p>
         <div class="flex gap-2">
             <button class="btn-primary">Shrani</button>
             <a href="{{ route('price-items.index') }}" class="btn-secondary">Prekliči</a>
@@ -33,7 +33,7 @@
     </form>
     @if ($item->exists)
         <form method="POST" action="{{ route('price-items.destroy', $item) }}" class="mt-4" onsubmit="return confirm('Izbrišem postavko? Raje jo označi kot neaktivno.')">
-            @csrf @method('DELETE')<button class="link text-sm text-red-600">Izbriši postavko</button>
+            @csrf @method('DELETE')<button class="link text-sm text-warn">Izbriši postavko</button>
         </form>
     @endif
 </x-app-layout>

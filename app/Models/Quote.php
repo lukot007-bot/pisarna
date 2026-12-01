@@ -59,7 +59,7 @@ class Quote extends Model
 
     public function statusClass(): string
     {
-        return $this->isExpired() ? 'bg-amber-100 text-amber-800' : $this->status->badgeClass();
+        return $this->isExpired() ? 't-warn' : $this->status->badgeClass();
     }
 
     public function hasLineDiscounts(): bool

@@ -41,6 +41,13 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
    zgradi `pisarna-X.Y.Z.zip` in ga objavi v GitHub Releases kot `vX.Y.Z` (verzija iz `VERSION`). Oznak iz oblaka ni mogoče potisniti. Lastnik ga namesti po `docs/NAMESTITEV.md` (razdelek Posodobitev).
 6. Migracije morajo biti varne za obstoječe podatke (nikoli ne briši stolpcev z računi).
 
+## Oblikovanje
+- Slog po vzoru OMARE (Exo 2 v `public/fonts/exo2`, bele plošče, velike krepke oznake), barve v `resources/css/app.css` (`@theme`):
+  `accent` (gozdno zelena), `ok` (olivna), `warn` (oker), tople sive (`paper`, `line`, `muted`, `ink`).
+- **Brez modrih in rdečih odtenkov** (tudi `slate`, `sky`, `blue`, `red`); napake in opozorila so v okru (`warn`).
+- Gradniki: `card`, `btn-primary|secondary|quiet|danger`, `input`, `label`, `badge t-grey|t-ink|t-ok|t-warn|t-accent`, `notice ok|warn`, `kpi`, `list`, `h1.page`, `h2.sec`, `<x-icon name="…">`.
+- Telefon (< 768 px): spodnja vrstica z zavihki; tabele dopolni s karticami (`md:hidden` / `hidden md:block`).
+
 ## Strežnik
 - cPanel (lukako13), aplikacija v `~/pisarna.lukakotnik.com`, document root `public/`. PHP CLI: `/opt/alt/php84/usr/bin/php`.
 - Lastnik ukaze izvaja v cPanel → Terminal; Claude do strežnika nima neposrednega dostopa – pripravi točne ukaze.

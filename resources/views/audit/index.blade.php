@@ -1,5 +1,5 @@
 <x-app-layout title="Dnevnik">
-    <h1 class="mb-4 text-2xl font-semibold">Revizijski dnevnik</h1>
+    <h1 class="page mb-4">Revizijski dnevnik</h1>
     <form method="GET" class="mb-4">
         <select name="dejanje" class="input !w-auto" onchange="this.form.submit()">
             <option value="">Vsa dejanja</option>
@@ -23,17 +23,17 @@
                             {{ $log->summary }}
                         @endif
                         @if ($log->action === 'settings.updated' && $log->data)
-                            <details class="text-xs text-slate-500"><summary>podrobnosti</summary>
+                            <details class="text-xs text-muted"><summary>podrobnosti</summary>
                                 @foreach ($log->data as $key => $change)
                                     <div><strong>{{ $key }}</strong>: {{ is_array($change) ? json_encode($change['old'] ?? null, JSON_UNESCAPED_UNICODE).' → '.json_encode($change['new'] ?? null, JSON_UNESCAPED_UNICODE) : '' }}</div>
                                 @endforeach
                             </details>
                         @endif
                     </td>
-                    <td class="text-xs text-slate-500">{{ $log->ip_address }}</td>
+                    <td class="text-xs text-muted">{{ $log->ip_address }}</td>
                 </tr>
             @empty
-                <tr><td colspan="4" class="py-8 text-center text-slate-500">Dnevnik je prazen.</td></tr>
+                <tr><td colspan="4" class="py-8 text-center text-muted">Dnevnik je prazen.</td></tr>
             @endforelse
             </tbody>
         </table>

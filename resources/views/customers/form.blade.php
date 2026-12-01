@@ -1,5 +1,5 @@
 <x-app-layout :title="$customer->exists ? $customer->name : 'Nov naročnik'">
-    <h1 class="mb-4 text-2xl font-semibold">{{ $customer->exists ? $customer->name : 'Nov naročnik' }}</h1>
+    <h1 class="page mb-4">{{ $customer->exists ? $customer->name : 'Nov naročnik' }}</h1>
     <form method="POST" action="{{ $customer->exists ? route('customers.update', $customer) : route('customers.store') }}" class="card max-w-3xl space-y-4">
         @csrf
         @if ($customer->exists) @method('PUT') @endif

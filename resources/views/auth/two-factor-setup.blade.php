@@ -1,8 +1,8 @@
 <x-guest-layout>
-    <h2 class="mb-2 text-lg font-semibold">Nastavitev dvostopenjske prijave (2FA)</h2>
-    <p class="mb-4 text-sm text-slate-600">2FA je obvezna. Z aplikacijo za preverjanje (Google Authenticator, Aegis, 1Password …) poskeniraj kodo, nato vpiši 6-mestno kodo, ki jo prikaže.</p>
+    <h2 class="sec mb-2 text-lg">Nastavitev dvostopenjske prijave (2FA)</h2>
+    <p class="mb-4 text-sm text-muted">2FA je obvezna. Z aplikacijo za preverjanje (Google Authenticator, Aegis, 1Password …) poskeniraj kodo, nato vpiši 6-mestno kodo, ki jo prikaže.</p>
     <div class="mb-4 flex justify-center rounded-md bg-white p-2">{!! $qr !!}</div>
-    <p class="mb-4 text-center text-xs text-slate-500">Ročni vnos ključa: <code class="break-all font-mono text-slate-700">{{ trim(chunk_split($secret, 4, ' ')) }}</code></p>
+    <p class="mb-4 text-center text-xs text-muted">Ročni vnos ključa: <code class="break-all font-mono text-ink">{{ trim(chunk_split($secret, 4, ' ')) }}</code></p>
     <form method="POST" action="{{ url('/2fa/nastavitev') }}" class="space-y-4">
         @csrf
         <div>

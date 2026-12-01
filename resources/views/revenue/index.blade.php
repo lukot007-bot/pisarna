@@ -1,17 +1,17 @@
 <x-app-layout title="Prihodki">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-2xl font-semibold">Prihodki {{ $year }}</h1>
+        <h1 class="page">Prihodki {{ $year }}</h1>
         <form method="GET">
             <select name="leto" class="input !w-auto" onchange="this.form.submit()">
                 @foreach ($years as $y)<option value="{{ $y }}" @selected($y == $year)>{{ $y }}</option>@endforeach
             </select>
         </form>
     </div>
-    <p class="mb-4 text-sm text-slate-500">Izdani in plačani računi po datumu izdaje (brez osnutkov in storniranih). Zneski brez DDV (nisi zavezanec).</p>
+    <p class="mb-4 text-sm text-muted">Izdani in plačani računi po datumu izdaje (brez osnutkov in storniranih). Zneski brez DDV (nisi zavezanec).</p>
 
     <div class="mb-6 grid grid-cols-2 gap-3 md:grid-cols-3">
-        <div class="card !p-4"><div class="text-xs text-slate-500">Skupaj izdano</div><div class="text-lg font-semibold">{{ money($total) }}</div></div>
-        <div class="card !p-4"><div class="text-xs text-slate-500">Od tega plačano</div><div class="text-lg font-semibold text-green-700">{{ money($paid) }}</div></div>
+        <div class="card !p-4"><div class="text-xs text-muted">Skupaj izdano</div><div class="text-lg font-semibold">{{ money($total) }}</div></div>
+        <div class="card !p-4"><div class="text-xs text-muted">Od tega plačano</div><div class="text-lg font-semibold text-ok">{{ money($paid) }}</div></div>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-3">
@@ -28,19 +28,19 @@
                         <td class="text-right">{{ $total ? number_format($row['total'] / $total * 100, 1, ',', '') : 0 }} %</td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="py-8 text-center text-slate-500">V tem letu ni izdanih računov.</td></tr>
+                    <tr><td colspan="5" class="py-8 text-center text-muted">V tem letu ni izdanih računov.</td></tr>
                 @endforelse
                 </tbody>
             </table>
         </div>
         <div class="card text-sm">
-            <h2 class="mb-2 font-semibold">Po mesecih</h2>
+            <h2 class="sec mb-2">Po mesecih</h2>
             @php $max = max(1, $byMonth->max()); @endphp
             @foreach ($byMonth as $m => $sum)
                 <div class="mb-1 flex items-center gap-2">
-                    <span class="w-10 text-slate-500">{{ mb_substr(\App\Support\SlovenianDate::MONTHS[$m], 0, 3) }}</span>
-                    <div class="h-3 rounded bg-sky-600" style="width: {{ round($sum / $max * 60) }}%"></div>
-                    <span class="ml-auto tabular-nums text-slate-700">{{ $sum ? money($sum) : '' }}</span>
+                    <span class="w-10 text-muted">{{ mb_substr(\App\Support\SlovenianDate::MONTHS[$m], 0, 3) }}</span>
+                    <div class="h-3 rounded bg-accent" style="width: {{ round($sum / $max * 60) }}%"></div>
+                    <span class="ml-auto tabular-nums text-ink">{{ $sum ? money($sum) : '' }}</span>
                 </div>
             @endforeach
         </div>
