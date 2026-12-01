@@ -3,7 +3,7 @@
     <form method="GET" class="mb-4">
         <select name="dejanje" class="input !w-auto" onchange="this.form.submit()">
             <option value="">Vsa dejanja</option>
-            @foreach (['auth' => 'Prijave', 'invoice' => 'Računi', 'settings' => 'Nastavitve', 'import' => 'Uvoz', 'backup' => 'Varnostne kopije', 'user' => 'Uporabnik'] as $k => $v)
+            @foreach (['auth' => 'Prijave', 'invoice' => 'Računi', 'statement' => 'Obračuni', 'settings' => 'Nastavitve', 'import' => 'Uvoz', 'backup' => 'Varnostne kopije', 'user' => 'Uporabnik'] as $k => $v)
                 <option value="{{ $k }}" @selected($action === $k)>{{ $v }}</option>
             @endforeach
         </select>

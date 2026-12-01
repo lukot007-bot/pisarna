@@ -12,10 +12,12 @@
     $nav = [
         ['dashboard', 'Pregled', 'dashboard'],
         ['invoices.index', 'Računi', 'invoices.*'],
+        ['work.index', 'Evidenca', 'work.*'],
         ['customers.index', 'Naročniki', 'customers.*'],
         ['price-items.index', 'Cenik', 'price-items.*'],
     ];
     $more = [
+        ['revenue', 'Prihodki', 'revenue'],
         ['settings.edit', 'Nastavitve', 'settings.*'],
         ['import.create', 'Uvoz iz Excela', 'import.*'],
         ['backups.index', 'Varnostne kopije', 'backups.*'],

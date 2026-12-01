@@ -24,6 +24,8 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 - Revizijski dnevnik (`AuditLog::record`) je samo za dodajanje. Beleži izdajo/storno, nastavitve, prijave, uvoz, kopije. Nikoli ne beleži gesel ali kod.
 - Zasebne datoteke samo na disku `local` (`storage/app/private`), prenos samo prek kontrolerja za prijavljene.
 - Skrivnosti samo v `.env`, nikoli v kodi ali repozitoriju.
+- Zaklenjen obračun (`statements.status = locked`) in dnevi v njegovem obdobju so nespremenljivi (model + sprožilci). Odprtje samo z razlogom, dokler račun ni izdan.
+- Datumi so v SQLite shranjeni kot `Y-m-d 00:00:00` – za primerjave uporabljaj `whereDate`, ne `where`/`whereBetween` z golim datumom.
 - Brez gotovine/kartic → brez davčnega potrjevanja. Izdajatelj ni zavezanec za DDV.
 - Pisarna računov **ne pošilja** po e-pošti – samo izvoz PDF (lastnik pošilja sam). E-pošta služi le za opozorila (npr. neuspela kopija).
 
@@ -53,7 +55,7 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 
 ## Faze (glej izvirna navodila v `docs/NAVODILA.md`)
 1. ✅ Temelji in računi (0.1.0)
-2. Evidenca dela in obračun PRO PLUS (vzporedno z Excelom za 16. 12. 2026–15. 1. 2027)
+2. ✅ Evidenca dela in obračun PRO PLUS (0.2.0) – prvič vzporedno z Excelom za 16. 12. 2026–15. 1. 2027
 3. Ponudbe
 4. Google koledar (servisni račun, samo branje, samo dogodki »24ur - «)
 5. E-računi (e-SLOG 2.0) – obvezno za podjetja od 1. 1. 2028

@@ -14,6 +14,15 @@
                 </ol>
             </div>
             <div>
+                <h3 class="font-semibold">Evidenca dela in obračun PRO PLUS</h3>
+                <ol class="ml-5 list-decimal space-y-1 text-slate-700">
+                    <li><strong>Evidenca</strong> prikaže trenutno obdobje (16. – 15.). Za vsak dan, ko si delal, obkljukaj »Delal« in vpiši opis (npr. »popkast, svet«). Mesto v vrsti je predizpolnjeno; po potrebi ga spremeni.</li>
+                    <li>Ob koncu obdobja <strong>Zakleni obračun</strong> – dnevi in cena 130 € se zamrznejo, shrani se PDF obračuna.</li>
+                    <li><strong>Ustvari račun</strong> pripravi osnutek (»Fotografiranje - Pro Plus«, termin, št. dni). Preveri ga in izdaj.</li>
+                    <li>Če je treba kaj popraviti: <strong>Odpri obračun</strong> z razlogom (dokler račun ni izdan; osnutek računa se izbriše).</li>
+                </ol>
+            </div>
+            <div>
                 <h3 class="font-semibold">Pravila</h3>
                 <ul class="ml-5 list-disc space-y-1 text-slate-700">
                     <li>Številke so zaporedne po letu, brez lukenj. Datum izdaje ne sme biti pred datumom zadnjega izdanega računa.</li>
@@ -33,6 +42,14 @@
         </div>
         <div class="card text-sm">
             <h2 class="mb-3 text-lg font-semibold">Kaj je novega</h2>
+            <h3 class="font-semibold">0.2.0 – Faza 2</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
+                <li>Evidenca dela PRO PLUS: vsak dan obdobja 16.–15., mesto v dežurstvu se predizpolni (3 → 2 → 1, menjava ob ponedeljkih)</li>
+                <li>Zaklep obračuna zamrzne dneve in ceno ter shrani PDF (T{MM}{LLLL}-PROPLUS)</li>
+                <li>»Ustvari račun« iz zaklenjenega obračuna</li>
+                <li>Ponovno odprtje obračuna samo z razlogom, dokler račun ni izdan</li>
+                <li>Pregled prihodkov po naročnikih in mesecih (za napoved dohodnine)</li>
+            </ul>
             <h3 class="font-semibold">0.1.3</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-slate-700">
                 <li>Posodobitev deluje tudi na strežniku brez /dev/fd</li>
