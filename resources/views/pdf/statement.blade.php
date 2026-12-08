@@ -21,9 +21,14 @@
     <td class="r muted" style="vertical-align: top;">{{ $issuer['invoice_place'] ?? 'Ljubljana' }}, {{ d($statement->document_date) }}</td>
 </tr></table>
 <table style="width: 100%; margin-top: 4mm;"><tr>
-    <td style="width: 33%; padding-right: 2mm;"><div class="box"><div class="caps">Dni dela</div><div class="v">{{ $statement->days_worked }}</div></div></td>
-    <td style="width: 33%; padding: 0 1mm;"><div class="box"><div class="caps">Cena na {{ $rule->unit }}</div><div class="v">{{ money($price) }}</div></div></td>
-    <td style="width: 34%; padding-left: 2mm;"><div class="box" style="background: #3F5E45; border-color: #3F5E45; color: #fff;"><div class="caps" style="color: #DCE6DB;">Skupaj</div><div class="v">{{ money($statement->total_cents) }}</div></div></td>
+    <td style="width: 33%; padding-right: 2mm; vertical-align: middle;"><div class="box"><div class="caps">Dni dela</div><div class="v">{{ $statement->days_worked }}</div></div></td>
+    <td style="vertical-align: middle; padding-left: 4mm;">
+        {{-- Cena in znesek sta namenoma manjša in umirjena – poudarek je na dnevih dela --}}
+        <table style="width: 62mm; margin-left: auto;">
+            <tr><td class="muted" style="font-size: 8pt; padding: .6pt 0;">Cena na {{ $rule->unit }}</td><td class="r muted" style="font-size: 8pt; padding: .6pt 0;">{{ money($price) }}</td></tr>
+            <tr><td style="font-size: 8.8pt; padding: 1.2pt 0 0; border-top: .6pt solid #E1DFD7;">Skupaj</td><td class="r sb" style="font-size: 8.8pt; padding: 1.2pt 0 0; border-top: .6pt solid #E1DFD7;">{{ money($statement->total_cents) }}</td></tr>
+        </table>
+    </td>
 </tr></table>
 <table class="lines z" style="margin-top: 4mm;">
     <thead><tr><th style="width: 16%;">Datum</th><th style="width: 8%;">Dan</th><th style="width: 9%; text-align: center;">Delal</th><th style="width: 9%; text-align: center;">Mesto</th><th>Naloga</th></tr></thead>

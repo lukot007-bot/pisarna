@@ -56,6 +56,10 @@
         </div>
         <div class="card text-sm">
             <h2 class="sec mb-3 text-lg">Kaj je novega</h2>
+            <h3 class="font-semibold">0.7.2</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
+                <li>Obračun PRO PLUS (PDF): cena na termin in znesek sta manjša in umirjena, v ospredju je število dni dela (že zaklenjeni obračuni ohranijo shranjen PDF)</li>
+            </ul>
             <h3 class="font-semibold">0.7.1</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Telefon: strani računa, ponudbe, evidence in pregleda niso več preširoke (prej se je pogled oddaljil in gumbi so bili težko dosegljivi)</li>
