@@ -52,7 +52,7 @@ class CreateUser extends Command
         } else {
             $user = User::create(['name' => $name, 'email' => $email, 'password' => $pass]);
             AuditLog::record('user.created', $user, $email);
-            $this->info("Uporabnik {$email} je ustvarjen. Ob prvi prijavi nastavi 2FA.");
+            $this->info("Uporabnik {$email} je ustvarjen. Prijavi se z e-naslovom in geslom.");
         }
 
         if ($generate) {

@@ -153,3 +153,4 @@ Vsaka faza: testi (Pest), posodobljen »What's new« / Help, zip paket za namest
 - Začetna številka 34/2026 (zadnja v Excelu 33/2026) – potrdi tik pred zagonom.
 - Zneski na dokumentih v slovenski obliki: 2.340,00 €.
 - Pogoji na ponudbi, dežurni dnevi brez dela v koledarju, letni pregled prihodkov: odločitev v ustrezni fazi (letni pregled: da).
+- **8. 12. 2026:** 2FA odstranjena na željo lastnika – prijava z e-naslovom in geslom (omejitev poskusov ostane).

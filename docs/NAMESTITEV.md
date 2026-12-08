@@ -31,7 +31,7 @@ nočna kopija pa teče znotraj procesa `schedule:run`. PHP: `/opt/alt/php84/usr/
    ```
    /opt/alt/php84/usr/bin/php /home/lukako13/pisarna.lukakotnik.com/artisan schedule:run >> /dev/null 2>&1
    ```
-5. `https://pisarna.lukakotnik.com`: prijava → 2FA → obnovitvene kode. **Nastavitve** (podjetje, podpis, začetna številka 34),
+5. `https://pisarna.lukakotnik.com`: prijava z e-naslovom in geslom. **Nastavitve** (podjetje, podpis, začetna številka 34),
    **Uvoz iz Excela**, **Test UPN QR**, **Varnostne kopije → Ustvari kopijo zdaj**.
 
 ## 3. Posodobitev
@@ -56,14 +56,14 @@ Kopija `pisarna-LLLL-MM-DD_HHMMSS.zip` (šifrirana z `BACKUP_PASSWORD`, AES-256 
 Obnova: vzdrževalni način (`php artisan down`), `database.sqlite` kopiraj v `database/`, mapo `files/` v `storage/app/private/`,
 nato `php artisan up`.
 
-## 5. Ob izgubi telefona (2FA)
+## 5. Pozabljeno geslo
 
-Uporabi obnovitveno kodo. Če je nimaš, v Terminalu: `/opt/alt/php84/usr/bin/php ~/pisarna.lukakotnik.com/artisan pisarna:reset-2fa luka@lukakotnik.com`
-(ali isti ukaz enkrat prek crona), nato se prijavi in 2FA nastavi znova.
+V Terminalu nastavi novo geslo (ukaz izpiše naključno geslo, ki ga po prijavi zamenjaš v **Moj profil**):
+`/opt/alt/php84/usr/bin/php ~/pisarna.lukakotnik.com/artisan pisarna:user luka@lukakotnik.com`
 
 ## 6. Varnost – povzetek
 
 - Baza, PDF-ji, kopije in `.env` so izven `public/` in niso dostopni prek spleta.
-- PDF-ji se prenašajo samo prijavljenemu uporabniku (preverjeno z geslom + 2FA).
+- PDF-ji se prenašajo samo prijavljenemu uporabniku (prijava z geslom, omejitev poskusov).
 - Piškotek seje `pisarna_session` velja samo za poddomeno (`secure`, `httponly`) in se ne deli z WordPressom ali OMARO.
 - Izdanih računov ni mogoče spreminjati ali brisati – tudi neposredno v bazi ne (SQLite sprožilci).

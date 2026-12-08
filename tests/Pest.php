@@ -20,15 +20,11 @@ pest()->extend(TestCase::class)
     ->use(DatabaseMigrations::class)
     ->in('Backup');
 
-/** Prijavljen uporabnik z vklopljeno in opravljeno 2FA. */
+/** Prijavljen uporabnik. */
 function signIn(): User
 {
-    $user = User::factory()->create([
-        'two_factor_secret' => 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP',
-        'two_factor_recovery_codes' => ['aaaaa-bbbbb'],
-        'two_factor_confirmed_at' => now(),
-    ]);
-    test()->actingAs($user)->withSession(['two_factor_passed' => true]);
+    $user = User::factory()->create();
+    test()->actingAs($user);
 
     return $user;
 }
