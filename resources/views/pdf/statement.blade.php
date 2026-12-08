@@ -21,7 +21,7 @@
     <td class="r muted" style="vertical-align: top;">{{ $issuer['invoice_place'] ?? 'Ljubljana' }}, {{ d($statement->document_date) }}</td>
 </tr></table>
 <table style="width: 100%; margin-top: 4mm;"><tr>
-    <td style="width: 33%; padding-right: 2mm; vertical-align: middle;"><div class="box"><div class="caps">Dni dela</div><div class="v">{{ $statement->days_worked }}</div></div></td>
+    <td style="width: 33%; padding-right: 2mm; vertical-align: middle;"><div class="box" style="padding: 1.4mm 3mm;"><span class="caps">Dni dela</span> <span class="sb" style="font-size: 10pt; margin-left: 2mm;">{{ $statement->days_worked }}</span></div></td>
     <td style="vertical-align: middle; padding-left: 4mm;">
         {{-- Cena in znesek sta namenoma manjša in umirjena – poudarek je na dnevih dela --}}
         <table style="width: 62mm; margin-left: auto;">
