@@ -27,7 +27,7 @@
         </div>
     @endif
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="lg:col-span-2">
             <form method="POST" action="{{ route('work.save', [$rule, $periodKey]) }}" x-data="{ dirty: false }" @input="dirty = true" @change="dirty = true">
                 @csrf @method('PUT')
@@ -145,7 +145,7 @@
                     @foreach ($recent as $s)
                         <li class="flex justify-between">
                             <a class="link" href="{{ route('work.show', [$rule, $s->periodKey()]) }}">{{ $s->monthLabel() }}</a>
-                            <span class="text-muted">{{ $s->isLocked() ? $s->days_worked.' dni · '.money($s->total_cents) : 'osnutek' }}{{ $s->invoice?->number ? ' · '.$s->invoice->number : '' }}</span>
+                            <span class="text-muted">{{ $s->isLocked() ? plural($s->days_worked, 'dan', 'dneva', 'dnevi', 'dni').' · '.money($s->total_cents) : 'osnutek' }}{{ $s->invoice?->number ? ' · '.$s->invoice->number : '' }}</span>
                         </li>
                     @endforeach
                 </ul>

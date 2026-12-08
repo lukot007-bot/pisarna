@@ -33,7 +33,7 @@
         <a href="{{ route('invoices.index', ['stanje' => 'overdue']) }}" @class(['kpi', 'warn' => $overdue->isNotEmpty()])><span class="k">Zapadlo</span><span class="v">{{ money($overdue->sum('total_cents')) }}</span><span class="s">{{ $overdue->isEmpty() ? 'Vse v roku' : $overdue->count().' '.($overdue->count() === 1 ? 'račun' : 'računi') }}</span></a>
     </div>
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <section class="card lg:col-span-2">
             <h2 class="sec mb-2">Za urediti</h2>
             @if ($todo->isEmpty())

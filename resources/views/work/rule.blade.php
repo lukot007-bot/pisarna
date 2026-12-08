@@ -8,7 +8,7 @@
     <form method="POST" action="{{ $rule->exists ? route('work.rules.update', $rule) : route('work.rules.store') }}" class="card max-w-3xl space-y-4">
         @csrf
         @if ($rule->exists) @method('PUT') @endif
-        <div class="grid gap-4 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
                 <label class="label">Naročnik</label>
                 <select class="input" name="customer_id" required>
@@ -29,7 +29,7 @@
         <fieldset class="rounded-md border border-line p-4">
             <legend class="px-1 text-sm font-semibold">Dežurstvo (mesto v vrsti, menja se vsak ponedeljek)</legend>
             <label class="mb-3 flex items-center gap-2 text-sm"><input type="hidden" name="rota_enabled" value="0"><input type="checkbox" name="rota_enabled" value="1" @checked(old('rota_enabled', $rule->rota_enabled))> Predizpolni mesto v vrsti</label>
-            <div class="grid gap-4 md:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div><label class="label">Zaporedje</label><input class="input" name="rota_sequence" value="{{ old('rota_sequence', $rule->rota_sequence) }}" placeholder="3,2,1"></div>
                 <div><label class="label">Sidro: teden od</label><input class="input" type="date" name="rota_anchor_date" value="{{ old('rota_anchor_date', $rule->rota_anchor_date?->format('Y-m-d')) }}"></div>
                 <div><label class="label">je bil na mestu</label><input class="input" type="number" min="1" max="9" name="rota_anchor_position" value="{{ old('rota_anchor_position', $rule->rota_anchor_position) }}"></div>

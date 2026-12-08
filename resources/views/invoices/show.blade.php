@@ -39,7 +39,7 @@
         </div>
     @endif
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
             <div class="card">
                 <dl class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm md:grid-cols-3">

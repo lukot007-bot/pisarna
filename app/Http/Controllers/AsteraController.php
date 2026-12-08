@@ -113,7 +113,7 @@ class AsteraController extends Controller
         $settlement = $this->log->settle(Carbon::parse($data['od']), Carbon::parse($data['do']), $data['note'] ?? null);
 
         return redirect()->route('astera.settlements.show', $settlement)
-            ->with('status', "Obračun je zabeležen ({$settlement->events_count} dogodkov). Prenesi PDF evidence in ga pošlji Asteri; ko sporočijo znesek, ga vpiši tukaj.");
+            ->with('status', 'Obračun je zabeležen ('.plural($settlement->events_count, 'dogodek', 'dogodka', 'dogodki', 'dogodkov').'). '.'Prenesi PDF evidence in ga pošlji Asteri; ko sporočijo znesek, ga vpiši tukaj.');
     }
 
     public function settlement(EventSettlement $settlement)

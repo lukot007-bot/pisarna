@@ -15,7 +15,7 @@
         @csrf
         @if ($isEdit) @method('PUT') @endif
 
-        <div class="card grid gap-4 md:grid-cols-4">
+        <div class="card grid grid-cols-1 gap-4 md:grid-cols-4">
             <div><label class="label" for="date">Datum</label><input class="input" type="date" id="date" name="date" value="{{ old('date', $event->date?->toDateString()) }}" required></div>
             <div>
                 <label class="label" for="type">Tip dogodka</label>

@@ -211,3 +211,16 @@ it('PDF obračuna z 31 dnevi je na eni strani', function () {
     $pdf = Storage::disk('local')->get($statement->pdf_path);
     expect(preg_match_all('#/Type\s*/Page[^s]#', $pdf))->toBe(1);
 });
+
+it('na pregledu opomni na zaklep prejšnjega obdobja samo, če je bilo v njem delo', function () {
+    Carbon::setTestNow('2026-12-20 10:00');
+    $rule = proPlusRule();
+    signIn();
+
+    $this->get('/')->assertOk()->assertDontSee('Zakleni obračun za prejšnje obdobje');
+
+    WorkEntry::create(['billing_rule_id' => $rule->id, 'date' => '2026-12-03', 'worked' => true]);
+    $this->get('/')->assertOk()->assertSee('Zakleni obračun za prejšnje obdobje');
+
+    Carbon::setTestNow();
+});

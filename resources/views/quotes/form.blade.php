@@ -27,7 +27,7 @@
         @csrf
         @if ($isEdit) @method('PUT') @endif
 
-        <div class="card grid gap-4 md:grid-cols-3">
+        <div class="card grid grid-cols-1 gap-4 md:grid-cols-3">
             <div class="md:col-span-2">
                 <label class="label">Naročnik</label>
                 <select name="customer_id" class="input" x-model="customerId" @change="updateDue()" required>
@@ -54,7 +54,7 @@
 
         @include('partials.line-editor')
 
-        <div class="card grid gap-4 md:grid-cols-2">
+        <div class="card grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
                 <label class="label">Opomba na ponudbi</label>
                 <textarea class="input" name="note" rows="6" placeholder="npr. Najem opreme po dogovoru, potni stroški vključeni …">{{ old('note', $quote->note) }}</textarea>

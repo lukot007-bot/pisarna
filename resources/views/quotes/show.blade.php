@@ -22,7 +22,7 @@
         </div>
     @endif
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
             <div class="card overflow-x-auto !p-0">
                 <table class="table">
@@ -47,7 +47,7 @@
                 </div>
             </div>
             @if ($quote->note || $quote->terms)
-                <div class="card grid gap-4 text-sm md:grid-cols-2">
+                <div class="card grid grid-cols-1 gap-4 text-sm md:grid-cols-2">
                     <div><h2 class="sec mb-1">Opomba</h2><p class="whitespace-pre-line text-ink">{{ $quote->note ?: '—' }}</p></div>
                     <div><h2 class="sec mb-1">Pogoji</h2><p class="whitespace-pre-line text-ink">{{ $quote->terms ?: '—' }}</p></div>
                 </div>

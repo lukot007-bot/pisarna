@@ -109,7 +109,7 @@ class EventLog
 
             WorkEvent::query()->whereIn('id', $events->pluck('id'))->update(['settlement_id' => $settlement->id]);
 
-            AuditLog::record('events.settled', $settlement, 'Astera: obračun '.$settlement->label().', '.$totals['count'].' dogodkov');
+            AuditLog::record('events.settled', $settlement, 'Astera: obračun '.$settlement->label().', '.plural($totals['count'], 'dogodek', 'dogodka', 'dogodki', 'dogodkov'));
 
             return $settlement;
         });
@@ -153,7 +153,7 @@ class EventLog
                 'service_from' => $settlement->period_from->toDateString(),
                 'service_to' => $settlement->period_to->toDateString(),
                 'subject' => 'Fotografiranje '.$label,
-                'internal_note' => "Iz obračuna Astera ({$settlement->events_count} dogodkov)",
+                'internal_note' => 'Iz obračuna Astera ('.plural($settlement->events_count, 'dogodek', 'dogodka', 'dogodki', 'dogodkov').')',
                 'lines' => [[
                     'description' => 'Fotografiranje - Astera '.$label,
                     'unit' => 'kos',

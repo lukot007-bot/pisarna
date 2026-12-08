@@ -3,7 +3,7 @@
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
             <h1 class="page">Obračun Astera</h1>
-            <p class="text-muted">{{ $settlement->label() }} · {{ $settlement->events_count }} dogodkov · {{ WorkEvent::hours($settlement->minutes) }} h{{ $settlement->km ? ' · '.$settlement->km.' km' : '' }}</p>
+            <p class="text-muted">{{ $settlement->label() }} · {{ plural($settlement->events_count, 'dogodek', 'dogodka', 'dogodki', 'dogodkov') }} · {{ WorkEvent::hours($settlement->minutes) }} h{{ $settlement->km ? ' · '.$settlement->km.' km' : '' }}</p>
         </div>
         <div class="flex flex-wrap gap-2">
             @if ($settlement->pdf_path)
@@ -15,7 +15,7 @@
         </div>
     </div>
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="card overflow-x-auto !p-0 lg:col-span-2">
             <table class="table">
                 <thead><tr><th>ID</th><th>Datum</th><th>Dogodek</th><th>Kraj</th><th class="text-right">Ure</th><th class="text-right">Km</th><th>Opomba</th></tr></thead>

@@ -30,7 +30,7 @@
         @foreach ($groups as $heading => $keys)
             <div class="card">
                 <h2 class="sec mb-4">{{ $heading }}</h2>
-                <div class="grid gap-4 md:grid-cols-2">
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     @foreach ($keys as $key)
                         @php $locked = in_array($key, ['invoice_start_year', 'invoice_start_seq']) && $startLocked; @endphp
                         <div class="{{ in_array($key, $textareas) || str_ends_with($key, '_note') || $key === 'vat_statement' ? 'md:col-span-2' : '' }}">
