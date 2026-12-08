@@ -42,19 +42,11 @@ class LoginController extends Controller
         }
 
         RateLimiter::clear($key);
-        $request->session()->regenerate();
-
-        if ($user->hasTwoFactorEnabled()) {
-            $request->session()->put('login.id', $user->id);
-
-            return redirect()->route('two-factor.challenge');
-        }
-
-        // Prva prijava: brez 2FA je dostopna samo nastavitev 2FA.
         Auth::login($user);
-        AuditLog::record('auth.login', $user, 'Prijava (nastavitev 2FA)');
+        $request->session()->regenerate();
+        AuditLog::record('auth.login', $user);
 
-        return redirect()->route('two-factor.setup');
+        return redirect()->intended(route('dashboard'));
     }
 
     public function destroy(Request $request)

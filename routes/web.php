@@ -4,7 +4,6 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AsteraController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\BackupController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
@@ -23,18 +22,11 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:20,1');
-    Route::get('/2fa', [TwoFactorController::class, 'challenge'])->name('two-factor.challenge');
-    Route::post('/2fa', [TwoFactorController::class, 'verify'])->middleware('throttle:20,1');
 });
 
 Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/2fa/nastavitev', [TwoFactorController::class, 'setup'])->name('two-factor.setup');
-    Route::post('/2fa/nastavitev', [TwoFactorController::class, 'confirm'])->middleware('throttle:20,1');
-});
-
-Route::middleware(['auth', 'two-factor'])->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
 
     Route::get('/racuni', [InvoiceController::class, 'index'])->name('invoices.index');
@@ -72,7 +64,6 @@ Route::middleware(['auth', 'two-factor'])->group(function () {
 
     Route::get('/profil', [AccountController::class, 'edit'])->name('account.edit');
     Route::put('/profil/geslo', [AccountController::class, 'updatePassword'])->name('account.password');
-    Route::post('/profil/obnovitvene-kode', [AccountController::class, 'regenerateRecoveryCodes'])->name('account.recovery-codes');
 
     Route::get('/dnevnik', AuditLogController::class)->name('audit.index');
 

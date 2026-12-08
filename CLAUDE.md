@@ -26,6 +26,7 @@ Uporabnik je samo lastnik. Sestrska aplikacija OMARE, a popolnoma ločena (koda,
 - Skrivnosti samo v `.env`, nikoli v kodi ali repozitoriju.
 - Zaklenjen obračun (`statements.status = locked`) in dnevi v njegovem obdobju so nespremenljivi (model + sprožilci). Odprtje samo z razlogom, dokler račun ni izdan.
 - Datumi so v SQLite shranjeni kot `Y-m-d 00:00:00` – za primerjave uporabljaj `whereDate`, ne `where`/`whereBetween` z golim datumom.
+- Prijava z e-naslovom in geslom; **2FA je odstranjena** (lastnik, 8. 12. 2026) – ne uvajaj je znova brez dogovora.
 - Brez gotovine/kartic → brez davčnega potrjevanja. Izdajatelj ni zavezanec za DDV.
 - Pisarna računov **ne pošilja** po e-pošti – samo izvoz PDF (lastnik pošilja sam). E-pošta služi le za opozorila (npr. neuspela kopija).
 

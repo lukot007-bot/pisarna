@@ -48,7 +48,7 @@
             <div>
                 <h3 class="font-semibold">Varnost</h3>
                 <ul class="ml-5 list-disc space-y-1 text-ink">
-                    <li>Prijava z geslom in 2FA. Ob izgubi telefona uporabi obnovitveno kodo; če je ni, na strežniku <code>php artisan pisarna:reset-2fa</code>.</li>
+                    <li>Prijava z e-naslovom in geslom (po 5 napačnih poskusih se prijava za minuto zaklene). Pozabljeno geslo: na strežniku <code>php artisan pisarna:user</code>.</li>
                     <li>Varnostna kopija se naredi vsako noč (baza + PDF-ji) in se preveri. Stanje vidiš na Pregledu.</li>
                     <li>Vse pomembne spremembe so v <a class="link" href="{{ route('audit.index') }}">dnevniku</a>.</li>
                 </ul>
@@ -56,6 +56,10 @@
         </div>
         <div class="card text-sm">
             <h2 class="sec mb-3 text-lg">Kaj je novega</h2>
+            <h3 class="font-semibold">0.7.0</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
+                <li>Dvostopenjska prijava (2FA) je odstranjena – prijava samo z e-naslovom in geslom</li>
+            </ul>
             <h3 class="font-semibold">0.6.2</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Popravek: predogledi PDF so po posodobitvi vračali napako 500 (manjkala je mapa za pisave) – Pisarna jo zdaj ustvari sama</li>
