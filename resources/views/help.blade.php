@@ -1,6 +1,6 @@
 <x-app-layout title="Pomoč">
     <h1 class="page mb-4">Pomoč in novosti</h1>
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="card space-y-4 text-sm lg:col-span-2">
             <h2 class="sec text-lg">Kako deluje</h2>
             <div>
@@ -56,6 +56,13 @@
         </div>
         <div class="card text-sm">
             <h2 class="sec mb-3 text-lg">Kaj je novega</h2>
+            <h3 class="font-semibold">0.7.1</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
+                <li>Telefon: strani računa, ponudbe, evidence in pregleda niso več preširoke (prej se je pogled oddaljil in gumbi so bili težko dosegljivi)</li>
+                <li>Pregled ne opominja več na zaklep prejšnjega obdobja PRO PLUS, če v njem ni vpisanega dela</li>
+                <li>Pravilne slovenske oblike (1 dogodek, 2 dogodka, 3 dnevi …) in slovensko oštevilčenje strani v seznamih</li>
+                <li>Slovenski naslovi strani za naročnike in cenik (/narocniki/nov, …/uredi)</li>
+            </ul>
             <h3 class="font-semibold">0.7.0</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Dvostopenjska prijava (2FA) je odstranjena – prijava samo z e-naslovom in geslom</li>

@@ -70,7 +70,7 @@ class WorkController extends Controller
         [$year, $month] = $this->parsePeriod($period);
         $statement = $this->statements->lock($this->statements->forPeriod($rule, $year, $month));
 
-        return back()->with('status', "Obračun {$statement->number} je zaklenjen: {$statement->days_worked} dni, ".Money::format($statement->total_cents).'.');
+        return back()->with('status', "Obračun {$statement->number} je zaklenjen: ".plural($statement->days_worked, 'dan', 'dneva', 'dnevi', 'dni').', '.Money::format($statement->total_cents).'.');
     }
 
     public function reopen(Request $request, BillingRule $rule, string $period)

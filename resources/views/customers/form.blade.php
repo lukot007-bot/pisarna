@@ -8,7 +8,7 @@
             <input class="input" name="name" value="{{ old('name', $customer->name) }}" required>
             @error('name')<p class="error">{{ $message }}</p>@enderror
         </div>
-        <div class="grid gap-4 md:grid-cols-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
             <div class="md:col-span-2">
                 <label class="label">Naslov</label>
                 <input class="input" name="address" value="{{ old('address', $customer->address) }}">
@@ -22,7 +22,7 @@
                 <input class="input" name="city" value="{{ old('city', $customer->city) }}">
             </div>
         </div>
-        <div class="grid gap-4 md:grid-cols-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
             <div>
                 <label class="label">Država</label>
                 <input class="input" name="country" value="{{ old('country', $customer->country) }}" maxlength="2">

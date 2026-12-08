@@ -10,7 +10,7 @@
         'Nastavitve in varnost' => [
             ['settings.edit', 'settings', 'Nastavitve', 'Podjetje, besedila, podpis'],
             ['backups.index', 'shield', 'Varnostne kopije', 'Nočne kopije in prenos'],
-            ['account.edit', 'user', 'Moj profil', 'Geslo in 2FA'],
+            ['account.edit', 'user', 'Moj profil', 'E-naslov in geslo'],
             ['audit.index', 'list', 'Dnevnik', 'Kdo je kaj naredil'],
         ],
         'Orodja' => [
@@ -26,7 +26,7 @@
         @foreach ($groups as $heading => $items)
             <section>
                 <h2 class="sec mb-3 text-muted">{{ $heading }}</h2>
-                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($items as [$route, $icon, $label, $desc])
                         <a href="{{ route($route) }}" class="card group flex items-center gap-4 !p-4 outline-2 outline-transparent hover:outline-accent">
                             <span class="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-accent-soft text-accent-strong"><x-icon :name="$icon" size="22" /></span>

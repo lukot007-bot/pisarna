@@ -8,7 +8,7 @@
             <input class="input" name="name" value="{{ old('name', $item->name) }}" required>
             @error('name')<p class="error">{{ $message }}</p>@enderror
         </div>
-        <div class="grid gap-4 md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div>
                 <label class="label">Enota</label>
                 <input class="input" name="unit" value="{{ old('unit', $item->unit) }}" list="units" required>

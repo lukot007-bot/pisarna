@@ -20,7 +20,8 @@ class RunBackup extends Command
     {
         try {
             $result = $backups->create();
-            $note = "{$result['file']}: {$result['files']} datotek, {$result['invoices']} PDF-jev računov preverjenih";
+            $note = "{$result['file']}: ".plural($result['files'], 'datoteka', 'datoteki', 'datoteke', 'datotek')
+                .", preverjeni PDF-ji računov: {$result['invoices']}";
 
             if (config('backup.s3.enabled') && ! $this->option('no-s3')) {
                 $backups->uploadToS3($result['path']);

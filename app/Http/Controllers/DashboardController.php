@@ -35,7 +35,9 @@ class DashboardController extends Controller
             $days = WorkEntry::where('billing_rule_id', $rule->id)->where('worked', true)
                 ->whereDate('date', '>=', $from->toDateString())->whereDate('date', '<=', $to->toDateString())->count();
             $prevKey = Carbon::create($y, $m, 1)->subMonthNoOverflow();
-            [$prevFrom] = $rule->periodEndingIn((int) $prevKey->year, (int) $prevKey->month);
+            [$prevFrom, $prevTo] = $rule->periodEndingIn((int) $prevKey->year, (int) $prevKey->month);
+            $prevDays = WorkEntry::where('billing_rule_id', $rule->id)->where('worked', true)
+                ->whereDate('date', '>=', $prevFrom->toDateString())->whereDate('date', '<=', $prevTo->toDateString())->count();
             $prev = Statement::where('billing_rule_id', $rule->id)->whereDate('period_from', $prevFrom->toDateString())->with('invoice')->first();
             $work = [
                 'rule' => $rule,
@@ -47,7 +49,8 @@ class DashboardController extends Controller
                 'daysLeft' => (int) today()->diffInDays($to, false),
                 'prev' => $prev,
                 'prevKey' => $prevKey->format('Y-m'),
-                'prevNeedsLock' => ! $prev || ! $prev->isLocked(),
+                // Opomnik za zaklep samo, če je v prejšnjem obdobju vpisano delo
+                'prevNeedsLock' => $prevDays > 0 && (! $prev || ! $prev->isLocked()),
                 'prevNeedsInvoice' => $prev && $prev->isLocked() && ! $prev->invoice_id && $prev->days_worked > 0,
             ];
         }
@@ -56,11 +59,11 @@ class DashboardController extends Controller
         foreach ($overdue as $i) {
             $todo->push(['url' => route('invoices.show', $i), 't' => "Račun {$i->number} je zapadel", 's' => $i->customerName().' · '.money($i->total_cents).' · rok '.d($i->due_date), 'tone' => 'warn']);
         }
-        if ($work && $work['prevNeedsLock'] && $work['prev']?->days_worked !== 0) {
+        if ($work && $work['prevNeedsLock']) {
             $todo->push(['url' => route('work.show', [$work['rule'], $work['prevKey']]), 't' => 'Zakleni obračun za prejšnje obdobje', 's' => $work['rule']->name, 'tone' => 'accent']);
         }
         if ($work && $work['prevNeedsInvoice']) {
-            $todo->push(['url' => route('work.show', [$work['rule'], $work['prevKey']]), 't' => 'Ustvari račun iz obračuna '.$work['prev']->number, 's' => $work['prev']->days_worked.' dni · '.money($work['prev']->total_cents), 'tone' => 'accent']);
+            $todo->push(['url' => route('work.show', [$work['rule'], $work['prevKey']]), 't' => 'Ustvari račun iz obračuna '.$work['prev']->number, 's' => plural($work['prev']->days_worked, 'dan', 'dneva', 'dnevi', 'dni').' · '.money($work['prev']->total_cents), 'tone' => 'accent']);
         }
         foreach ($drafts as $i) {
             $todo->push(['url' => route('invoices.show', $i), 't' => 'Osnutek računa čaka na izdajo', 's' => $i->customerName().' · '.($i->subject ?: 'brez zadeve').' · '.money($i->total_cents), 'tone' => 'grey']);
@@ -72,7 +75,7 @@ class DashboardController extends Controller
         // Astera
         $asteraOpen = WorkEvent::whereNull('settlement_id')->orderBy('date')->get(['id', 'date', 'minutes']);
         foreach (EventSettlement::whereNull('amount_cents')->whereNotNull('sent_at')->orderBy('period_to')->get() as $s) {
-            $todo->push(['url' => route('astera.settlements.show', $s), 't' => 'Astera: vpiši znesek obračuna', 's' => $s->label().' · '.$s->events_count.' dogodkov', 'tone' => 'accent']);
+            $todo->push(['url' => route('astera.settlements.show', $s), 't' => 'Astera: vpiši znesek obračuna', 's' => $s->label().' · '.plural($s->events_count, 'dogodek', 'dogodka', 'dogodki', 'dogodkov'), 'tone' => 'accent']);
         }
 
         $lastBackup = $backups->latest();

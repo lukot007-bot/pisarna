@@ -14,7 +14,7 @@
         <div class="card !p-4"><div class="text-xs text-muted">Od tega plačano</div><div class="text-lg font-semibold text-ok">{{ money($paid) }}</div></div>
     </div>
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="card overflow-x-auto !p-0 lg:col-span-2">
             <table class="table">
                 <thead><tr><th>Naročnik</th><th class="text-right">Računov</th><th class="text-right">Izdano</th><th class="text-right">Plačano</th><th class="text-right">Delež</th></tr></thead>

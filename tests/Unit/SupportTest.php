@@ -52,3 +52,13 @@ it('izpiše ID za DDV samo za zavezance', function () {
         ->and(Customer::taxLineFor('91098769', false))->toBe('Davčna št.: 91098769')
         ->and(Customer::taxLineFor(null, false))->toBeNull();
 });
+
+it('sklanja števila po slovensko', function () {
+    expect(plural(1, 'dogodek', 'dogodka', 'dogodki', 'dogodkov'))->toBe('1 dogodek')
+        ->and(plural(2, 'dogodek', 'dogodka', 'dogodki', 'dogodkov'))->toBe('2 dogodka')
+        ->and(plural(4, 'dogodek', 'dogodka', 'dogodki', 'dogodkov'))->toBe('4 dogodki')
+        ->and(plural(5, 'dogodek', 'dogodka', 'dogodki', 'dogodkov'))->toBe('5 dogodkov')
+        ->and(plural(11, 'dan', 'dneva', 'dnevi', 'dni'))->toBe('11 dni')
+        ->and(plural(101, 'dan', 'dneva', 'dnevi', 'dni'))->toBe('101 dan')
+        ->and(plural(0, 'dan', 'dneva', 'dnevi', 'dni'))->toBe('0 dni');
+});

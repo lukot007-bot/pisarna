@@ -31,3 +31,21 @@ if (! function_exists('pct')) {
         return rtrim(rtrim(number_format($bp / 100, 2, ',', ''), '0'), ',').' %';
     }
 }
+
+if (! function_exists('plural')) {
+    /**
+     * Število s slovensko obliko: plural(1, 'dogodek', 'dogodka', 'dogodki', 'dogodkov') → "1 dogodek",
+     * 2 → "2 dogodka", 3–4 → "3 dogodki", sicer "5 dogodkov" (po zadnjih dveh števkah).
+     */
+    function plural(int $n, string $one, string $two, string $few, string $many): string
+    {
+        $word = match (abs($n) % 100) {
+            1 => $one,
+            2 => $two,
+            3, 4 => $few,
+            default => $many,
+        };
+
+        return $n.' '.$word;
+    }
+}

@@ -50,7 +50,7 @@
         <a href="{{ route('astera.pdf', $q) }}" target="_blank" class="btn-quiet"><x-icon name="file" /> Predogled PDF</a>
         <a href="{{ route('astera.pdf', $q + ['prenos' => 1]) }}" class="btn-quiet"><x-icon name="download" /> Prenesi PDF</a>
         @if ($openEvents->isNotEmpty())
-            <form method="POST" action="{{ route('astera.settle') }}" onsubmit="return confirm('Zabeležim obračun za {{ d($from) }} – {{ d($to) }} ({{ $openEvents->count() }} neobračunanih dogodkov)? Dogodki se zaklenejo, shrani se PDF evidence.')">
+            <form method="POST" action="{{ route('astera.settle') }}" onsubmit="return confirm('Zabeležim obračun za {{ d($from) }} – {{ d($to) }} (neobračunani dogodki: {{ $openEvents->count() }})? Dogodki se zaklenejo, shrani se PDF evidence.')">
                 @csrf
                 <input type="hidden" name="od" value="{{ $from->toDateString() }}"><input type="hidden" name="do" value="{{ $to->toDateString() }}">
                 <button class="btn-primary"><x-icon name="lock" /> Zabeleži obračun ({{ $openEvents->count() }})</button>
@@ -125,7 +125,7 @@
                 @foreach ($settlements as $s)
                     <li><a href="{{ route('astera.settlements.show', $s) }}">
                         <span class="min-w-0 flex-1"><span class="t block">{{ $s->label() }}</span>
-                            <span class="s block">{{ $s->events_count }} dogodkov · {{ WorkEvent::hours($s->minutes) }} h{{ $s->km ? ' · '.$s->km.' km' : '' }}</span></span>
+                            <span class="s block">{{ plural($s->events_count, 'dogodek', 'dogodka', 'dogodki', 'dogodkov') }} · {{ WorkEvent::hours($s->minutes) }} h{{ $s->km ? ' · '.$s->km.' km' : '' }}</span></span>
                         <span class="text-right">
                             <span class="block font-bold tabular-nums">{{ $s->amount_cents !== null ? money($s->amount_cents) : '' }}</span>
                             @if ($s->invoiceNumber())<span class="badge t-ok">račun {{ $s->invoiceNumber() }}</span>@elseif ($s->amount_cents === null)<span class="badge t-warn">čaka znesek</span>@else<span class="badge t-grey">brez računa</span>@endif

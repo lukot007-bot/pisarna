@@ -13,7 +13,7 @@
         <div class="card mb-4 space-y-2 text-sm">
             <p><strong>{{ count($parsed['events']) }}</strong> dogodkov ({{ count($parsed['events']) - count($existing) }} novih), <strong>{{ count($parsed['settlements']) }}</strong> preteklih obračunov.</p>
             <ul class="list-inside list-disc">
-                @foreach ($parsed['settlements'] as $s)<li>Račun {{ $s['invoice_number'] }}: {{ \Illuminate\Support\Carbon::parse($s['period_from'])->format('j.n.Y') }} – {{ \Illuminate\Support\Carbon::parse($s['period_to'])->format('j.n.Y') }} ({{ count($s['codes']) }} dogodkov)</li>@endforeach
+                @foreach ($parsed['settlements'] as $s)<li>Račun {{ $s['invoice_number'] }}: {{ \Illuminate\Support\Carbon::parse($s['period_from'])->format('j.n.Y') }} – {{ \Illuminate\Support\Carbon::parse($s['period_to'])->format('j.n.Y') }} ({{ plural(count($s['codes']), 'dogodek', 'dogodka', 'dogodki', 'dogodkov') }})</li>@endforeach
             </ul>
             @foreach ($parsed['problems'] as $p)<p class="notice warn">{{ $p }}</p>@endforeach
         </div>

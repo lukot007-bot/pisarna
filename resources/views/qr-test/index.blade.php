@@ -1,6 +1,6 @@
 <x-app-layout title="Test UPN QR">
     <h1 class="page mb-4">Test UPN QR</h1>
-    <div class="grid gap-6 md:grid-cols-2">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div class="card text-center">
             <img src="{{ route('qr-test.image') }}" alt="UPN QR" class="mx-auto w-64">
             <p class="mt-2 text-sm text-muted">1,00 € → {{ $qr->recipientName }}, {{ $qr->recipientIban }}</p>
@@ -19,7 +19,7 @@
         </div>
     </div>
 
-    <form method="POST" action="{{ route('qr-test.store') }}" class="card mt-6 grid gap-3 md:grid-cols-5 md:items-end">
+    <form method="POST" action="{{ route('qr-test.store') }}" class="card mt-6 grid grid-cols-1 gap-3 md:grid-cols-5 md:items-end">
         @csrf
         <div class="md:col-span-2"><label class="label">Banka / aplikacija</label><input class="input" name="bank" required></div>
         <div><label class="label">Datum</label><input class="input" type="date" name="tested_on" value="{{ today()->format('Y-m-d') }}" required></div>
