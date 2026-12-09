@@ -11,6 +11,7 @@ use App\Models\Invoice;
 use App\Models\Quote;
 use App\Services\Invoicing\DraftWriter;
 use App\Services\Invoicing\LineBuilder;
+use App\Services\PriceList\PriceListLinker;
 use App\Settings\Settings;
 use App\Support\Money;
 use App\Support\Quantity;
@@ -30,7 +31,7 @@ class QuoteService
 
         return DB::transaction(function () use ($quote, $data) {
             $issueDate = Carbon::parse($data['issue_date']);
-            $built = LineBuilder::build($data['lines'] ?? [], $data['discount'] ?? 0);
+            $built = LineBuilder::build(PriceListLinker::attach($data['lines'] ?? []), $data['discount'] ?? 0);
 
             if (! $quote) {
                 $year = (int) $issueDate->format('Y');

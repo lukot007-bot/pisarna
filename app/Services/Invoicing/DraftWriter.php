@@ -6,6 +6,7 @@ use App\Enums\InvoiceStatus;
 use App\Exceptions\InvoiceLockedException;
 use App\Models\Customer;
 use App\Models\Invoice;
+use App\Services\PriceList\PriceListLinker;
 use App\Settings\Settings;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -35,7 +36,7 @@ class DraftWriter
                 ? Carbon::parse($data['due_date'])
                 : $issueDate->copy()->addDays($customer->payment_days ?? $this->settings->int('payment_days'));
 
-            $built = LineBuilder::build($data['lines'] ?? [], $data['discount'] ?? 0);
+            $built = LineBuilder::build(PriceListLinker::attach($data['lines'] ?? []), $data['discount'] ?? 0);
             $lines = $built['lines'];
             $discountBp = $built['discount_bp'];
             $totals = $built['totals'];
