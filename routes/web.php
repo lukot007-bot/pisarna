@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\ArchiveController;
 use App\Http\Controllers\AsteraController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\LoginController;
@@ -94,6 +95,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/evidenca/{rule}/{period}/pdf', [WorkController::class, 'pdf'])->name('work.pdf');
 
     Route::get('/prihodki', RevenueController::class)->name('revenue');
+    Route::get('/arhiv', [ArchiveController::class, 'index'])->name('archive.index');
+    Route::get('/arhiv/uvoz', [ArchiveController::class, 'importForm'])->name('archive.import');
+    Route::post('/arhiv/uvoz', [ArchiveController::class, 'importUpload'])->name('archive.import.upload');
+    Route::post('/arhiv/uvoz/potrdi', [ArchiveController::class, 'importConfirm'])->name('archive.import.confirm');
+    Route::get('/arhiv/{year}/knjiga', [ArchiveController::class, 'book'])->whereNumber('year')->name('archive.book');
+    Route::get('/arhiv/{year}/zip', [ArchiveController::class, 'zip'])->whereNumber('year')->name('archive.zip');
 
     Route::get('/astera', [AsteraController::class, 'index'])->name('astera.index');
     Route::get('/astera/nov', [AsteraController::class, 'create'])->name('astera.create');

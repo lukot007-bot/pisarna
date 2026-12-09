@@ -109,6 +109,25 @@
                 </section>
             @endif
 
+            @if ($thresholds)
+                <section class="card" id="pragovi">
+                    <h2 class="sec mb-3">Pragovi</h2>
+                    <div class="space-y-3">
+                        @foreach ($thresholds as $t)
+                            <div>
+                                <div class="flex items-baseline justify-between gap-2 text-sm">
+                                    <span class="font-bold">{{ $t['label'] }}</span>
+                                    <span @class(['tabular-nums', 'font-bold text-warn' => $t['warn'], 'text-muted' => ! $t['warn']])>{{ $t['percent'] }} %</span>
+                                </div>
+                                <div class="mt-1 h-2 overflow-hidden rounded-full bg-paper"><div @class(['h-2 rounded-full', 'bg-warn' => $t['warn'], 'bg-accent' => ! $t['warn']]) style="width: {{ min(100, $t['percent']) }}%"></div></div>
+                                <div class="mt-0.5 flex justify-between gap-2 text-xs text-muted"><span>{{ $t['hint'] }}</span><span class="tabular-nums">{{ money($t['value']) }} / {{ money($t['limit']) }}</span></div>
+                            </div>
+                        @endforeach
+                    </div>
+                    <p class="mt-3 text-xs text-muted">Izdani računi po datumu izdaje, brez storniranih. Meje urediš v <a href="{{ route('settings.edit') }}" class="underline">nastavitvah</a>.</p>
+                </section>
+            @endif
+
             <a href="{{ route('backups.index') }}" @class(['card flex items-center gap-3 !p-4', 'outline-2 outline-warn' => $backupStale])>
                 <span @class(['flex h-10 w-10 flex-none items-center justify-center rounded-full', 'bg-ok-soft text-ok' => ! $backupStale, 'bg-warn-soft text-warn' => $backupStale])><x-icon name="shield" size="20" /></span>
                 <span><span class="block text-sm font-bold">Varnostna kopija</span>
