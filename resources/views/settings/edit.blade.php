@@ -5,6 +5,7 @@
         'Računi' => ['invoice_place', 'payment_days', 'invoice_start_year', 'invoice_start_seq', 'pdf_filename_pattern'],
         'Besedila na računu' => ['payment_text', 'vat_note', 'vat_statement', 'no_stamp_text'],
         'Ponudbe' => ['quote_valid_days', 'quote_filename_pattern', 'quote_terms'],
+        'Pragovi (opozorila na pregledu)' => ['vat_threshold', 'vat_threshold_year', 'flat_rate_limit'],
     ];
     $textareas = ['payment_text', 'quote_terms'];
     $hints = [
@@ -13,6 +14,9 @@
         'qr_recipient_name' => 'Ime imetnika računa pri banki (banke preverjajo ujemanje imena in IBAN).',
         'qr_purpose_code' => 'SCVE = plačilo storitev. Če kakšna banka zavrne, uporabi OTHR.',
         'quote_terms' => 'Vsaka vrstica je ena alineja na ponudbi. Na posamezni ponudbi jih lahko spremeniš.',
+        'vat_threshold' => 'Ko prihodki v zadnjih 12 mesecih presežejo prag, se moraš identificirati za DDV. 0 = brez opozorila.',
+        'vat_threshold_year' => 'Prekoračitev v tekočem letu pomeni obveznost takoj.',
+        'flat_rate_limit' => 'Za normirance s polnim zavarovanjem (preveri pri računovodji, pravila se spreminjajo).',
         'invoice_start_seq' => $startLocked ? 'Zaklenjeno – v tem letu je že izdan račun.' : 'Prvi račun v Pisarni bo imel to številko. Po prvi izdaji se zaklene.',
     ];
 @endphp

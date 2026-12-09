@@ -6,6 +6,7 @@
             ['customers.index', 'users', 'Naročniki', 'Podatki za račune'],
             ['price-items.index', 'tag', 'Cenik', 'Storitve in cene'],
             ['revenue', 'chart', 'Prihodki', 'Letni pregled po naročnikih'],
+            ['archive.index', 'archive', 'Arhiv', 'Knjiga izdanih računov, ZIP za hrambo'],
         ],
         'Nastavitve in varnost' => [
             ['settings.edit', 'settings', 'Nastavitve', 'Podjetje, besedila, podpis'],

@@ -81,6 +81,8 @@ class AuditLog extends Model
             'quote.deleted' => 'Izbris ponudbe',
             'import.customers' => 'Uvoz naročnikov',
             'import.price_items' => 'Uvoz cenika',
+            'import.past_invoices' => 'Uvoz preteklih računov',
+            'archive.exported' => 'Izvoz letnega arhiva',
             'backup.created' => 'Varnostna kopija',
             'backup.failed' => 'Napaka varnostne kopije',
             'backup.downloaded' => 'Prenos varnostne kopije',

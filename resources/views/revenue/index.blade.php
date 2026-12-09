@@ -7,7 +7,9 @@
             </select>
         </form>
     </div>
-    <p class="mb-4 text-sm text-muted">Izdani in plačani računi po datumu izdaje (brez osnutkov in storniranih). Zneski brez DDV (nisi zavezanec).</p>
+    <p class="mb-4 text-sm text-muted">Izdani in plačani računi po datumu izdaje (brez osnutkov in storniranih). Zneski brez DDV (nisi zavezanec).
+        @if ($pastCount) Vključenih je {{ $pastCount }} preteklih računov iz Excela (štejejo se kot plačani).@endif
+        <a href="{{ route('archive.index') }}" class="underline">Knjiga izdanih računov in arhiv →</a></p>
 
     <div class="mb-6 grid grid-cols-2 gap-3 md:grid-cols-3">
         <div class="card !p-4"><div class="text-xs text-muted">Skupaj izdano</div><div class="text-lg font-semibold">{{ money($total) }}</div></div>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\QuoteStatus;
+use App\Models\AuditLog;
 use App\Models\BillingRule;
 use App\Models\EventSettlement;
 use App\Models\Invoice;
@@ -11,11 +12,12 @@ use App\Models\Statement;
 use App\Models\WorkEntry;
 use App\Models\WorkEvent;
 use App\Services\Backup\BackupManager;
+use App\Services\Revenue\RevenueStats;
 use Illuminate\Support\Carbon;
 
 class DashboardController extends Controller
 {
-    public function __invoke(BackupManager $backups)
+    public function __invoke(BackupManager $backups, RevenueStats $stats)
     {
         $year = now()->year;
         $base = Invoice::query()->where('year', $year);
@@ -78,6 +80,21 @@ class DashboardController extends Controller
             $todo->push(['url' => route('astera.settlements.show', $s), 't' => 'Astera: vpiši znesek obračuna', 's' => $s->label().' · '.plural($s->events_count, 'dogodek', 'dogodka', 'dogodki', 'dogodkov'), 'tone' => 'accent']);
         }
 
+        // Pragovi (DDV, normiranec)
+        $thresholds = $stats->thresholds();
+        foreach ($thresholds as $t) {
+            if ($t['warn'] && str_starts_with($t['label'], 'DDV')) {
+                $todo->push(['url' => route('dashboard').'#pragovi', 't' => "{$t['label']}: {$t['percent']} % praga", 's' => money($t['value']).' od '.money($t['limit']).' · preveri obveznost identifikacije za DDV', 'tone' => 'warn']);
+            }
+        }
+
+        // Letni arhiv za preteklo leto
+        $archiveYear = $year - 1;
+        if (Invoice::where('year', $archiveYear)->where('status', '<>', 'draft')->exists()
+            && ! AuditLog::where('action', 'archive.exported')->where('data->year', $archiveYear)->exists()) {
+            $todo->push(['url' => route('archive.index'), 't' => "Izvozi arhiv za leto {$archiveYear}", 's' => 'Knjiga izdanih računov in vsi PDF-ji – hrani 10 let', 'tone' => 'accent']);
+        }
+
         $lastBackup = $backups->latest();
 
         return view('dashboard', [
@@ -93,6 +110,7 @@ class DashboardController extends Controller
             'work' => $work,
             'asteraOpen' => $asteraOpen,
             'lastBackup' => $lastBackup,
+            'thresholds' => $thresholds,
             'backupStale' => ! $lastBackup || $lastBackup['created_at']->lt(now()->subHours(36)),
         ]);
     }

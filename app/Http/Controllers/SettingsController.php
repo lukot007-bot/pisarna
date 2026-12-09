@@ -46,6 +46,9 @@ class SettingsController extends Controller
             'quote_valid_days' => ['required', 'integer', 'min:1', 'max:365'],
             'quote_filename_pattern' => ['required', 'string', 'max:120'],
             'quote_terms' => ['nullable', 'string', 'max:5000'],
+            'vat_threshold' => ['required', 'integer', 'min:0', 'max:10000000'],
+            'vat_threshold_year' => ['required', 'integer', 'min:0', 'max:10000000'],
+            'flat_rate_limit' => ['required', 'integer', 'min:0', 'max:10000000'],
         ];
         if (! $numbers->startNumberLocked()) {
             $rules['invoice_start_year'] = ['required', 'integer', 'min:2020', 'max:2100'];
@@ -58,7 +61,7 @@ class SettingsController extends Controller
             return back()->withInput()->withErrors(['iban' => 'IBAN ni veljaven (kontrolni števki se ne ujemata).']);
         }
 
-        foreach (['payment_days', 'invoice_start_year', 'invoice_start_seq', 'quote_valid_days'] as $intKey) {
+        foreach (['payment_days', 'invoice_start_year', 'invoice_start_seq', 'quote_valid_days', 'vat_threshold', 'vat_threshold_year', 'flat_rate_limit'] as $intKey) {
             if (isset($data[$intKey])) {
                 $data[$intKey] = (int) $data[$intKey];
             }

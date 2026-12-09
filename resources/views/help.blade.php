@@ -56,6 +56,12 @@
         </div>
         <div class="card text-sm">
             <h2 class="sec mb-3 text-lg">Kaj je novega</h2>
+            <h3 class="font-semibold">0.9.0</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
+                <li>Pregled: kartica »Pragovi« – prihodki za DDV (zadnjih 12 mesecev in tekoče leto) in za normirance (lani, povprečje dveh let); opozorilo pri 80 %. Meje so v nastavitvah.</li>
+                <li>Nova stran Arhiv (Več → Arhiv): knjiga izdanih računov za leto (Excel, s storniranimi in seštevkom) in ZIP z vsemi PDF-ji za 10-letno hrambo; januarja opomnik na pregledu</li>
+                <li>Uvoz preteklih računov iz Excelove evidence prihodkov (Arhiv → Uvoz) – štejejo v prihodke, pragove in knjigo, ne vplivajo na številčenje</li>
+            </ul>
             <h3 class="font-semibold">0.8.0</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Cenik: urejanje kar v seznamu (klik na ime), aktiviraj/deaktiviraj z enim klikom, izbris, hitro dodajanje na vrhu in skupna dejanja za izbrane postavke</li>
