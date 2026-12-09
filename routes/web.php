@@ -49,6 +49,8 @@ Route::middleware('auth')->group(function () {
         ->parameters(['narocniki' => 'customer'])->names('customers')->except(['show', 'destroy']);
     Route::post('/narocniki/{customer}/arhiv', [CustomerController::class, 'toggleArchive'])->name('customers.archive');
 
+    Route::post('/cenik/skupno', [PriceItemController::class, 'bulk'])->name('price-items.bulk');
+    Route::patch('/cenik/{priceItem}/stanje', [PriceItemController::class, 'toggle'])->name('price-items.toggle');
     Route::resource('cenik', PriceItemController::class)
         ->parameters(['cenik' => 'priceItem'])->names('price-items')->except(['show']);
 

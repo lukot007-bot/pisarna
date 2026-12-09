@@ -80,7 +80,7 @@
     <script>
         function invoiceForm(cfg) {
             let key = 0;
-            const blank = () => ({ key: key++, price_item_id: null, description: '', unit: 'kos', unit_price: '', quantity: '1', discount: '' });
+            const blank = () => ({ key: key++, price_item_id: null, description: '', unit: 'kos', unit_price: '', quantity: '1', discount: '', save: false });
             return {
                 customers: cfg.customers,
                 items: cfg.items,
@@ -94,7 +94,7 @@
                 pickId(line, id) {
                     const item = this.items.find(it => String(it.id) === String(id));
                     if (!item) return;
-                    line.price_item_id = item.id;
+                    line.price_item_id = item.id; line.save = false;
                     line.description = item.name;
                     line.unit = item.unit;
                     line.unit_price = item.price;
@@ -102,7 +102,7 @@
                 pick(line) {
                     const item = this.items.find(it => it.name + ' · ' + it.unit === line.description);
                     if (!item) { line.price_item_id = null; return; }
-                    line.price_item_id = item.id;
+                    line.price_item_id = item.id; line.save = false;
                     line.description = item.name;
                     line.unit = item.unit;
                     line.unit_price = item.price;

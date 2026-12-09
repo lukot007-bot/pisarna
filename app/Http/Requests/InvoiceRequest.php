@@ -24,6 +24,7 @@ class InvoiceRequest extends FormRequest
             'lines.*.unit_price' => ['required_with:lines.*.description', 'nullable', 'regex:/^\d{1,3}(\.?\d{3})*(,\d{1,2})?$|^\d+([.,]\d{1,2})?$/'],
             'lines.*.quantity' => ['required_with:lines.*.description', 'nullable', 'regex:/^\d{1,6}([.,]\d{1,3})?$/'],
             'lines.*.discount' => ['nullable', 'regex:/^\d{1,3}([.,]\d{1,2})?$/'],
+            'lines.*.save_to_pricelist' => ['nullable', 'boolean'],
         ];
     }
 

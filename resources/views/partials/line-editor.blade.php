@@ -22,6 +22,11 @@
                 <label class="label md:sr-only" :for="`desc-${i}`">Storitev</label>
                 <input class="input" :id="`desc-${i}`" :name="`lines[${i}][description]`" x-model="line.description" list="price-items"
                        @change="pick(line)" placeholder="Začni tipkati za cenik …" required>
+                {{-- Postavke, ki je ni v ceniku, se ob shranjevanju doda v cenik (ime, enota, cena) --}}
+                <input type="hidden" :name="`lines[${i}][save_to_pricelist]`" :value="line.save && !line.price_item_id ? 1 : 0">
+                <label x-show="!line.price_item_id && line.description.trim() !== ''" x-cloak class="mt-1.5 inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted hover:text-ink">
+                    <input type="checkbox" class="h-3.5 w-3.5" x-model="line.save"> Dodaj v cenik
+                </label>
             </div>
 
             <div>
