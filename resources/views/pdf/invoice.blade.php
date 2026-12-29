@@ -61,7 +61,7 @@
         @if ($invoice->rf_reference)Referenca: <span class="b">{{ $invoice->rf_reference }}</span><br>@endif
         <br><span class="muted">{{ $issuer['vat_note'] }} {{ $issuer['vat_statement'] ?? '' }}</span>
     </td>
-    <td style="width: 55mm; vertical-align: bottom;">@include('pdf._signature')</td>
+    <td style="width: 70mm; vertical-align: bottom; padding-left: 4mm;">@include('pdf._signature')</td>
 </tr></table>
 </body>
 </html>

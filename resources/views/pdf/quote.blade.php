@@ -64,9 +64,8 @@
     </div>
 @endif
 
-<table style="width: 100%; margin-top: 10mm; page-break-inside: avoid;"><tr>
-    <td style="vertical-align: bottom;" class="muted small">{{ $issuer['vat_note'] }} {{ $issuer['vat_statement'] ?? '' }}</td>
-    <td style="width: 55mm; vertical-align: bottom;">@include('pdf._signature')</td>
-</tr></table>
+<p class="muted small" style="margin-top: 5mm;">{{ $issuer['vat_note'] }} {{ $issuer['vat_statement'] ?? '' }}</p>
+
+<div style="margin-top: 8mm;">@include('pdf._signature')</div>
 </body>
 </html>

@@ -19,6 +19,6 @@
     .totals td { padding: 2pt 4pt; }
     .totals tr.final td { padding: 5pt 4pt; border-top: 1.2pt solid #23251F; font-size: 11pt; font-weight: bold; }
     .meta td { padding: 1pt 0; }
-    .footer { position: fixed; bottom: -13mm; left: 0; right: 0; text-align: center; font-size: 6.8pt; color: #64665D; }
+    .footer { position: fixed; bottom: -13mm; left: 0; right: 0; text-align: center; font-size: 6.8pt; color: #64665D; border-top: 0.3pt solid #D9D7CC; padding-top: 2mm; }
     .watermark { position: fixed; top: 95mm; left: 0; right: 0; text-align: center; font-size: 72pt; font-weight: bold; color: #E9E7DF; transform: rotate(-30deg); }
 </style>
