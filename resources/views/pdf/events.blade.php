@@ -63,7 +63,7 @@
             <tr><td style="padding: 2pt 0; border-top: 1.2pt solid #23251F;">Km skupaj</td><td class="num b" style="padding: 2pt 0; border-top: 1.2pt solid #23251F;">{{ $totals['km'] }}</td></tr>
         </table>
     </td>
-    <td style="width: 60mm; vertical-align: bottom;">@include('pdf._signature')</td>
+    <td style="width: 70mm; vertical-align: bottom; padding-left: 4mm;">@include('pdf._signature')</td>
 </tr></table>
 </body>
 </html>

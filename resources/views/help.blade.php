@@ -56,6 +56,10 @@
         </div>
         <div class="card text-sm">
             <h2 class="sec mb-3 text-lg">Kaj je novega</h2>
+            <h3 class="font-semibold">0.9.1</h3>
+            <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
+                <li>Dokumenti (PDF): ime podjetja v podpisu je v eni vrstici, opomba o DDV na ponudbi je nad podpisom, noga ima tanko črto in IBAN v skupinah po štiri (že izdani računi ohranijo shranjen PDF)</li>
+            </ul>
             <h3 class="font-semibold">0.9.0</h3>
             <ul class="mb-3 ml-5 list-disc space-y-1 text-ink">
                 <li>Pregled: kartica »Pragovi« – prihodki za DDV (zadnjih 12 mesecev in tekoče leto) in za normirance (lani, povprečje dveh let); opozorilo pri 80 %. Meje so v nastavitvah.</li>
